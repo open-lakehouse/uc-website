@@ -7,7 +7,7 @@
   <url><loc>https://unitycatalog.io/docs/api/iceberg/</loc></url>
   <url><loc>https://unitycatalog.io/docs/explanation/what-is-unity-catalog/</loc><lastmod>2026-10-25</lastmod></url>
   <url><loc>https://unitycatalog.io/docs/tutorials/getting-started/</loc><lastmod>2026-10-23</lastmod></url>
-  <url><loc>https://unitycatalog.io/docs/how-to/run-local-server/</loc><lastmod>2026-10-25</lastmod></url>
+  <url><loc>https://unitycatalog.io/docs/how-to/run-local-server/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://unitycatalog.io/docs/tutorials/python-client/</loc><lastmod>2026-10-23</lastmod></url>
   <url><loc>https://unitycatalog.io/docs/tutorials/managed-delta-table/</loc><lastmod>2026-10-25</lastmod></url>
   <url><loc>https://unitycatalog.io/docs/tutorials/read-volume-files/</loc><lastmod>2026-10-25</lastmod></url>
@@ -37,12 +37,12 @@
   <url><loc>https://unitycatalog.io/docs/how-to/iceberg-rest/</loc><lastmod>2026-11-01</lastmod></url>
   <url><loc>https://unitycatalog.io/docs/how-to/java-client/</loc><lastmod>2026-10-29</lastmod></url>
   <url><loc>https://unitycatalog.io/docs/how-to/run-server-with-java/</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://unitycatalog.io/docs/how-to/configure-backend-db/</loc><lastmod>2026-10-25</lastmod></url>
-  <url><loc>https://unitycatalog.io/docs/how-to/configure-aws-storage/</loc><lastmod>2026-10-25</lastmod></url>
+  <url><loc>https://unitycatalog.io/docs/how-to/configure-backend-db/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://unitycatalog.io/docs/how-to/configure-aws-storage/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://unitycatalog.io/docs/how-to/managed-storage-s3/</loc><lastmod>2026-10-25</lastmod></url>
   <url><loc>https://unitycatalog.io/docs/explanation/delta-api/</loc><lastmod>2026-10-24</lastmod></url>
   <url><loc>https://unitycatalog.io/docs/explanation/uc-basics/</loc><lastmod>2026-10-25</lastmod></url>
-  <url><loc>https://unitycatalog.io/docs/explanation/external-and-managed-tables/</loc><lastmod>2026-11-01</lastmod></url>
+  <url><loc>https://unitycatalog.io/docs/explanation/external-and-managed-tables/</loc><lastmod>2026-11-19</lastmod></url>
   <url><loc>https://unitycatalog.io/docs/explanation/credential-vending/</loc><lastmod>2026-10-24</lastmod></url>
   <url><loc>https://unitycatalog.io/docs/explanation/models-and-mlflow/</loc><lastmod>2026-10-25</lastmod></url>
   <url><loc>https://unitycatalog.io/docs/explanation/views-and-metric-views/</loc><lastmod>2026-10-24</lastmod></url>
