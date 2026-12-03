@@ -22,6 +22,7 @@ Download the docs' environment and start Unity Catalog 0.7.0 with MLflow, simula
 
 ```bash
 curl -fsSL https://unitycatalog.io/docs/env/uc-mlflow.tar.gz | tar -xz
+export MLFLOW_CRYPTO_KEK_PASSPHRASE="${MLFLOW_CRYPTO_KEK_PASSPHRASE:-$(openssl rand -base64 32)}"
 cd uc-docs-env/uc-mlflow && docker compose up -d --wait
 export AWS_ALLOW_HTTP=true
 export AWS_ENDPOINT_URL=http://localhost:9000
@@ -45,7 +46,7 @@ flowchart LR
     n1{{"<b>Envoy</b><br/>gateway"}}:::gateway
     n2["<b>Postgres</b><br/>relational db"]:::component
     n3["<b>RustFS</b><br/>object store"]:::component
-    n4["<b>Unity Catalog</b><br/>data catalog"]:::component
+    n4["<b>Unity Catalog (OSS)</b><br/>data catalog"]:::component
     n5["<b>MLflow</b><br/>experiment tracking"]:::component
     n0 -->|":8080"| n1
     n0 -->|":9000"| n1

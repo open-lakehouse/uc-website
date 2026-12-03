@@ -624,12 +624,12 @@
       "tutorialSlug": "iceberg-rest",
       "requiresPython": null,
       "dependencies": [
-        "datafusion@55.1",
+        "datafusion@55.3",
         "iceberg --git https://github.com/apache/iceberg-rust --rev 5b82ab99aeaf50bf4f5b3b776ac9cd6380a5f3e3",
         "iceberg-catalog-rest --git https://github.com/apache/iceberg-rust --rev 5b82ab99aeaf50bf4f5b3b776ac9cd6380a5f3e3",
         "iceberg-datafusion --git https://github.com/apache/datafusion-iceberg --rev 8979482936eff6509e40c2e4e3bfc1235d965d60",
         "iceberg-storage-opendal --git https://github.com/apache/iceberg-rust --rev 5b82ab99aeaf50bf4f5b3b776ac9cd6380a5f3e3",
-        "reqwest@0.12 --features json",
+        "reqwest@0.13 --features json",
         "serde_json@1",
         "tokio@1 --features macros,rt-multi-thread"
       ],
