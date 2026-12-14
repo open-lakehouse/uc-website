@@ -13,7 +13,7 @@ companions:
     run: "jbang JavaClient.java"
     services: ["unitycatalog"]
 environment:
-  title: "Unity Catalog 0.7.0"
+  title: "Unity Catalog 0.8.0"
   dir: "uc-docs-env/unitycatalog"
   start: ["curl -fsSL https://unitycatalog.io/docs/env/unitycatalog.tar.gz | tar -xz", "cd uc-docs-env/unitycatalog && docker compose up -d --wait", "export UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog"]
   stop: "docker compose down"
@@ -25,7 +25,7 @@ environment:
 
 CI-tested scripts that run this page's examples end to end. A script that exits 0 has passed its checks.
 
-They need Unity Catalog 0.7.0 running. To start it (also `environment` in this file's frontmatter):
+They need Unity Catalog 0.8.0 running. To start it (also `environment` in this file's frontmatter):
 
 ```bash
 curl -fsSL https://unitycatalog.io/docs/env/unitycatalog.tar.gz | tar -xz
@@ -41,19 +41,19 @@ The [Unity Catalog Java SDK](https://central.sonatype.com/artifact/io.unitycatal
 > **Prerequisites**
 >
 > - [Docker](https://docs.docker.com/get-started/get-docker/) with Compose v2, for the local environment.
-> - Unity Catalog 0.7.0, running: [Run a local Unity Catalog server](https://unitycatalog.io/docs/how-to/run-local-server/).
+> - Unity Catalog 0.8.0, running: [Run a local Unity Catalog server](https://unitycatalog.io/docs/how-to/run-local-server/).
 > - A JDK, version 11 or later.
 > - [JBang](https://www.jbang.dev/download/), to run the example as a single file. In a Maven or Gradle project, add the dependency below instead.
 
 ## Add the dependency
 
-The client is published to Maven Central as `io.unitycatalog:unitycatalog-client:0.7.0`. Add it to your build's dependencies, or declare it at the top of a JBang file:
+The client is published to Maven Central as `io.unitycatalog:unitycatalog-client:0.8.0`. Add it to your build's dependencies, or declare it at the top of a JBang file:
 
 `JavaClient.java`
 
 ```java
 //JAVA 11+
-//DEPS io.unitycatalog:unitycatalog-client:0.7.0
+//DEPS io.unitycatalog:unitycatalog-client:0.8.0
 ```
 
 Pin the version of the server you run. The client brings Jackson and SLF4J and calls the server with the JDK's own HTTP client.
@@ -110,7 +110,7 @@ List methods return one page of results and a `next_page_token`. Pass the token 
 List<String> names = new ArrayList<>();
 String pageToken = null;
 do {
-  ListCatalogsResponse page = catalogs.listCatalogs(pageToken, 1);
+  ListCatalogsResponse page = catalogs.listCatalogs(pageToken, 1, null);
   page.getCatalogs().forEach(c -> names.add(c.getName()));
   pageToken = page.getNextPageToken();
 } while (pageToken != null && !pageToken.isEmpty());
@@ -163,19 +163,19 @@ List the tables in a schema, or get one by its three-level name:
 `JavaClient.java`
 
 ```java
-tables.listTables("retail", "sales", 50, null).getTables()
+tables.listTables("retail", "sales", 50, null, null).getTables()
     .forEach(t -> System.out.println(t.getName() + " " + t.getTableType()));
 ```
 
 `JavaClient.java`
 
 ```java
-TableInfo found = tables.getTable("retail.sales.orders", false, false);
+TableInfo found = tables.getTable("retail.sales.orders", false, false, null);
 System.out.println(found.getStorageLocation());
 found.getColumns().forEach(c -> System.out.println(c.getName() + " " + c.getTypeText()));
 ```
 
-The two `false` arguments of `getTable` are `readStreamingTableAsManaged` and `readMaterializedViewAsManaged`. `getCatalog` and `getSchema` take a name only.
+The two `false` arguments of `getTable` are `readStreamingTableAsManaged` and `readMaterializedViewAsManaged`. The last argument of each get and list method is `includeBrowse`; `null` leaves it to the server.
 
 ## Handle errors
 
@@ -186,7 +186,7 @@ Every call throws `ApiException` when the server answers with an error. `getCode
 ```java
 int status = 0;
 try {
-  tables.getTable("retail.sales.returns", false, false);
+  tables.getTable("retail.sales.returns", false, false, null);
 } catch (ApiException e) {
   status = e.getCode();
   System.out.println("HTTP " + status + ": " + e.getResponseBody());

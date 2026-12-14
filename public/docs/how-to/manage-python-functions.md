@@ -27,7 +27,7 @@ companions:
     requires-python: "==3.12.*"
     services: ["unitycatalog"]
 environment:
-  title: "Unity Catalog 0.7.0"
+  title: "Unity Catalog 0.8.0"
   dir: "uc-docs-env/unitycatalog"
   start: ["curl -fsSL https://unitycatalog.io/docs/env/unitycatalog.tar.gz | tar -xz", "cd uc-docs-env/unitycatalog && docker compose up -d --wait", "export UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog"]
   stop: "docker compose down"
@@ -39,7 +39,7 @@ environment:
 
 CI-tested scripts that run this page's examples end to end. A script that exits 0 has passed its checks.
 
-They need Unity Catalog 0.7.0 running. To start it (also `environment` in this file's frontmatter):
+They need Unity Catalog 0.8.0 running. To start it (also `environment` in this file's frontmatter):
 
 ```bash
 curl -fsSL https://unitycatalog.io/docs/env/unitycatalog.tar.gz | tar -xz
@@ -60,7 +60,7 @@ A registered function in [Unity Catalog](https://unitycatalog.io/docs/explanatio
 > **Prerequisites**
 >
 > - [Docker](https://docs.docker.com/get-started/get-docker/) with Compose v2, for the local environment.
-> - Unity Catalog 0.7.0, running: [Run a local Unity Catalog server](https://unitycatalog.io/docs/how-to/run-local-server/).
+> - Unity Catalog 0.8.0, running: [Run a local Unity Catalog server](https://unitycatalog.io/docs/how-to/run-local-server/).
 > - [uv](https://docs.astral.sh/uv/getting-started/installation/).
 > - A catalog and schema to hold the functions, such as `tools.pricing`: [Manage catalogs and schemas](https://unitycatalog.io/docs/how-to/manage-catalogs-and-schemas/).
 
@@ -179,7 +179,7 @@ The function's name in the catalog is its Python name, `shipping_cost`, under th
 
 > **Note**
 >
-> The privileges on this page come from the server's source ([`FunctionService.java`](https://github.com/unitycatalog/unitycatalog/blob/v0.7.0/server/src/main/java/io/unitycatalog/server/service/FunctionService.java)) and haven't been tested against a server with authorization enabled ([#282](https://github.com/open-lakehouse/docs-factory/issues/282)).
+> The privileges on this page come from the server's source ([`FunctionService.java`](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/server/src/main/java/io/unitycatalog/server/service/FunctionService.java)) and haven't been tested against a server with authorization enabled ([#282](https://github.com/open-lakehouse/docs-factory/issues/282)).
 
 ## Register a function that calls helpers
 
@@ -329,7 +329,7 @@ A replace deletes the function and creates it again. The new function has a new 
 
 > **Warning**
 >
-> A replace isn't atomic. If the create fails after the delete, no function is left under the name. For example, the server stores a comment of at most 65,535 characters ([`FunctionInfoDAO.java`](https://github.com/unitycatalog/unitycatalog/blob/v0.7.0/server/src/main/java/io/unitycatalog/server/persist/dao/FunctionInfoDAO.java#L35)), so a replace with a 70,000-character docstring fails with HTTP 500 and the original is gone. Register the function again to restore it.
+> A replace isn't atomic. If the create fails after the delete, no function is left under the name. For example, the server stores a comment of at most 65,535 characters ([`FunctionInfoDAO.java`](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/server/src/main/java/io/unitycatalog/server/persist/dao/FunctionInfoDAO.java#L35)), so a replace with a 70,000-character docstring fails with HTTP 500 and the original is gone. Register the function again to restore it.
 
 > **Warning**
 >
@@ -341,7 +341,7 @@ A replace deletes the function and creates it again. The new function has a new 
 > client.clear_function_cache()
 > ```
 
-**Required privileges:** those for viewing, deleting, and registering a function. The client gets, deletes, then creates the function ([`client.py`](https://github.com/unitycatalog/unitycatalog/blob/v0.7.0/ai/core/src/unitycatalog/ai/core/client.py)), so a replace needs all three.
+**Required privileges:** those for viewing, deleting, and registering a function. The client gets, deletes, then creates the function ([`client.py`](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/ai/core/src/unitycatalog/ai/core/client.py)), so a replace needs all three.
 
 ## Delete a function
 

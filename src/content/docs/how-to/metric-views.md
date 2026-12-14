@@ -15,7 +15,7 @@ first walk-through on a small table, see
 
 :::prerequisites
 - [Docker](https://docs.docker.com/get-started/get-docker/) with Compose v2, for the local environment.
-- Unity Catalog 0.7.0, running: [Run a local Unity Catalog server](/docs/how-to/run-local-server/).
+- Unity Catalog 0.8.0, running: [Run a local Unity Catalog server](/docs/how-to/run-local-server/).
 - The TPC-H sample in `samples.tpch`:
   [Seed TPC-H data into Unity Catalog](/docs/how-to/seed-tpch-data/).
 - [uv](https://docs.astral.sh/uv/getting-started/installation/).
@@ -54,7 +54,7 @@ builder = (
     SparkSession.builder.appName("metric-views")
     .config(
         "spark.jars.packages",
-        "io.unitycatalog:unitycatalog-spark_4.2_2.13:0.7.0,"
+        "io.unitycatalog:unitycatalog-spark_4.2_2.13:0.8.0,"
         "io.delta:delta-spark_4.2_2.13:4.4.1",
     )
     .config("spark.sql.extensions", "io.delta.sql.DeltaSparkSessionExtension")
@@ -285,7 +285,7 @@ that Spark otherwise fills in:
 - `view_dependencies`: at least one table the definition reads.
 
 From a Python session with the Unity Catalog client
-(`uv run --with unitycatalog-client==0.7.0 python`), in the folder with
+(`uv run --with unitycatalog-client==0.8.0 python`), in the folder with
 `orders_metrics.yaml`, and with no `samples.tpch.orders_metrics` in the
 catalog yet:
 

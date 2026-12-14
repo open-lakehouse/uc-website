@@ -20,7 +20,7 @@ difference, see
 
 :::prerequisites
 - [Docker](https://docs.docker.com/get-started/get-docker/) with Compose v2, for the local environment.
-- Unity Catalog 0.7.0, running: [Run a local Unity Catalog server](/docs/how-to/run-local-server/).
+- Unity Catalog 0.8.0, running: [Run a local Unity Catalog server](/docs/how-to/run-local-server/).
 - A schema, such as `retail.sales`:
   [Manage catalogs and schemas](/docs/how-to/manage-catalogs-and-schemas/).
 - A Delta table the server can reach, such as one under the local server's
@@ -51,7 +51,7 @@ Set up the client for your interface:
 Start Python with the SDK:
 
 ```bash
-uv run --with unitycatalog-client==0.7.0 --with deltalake==1.6.6 \
+uv run --with unitycatalog-client==0.8.0 --with deltalake==1.6.6 \
   --with polars==1.44.2 --with "daft[unity]==0.7.25" --with tenacity \
   --with duckdb==2.0.0 python -m asyncio
 ```

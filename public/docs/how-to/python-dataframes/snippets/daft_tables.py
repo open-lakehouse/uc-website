@@ -5,7 +5,7 @@
 #   "tenacity",
 #   "deltalake==1.6.6",
 #   "pyarrow>=18",
-#   "unitycatalog-client==0.7.0",
+#   "unitycatalog-client==0.8.0",
 # ]
 # ///
 """List and read a Unity Catalog table on local storage from Daft.

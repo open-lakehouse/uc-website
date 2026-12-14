@@ -34,9 +34,9 @@ companions:
     requires-python: ">=3.11"
     services: ["unitycatalog"]
 environment:
-  title: "Unity Catalog 0.7.0 with simulated S3 and PostgreSQL"
+  title: "Unity Catalog 0.8.0 with simulated S3 and PostgreSQL"
   dir: "uc-docs-env/uc-aws"
-  start: ["curl -fsSL https://unitycatalog.io/docs/env/uc-aws.tar.gz | tar -xz", "cd uc-docs-env/uc-aws && docker compose up -d --wait", "export AWS_ALLOW_HTTP=true", "export AWS_ENDPOINT_URL=http://localhost:9000", "export AWS_ENDPOINT_URL_S3=http://localhost:9000", "export AWS_REGION=us-east-1", "export UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog"]
+  start: ["curl -fsSL https://unitycatalog.io/docs/env/uc-aws.tar.gz | tar -xz", "export UC_SERVER_CREDENTIAL_ENCRYPTION_KEY=\"${UC_SERVER_CREDENTIAL_ENCRYPTION_KEY:-$(openssl rand -base64 32)}\"", "cd uc-docs-env/uc-aws && docker compose up -d --wait", "export AWS_ALLOW_HTTP=true", "export AWS_ENDPOINT_URL=http://localhost:9000", "export AWS_ENDPOINT_URL_S3=http://localhost:9000", "export AWS_REGION=us-east-1", "export UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog"]
   stop: "docker compose down"
   elements: ["envoy", "postgresql", "rustfs", "unityCatalogServer"]
   index: "https://unitycatalog.io/docs/env/environments.json"
@@ -46,10 +46,11 @@ environment:
 
 CI-tested scripts that run this page's examples end to end. A script that exits 0 has passed its checks.
 
-They need Unity Catalog 0.7.0 with simulated S3 and PostgreSQL running. To start it (also `environment` in this file's frontmatter):
+They need Unity Catalog 0.8.0 with simulated S3 and PostgreSQL running. To start it (also `environment` in this file's frontmatter):
 
 ```bash
 curl -fsSL https://unitycatalog.io/docs/env/uc-aws.tar.gz | tar -xz
+export UC_SERVER_CREDENTIAL_ENCRYPTION_KEY="${UC_SERVER_CREDENTIAL_ENCRYPTION_KEY:-$(openssl rand -base64 32)}"
 cd uc-docs-env/uc-aws && docker compose up -d --wait
 export AWS_ALLOW_HTTP=true
 export AWS_ENDPOINT_URL=http://localhost:9000
@@ -77,7 +78,7 @@ All three work with external Delta tables, through [delta-rs](https://delta-io.g
 > **Prerequisites**
 >
 > - [Docker](https://docs.docker.com/get-started/get-docker/) with Compose v2, for the local environment.
-> - Unity Catalog 0.7.0 with simulated S3 and PostgreSQL, running: [Run a local Unity Catalog server](https://unitycatalog.io/docs/how-to/run-local-server/#start-the-server-with-simulated-s3).
+> - Unity Catalog 0.8.0 with simulated S3 and PostgreSQL, running: [Run a local Unity Catalog server](https://unitycatalog.io/docs/how-to/run-local-server/#start-the-server-with-simulated-s3).
 > - An external Delta table in Unity Catalog, such as `retail.sales.orders`: [Register an existing external table](https://unitycatalog.io/docs/how-to/register-external-table/).
 > - For tables on S3, an [external location](https://unitycatalog.io/docs/how-to/configure-aws-storage/) that covers the table's path.
 > - [uv](https://docs.astral.sh/uv/getting-started/installation/).

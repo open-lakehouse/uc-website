@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["unitycatalog-client==0.7.0", "obstore==0.11.1"]
+# dependencies = ["unitycatalog-client==0.8.0", "obstore==0.11.1"]
 # ///
 """Request temporary S3 credentials for a table, a volume, a model version, and a path.
 

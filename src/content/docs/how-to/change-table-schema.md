@@ -17,7 +17,7 @@ change leaves the two in agreement.
 
 :::prerequisites
 * [Docker](https://docs.docker.com/get-started/get-docker/) with Compose v2, for the local environment.
-* Unity Catalog 0.7.0, running: [Run a local Unity Catalog server](/docs/how-to/run-local-server/).
+* Unity Catalog 0.8.0, running: [Run a local Unity Catalog server](/docs/how-to/run-local-server/).
 * [uv](https://docs.astral.sh/uv/getting-started/installation/).
 * [Java 17](https://adoptium.net/temurin/releases/?version=17), for Spark.
 * A catalog with managed storage, as in
@@ -47,7 +47,7 @@ Start the Spark SQL shell with Delta Lake and the Unity Catalog connector:
 
 ```bash title="spark_sql.sh"
 uvx --from pyspark==4.1.0 spark-sql \
-  --packages io.unitycatalog:unitycatalog-spark_4.1_2.13:0.7.0,io.delta:delta-spark_4.1_2.13:4.3.1 \
+  --packages io.unitycatalog:unitycatalog-spark_4.1_2.13:0.8.0,io.delta:delta-spark_4.1_2.13:4.4.1 \
   --conf spark.sql.extensions=io.delta.sql.DeltaSparkSessionExtension \
   --conf spark.sql.catalog.spark_catalog=org.apache.spark.sql.delta.catalog.DeltaCatalog \
   --conf spark.sql.catalog.warehouse=io.unitycatalog.spark.UCSingleCatalog \
@@ -62,7 +62,7 @@ uvx --from pyspark==4.1.0 spark-sql \
 Start Python with PySpark and the Unity Catalog client:
 
 ```bash
-uv run --with pyspark==4.1.0 --with unitycatalog-client==0.7.0 python
+uv run --with pyspark==4.1.0 --with unitycatalog-client==0.8.0 python
 ```
 
 Then start a Spark session that knows your catalog:
@@ -74,8 +74,8 @@ spark = (
     SparkSession.builder.appName("change-schema")
     .config(
         "spark.jars.packages",
-        "io.unitycatalog:unitycatalog-spark_4.1_2.13:0.7.0,"
-        "io.delta:delta-spark_4.1_2.13:4.3.1",
+        "io.unitycatalog:unitycatalog-spark_4.1_2.13:0.8.0,"
+        "io.delta:delta-spark_4.1_2.13:4.4.1",
     )
     .config("spark.sql.extensions", "io.delta.sql.DeltaSparkSessionExtension")
     .config(
@@ -97,7 +97,7 @@ deltalake changes external tables only. Start Python with it and the Unity
 Catalog client:
 
 ```bash
-uv run --with deltalake==1.6.6 --with unitycatalog-client==0.7.0 python -m asyncio
+uv run --with deltalake==1.6.6 --with unitycatalog-client==0.8.0 python -m asyncio
 ```
 
 The external-table examples change `warehouse.sales.order_events`. To follow

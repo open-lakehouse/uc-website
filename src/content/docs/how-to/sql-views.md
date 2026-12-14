@@ -13,7 +13,7 @@ can also register one through the REST API.
 
 :::prerequisites
 - [Docker](https://docs.docker.com/get-started/get-docker/) with Compose v2, for the local environment.
-- Unity Catalog 0.7.0, running: [Run a local Unity Catalog server](/docs/how-to/run-local-server/).
+- Unity Catalog 0.8.0, running: [Run a local Unity Catalog server](/docs/how-to/run-local-server/).
 - The TPC-H sample in `samples.tpch`:
   [Seed TPC-H data into Unity Catalog](/docs/how-to/seed-tpch-data/).
 - [uv](https://docs.astral.sh/uv/getting-started/installation/).
@@ -34,7 +34,7 @@ register the catalog that holds your views and their source tables:
 ```python title="sql_views.py" script="/docs/how-to/sql-views/snippets/sql_views.py"
 from pyspark.sql import SparkSession
 
-UC_SPARK = "io.unitycatalog:unitycatalog-spark_4.2_2.13:0.7.0"
+UC_SPARK = "io.unitycatalog:unitycatalog-spark_4.2_2.13:0.8.0"
 DELTA_SPARK = "io.delta:delta-spark_4.2_2.13:4.4.1"
 CATALOG = "spark.sql.catalog.samples"
 
@@ -226,7 +226,7 @@ From a Python session with the Unity Catalog client, with no
 `samples.tpch.orders_by_status` in the catalog yet:
 
 ```bash
-uv run --with unitycatalog-client==0.7.0 python -m asyncio
+uv run --with unitycatalog-client==0.8.0 python -m asyncio
 ```
 
 ```python title="register_view.py" script="/docs/how-to/sql-views/snippets/register_view.py"

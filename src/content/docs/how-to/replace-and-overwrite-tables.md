@@ -14,7 +14,7 @@ them.
 
 :::prerequisites
 - [Docker](https://docs.docker.com/get-started/get-docker/) with Compose v2, for the local environment.
-- Unity Catalog 0.7.0, running: [Run a local Unity Catalog server](/docs/how-to/run-local-server/).
+- Unity Catalog 0.8.0, running: [Run a local Unity Catalog server](/docs/how-to/run-local-server/).
 - [uv](https://docs.astral.sh/uv/getting-started/installation/).
 - [Java 17](https://adoptium.net/temurin/releases/?version=17).
 - A catalog with managed storage and a schema in it, such as
@@ -43,8 +43,8 @@ spark = (
     SparkSession.builder.appName("replace-orders")
     .config(
         "spark.jars.packages",
-        "io.unitycatalog:unitycatalog-spark_4.1_2.13:0.7.0,"
-        "io.delta:delta-spark_4.1_2.13:4.3.1",
+        "io.unitycatalog:unitycatalog-spark_4.1_2.13:0.8.0,"
+        "io.delta:delta-spark_4.1_2.13:4.4.1",
     )
     .config("spark.sql.extensions", "io.delta.sql.DeltaSparkSessionExtension")
     .config(

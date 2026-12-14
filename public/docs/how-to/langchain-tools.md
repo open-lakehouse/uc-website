@@ -27,9 +27,9 @@ companions:
     requires-python: "==3.12.*"
     services: ["unitycatalog", "mlflow"]
 environment:
-  title: "Unity Catalog 0.7.0 with MLflow, simulated S3, and PostgreSQL"
+  title: "Unity Catalog 0.8.0 with MLflow, simulated S3, and PostgreSQL"
   dir: "uc-docs-env/uc-mlflow"
-  start: ["curl -fsSL https://unitycatalog.io/docs/env/uc-mlflow.tar.gz | tar -xz", "cd uc-docs-env/uc-mlflow && docker compose up -d --wait", "export AWS_ALLOW_HTTP=true", "export AWS_ENDPOINT_URL=http://localhost:9000", "export AWS_ENDPOINT_URL_S3=http://localhost:9000", "export AWS_REGION=us-east-1", "export MLFLOW_AI_GATEWAY_URL=http://localhost:8080/ai-gateway", "export MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD=false", "export MLFLOW_ENABLE_PROXY_MULTIPART_UPLOAD=false", "export MLFLOW_REGISTRY_URI=uc:http://localhost:8080", "export MLFLOW_TRACKING_URI=http://localhost:8080", "export UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog"]
+  start: ["curl -fsSL https://unitycatalog.io/docs/env/uc-mlflow.tar.gz | tar -xz", "export MLFLOW_CRYPTO_KEK_PASSPHRASE=\"${MLFLOW_CRYPTO_KEK_PASSPHRASE:-$(openssl rand -base64 32)}\"", "export UC_SERVER_CREDENTIAL_ENCRYPTION_KEY=\"${UC_SERVER_CREDENTIAL_ENCRYPTION_KEY:-$(openssl rand -base64 32)}\"", "cd uc-docs-env/uc-mlflow && docker compose up -d --wait", "export AWS_ALLOW_HTTP=true", "export AWS_ENDPOINT_URL=http://localhost:9000", "export AWS_ENDPOINT_URL_S3=http://localhost:9000", "export AWS_REGION=us-east-1", "export MLFLOW_AI_GATEWAY_URL=http://localhost:8080/ai-gateway", "export MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD=false", "export MLFLOW_ENABLE_PROXY_MULTIPART_UPLOAD=false", "export MLFLOW_REGISTRY_URI=uc:http://localhost:8080", "export MLFLOW_TRACKING_URI=http://localhost:8080", "export UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog"]
   stop: "docker compose down"
   elements: ["envoy", "mlflow", "postgresql", "rustfs", "unityCatalogServer"]
   index: "https://unitycatalog.io/docs/env/environments.json"
@@ -39,10 +39,12 @@ environment:
 
 CI-tested scripts that run this page's examples end to end. A script that exits 0 has passed its checks.
 
-They need Unity Catalog 0.7.0 with MLflow, simulated S3, and PostgreSQL running. To start it (also `environment` in this file's frontmatter):
+They need Unity Catalog 0.8.0 with MLflow, simulated S3, and PostgreSQL running. To start it (also `environment` in this file's frontmatter):
 
 ```bash
 curl -fsSL https://unitycatalog.io/docs/env/uc-mlflow.tar.gz | tar -xz
+export MLFLOW_CRYPTO_KEK_PASSPHRASE="${MLFLOW_CRYPTO_KEK_PASSPHRASE:-$(openssl rand -base64 32)}"
+export UC_SERVER_CREDENTIAL_ENCRYPTION_KEY="${UC_SERVER_CREDENTIAL_ENCRYPTION_KEY:-$(openssl rand -base64 32)}"
 cd uc-docs-env/uc-mlflow && docker compose up -d --wait
 export AWS_ALLOW_HTTP=true
 export AWS_ENDPOINT_URL=http://localhost:9000
@@ -69,7 +71,7 @@ Register Python functions in [Unity Catalog](https://unitycatalog.io/docs/explan
 > **Prerequisites**
 >
 > - [Docker](https://docs.docker.com/get-started/get-docker/) with Compose v2, for the local environment.
-> - Unity Catalog 0.7.0 with MLflow, simulated S3, and PostgreSQL, running: [Run a local Unity Catalog server](https://unitycatalog.io/docs/how-to/run-local-server/).
+> - Unity Catalog 0.8.0 with MLflow, simulated S3, and PostgreSQL, running: [Run a local Unity Catalog server](https://unitycatalog.io/docs/how-to/run-local-server/).
 > - [uv](https://docs.astral.sh/uv/getting-started/installation/).
 > - With authorization enabled, the privileges for each task: [Control who can call a function](#control-who-can-call-a-function).
 
@@ -103,7 +105,7 @@ client = UnitycatalogFunctionClient(api_client=api)
 
 > **Tip**
 >
-> Always pass this client to the toolkit as `client=`. Without it, the toolkit uses the default client set with `set_uc_function_client`. If none is set, it [tries a Databricks client](https://github.com/unitycatalog/unitycatalog/blob/v0.7.0/ai/core/src/unitycatalog/ai/core/base.py) when Databricks Connect with serverless support is installed. Otherwise it raises `ValueError: No client provided, either set the client when creating a
+> Always pass this client to the toolkit as `client=`. Without it, the toolkit uses the default client set with `set_uc_function_client`. If none is set, it [tries a Databricks client](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/ai/core/src/unitycatalog/ai/core/base.py) when Databricks Connect with serverless support is installed. Otherwise it raises `ValueError: No client provided, either set the client when creating a
 > toolkit or set the default client using
 > unitycatalog.ai.core.client.set_uc_function_client(client).`
 
@@ -224,7 +226,7 @@ print([tool.name for tool in tools])
 # ['tools__pricing__order_total', 'tools__pricing__shipping_cost']
 ```
 
-A name longer than 64 characters is [cut to its last 64](https://github.com/unitycatalog/unitycatalog/blob/v0.7.0/ai/core/src/unitycatalog/ai/core/utils/function_processing_utils.py).
+A name longer than 64 characters is [cut to its last 64](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/ai/core/src/unitycatalog/ai/core/utils/function_processing_utils.py).
 
 To include every function in a schema, use `catalog.schema.*`:
 
@@ -444,7 +446,7 @@ model = ChatMlflow(target_uri="http://localhost:5050", endpoint="chat")
 
 ## Control who can call a function
 
-The toolkit fetches each function from the server when you build a tool, and the client fetches it again on every call ([toolkit](https://github.com/unitycatalog/unitycatalog/blob/v0.7.0/ai/integrations/langchain/src/unitycatalog/ai/langchain/toolkit.py), [client](https://github.com/unitycatalog/unitycatalog/blob/v0.7.0/ai/core/src/unitycatalog/ai/core/client.py)). With authorization enabled, the server returns a function to a caller who ([`FunctionService.java`](https://github.com/unitycatalog/unitycatalog/blob/v0.7.0/server/src/main/java/io/unitycatalog/server/service/FunctionService.java)):
+The toolkit fetches each function from the server when you build a tool, and the client fetches it again on every call ([toolkit](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/ai/integrations/langchain/src/unitycatalog/ai/langchain/toolkit.py), [client](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/ai/core/src/unitycatalog/ai/core/client.py)). With authorization enabled, the server returns a function to a caller who ([`FunctionService.java`](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/server/src/main/java/io/unitycatalog/server/service/FunctionService.java)):
 
 - owns the metastore or the function's catalog,
 - owns the function's schema and has `USE CATALOG` on its catalog, or

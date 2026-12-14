@@ -1,6 +1,6 @@
 ///usr/bin/env jbang "$0" "$@" ; exit $?
 //JAVA 11+
-//DEPS io.unitycatalog:unitycatalog-client:0.7.0
+//DEPS io.unitycatalog:unitycatalog-client:0.8.0
 
 // Manage Unity Catalog objects from Java with the unitycatalog-client SDK.
 //
@@ -54,7 +54,7 @@ public class JavaClient {
     List<String> names = new ArrayList<>();
     String pageToken = null;
     do {
-      ListCatalogsResponse page = catalogs.listCatalogs(pageToken, 1);
+      ListCatalogsResponse page = catalogs.listCatalogs(pageToken, 1, null);
       page.getCatalogs().forEach(c -> names.add(c.getName()));
       pageToken = page.getNextPageToken();
     } while (pageToken != null && !pageToken.isEmpty());
@@ -72,17 +72,17 @@ public class JavaClient {
             column("amount", ColumnTypeName.DOUBLE, "double", "double", 1))));
     System.out.println(orders.getTableId());
 
-    tables.listTables("retail", "sales", 50, null).getTables()
+    tables.listTables("retail", "sales", 50, null, null).getTables()
         .forEach(t -> System.out.println(t.getName() + " " + t.getTableType()));
 
-    TableInfo found = tables.getTable("retail.sales.orders", false, false);
+    TableInfo found = tables.getTable("retail.sales.orders", false, false, null);
     System.out.println(found.getStorageLocation());
     found.getColumns().forEach(c -> System.out.println(c.getName() + " " + c.getTypeText()));
     List<String> columns = found.getColumns().stream().map(ColumnInfo::getName).toList();
 
     int status = 0;
     try {
-      tables.getTable("retail.sales.returns", false, false);
+      tables.getTable("retail.sales.returns", false, false, null);
     } catch (ApiException e) {
       status = e.getCode();
       System.out.println("HTTP " + status + ": " + e.getResponseBody());
@@ -98,7 +98,7 @@ public class JavaClient {
     catalogs.deleteCatalog("retail", true);
     int gone = 0;
     try {
-      catalogs.getCatalog("retail");
+      catalogs.getCatalog("retail", null);
     } catch (ApiException e) {
       gone = e.getCode();
     }

@@ -19,7 +19,7 @@ CI-tested scripts that run this page's examples end to end. A script that exits 
 - [`run_server.sh`](https://unitycatalog.io/docs/how-to/run-server-with-java/snippets/run_server.sh) (Shell): Run the Unity Catalog server from its Maven artifact with JBang, keep its metadata in an H2 file, and query it. Each region is one step of the page.
   - run: `bash run_server.sh`
 
-The [Unity Catalog](https://unitycatalog.io/docs/explanation/what-is-unity-catalog/ "The open-source reference server implementing the Unity Catalog specification.") server is published to Maven Central as a runnable jar, `io.unitycatalog:unitycatalog-server:0.7.0`. [JBang](https://www.jbang.dev) downloads it with its dependencies and starts it, so you can run the server on any machine with a JDK, without Docker or a source checkout. To run it in a container instead, see [Run a local Unity Catalog server](https://unitycatalog.io/docs/how-to/run-local-server/).
+The [Unity Catalog](https://unitycatalog.io/docs/explanation/what-is-unity-catalog/ "The open-source reference server implementing the Unity Catalog specification.") server is published to Maven Central as a runnable jar, `io.unitycatalog:unitycatalog-server:0.8.0`. [JBang](https://www.jbang.dev) downloads it with its dependencies and starts it, so you can run the server on any machine with a JDK, without Docker or a source checkout. To run it in a container instead, see [Run a local Unity Catalog server](https://unitycatalog.io/docs/how-to/run-local-server/).
 
 > **Prerequisites**
 >
@@ -35,7 +35,8 @@ Make a folder for the server and start it from there:
 
 ```bash
 mkdir -p uc-server && cd uc-server
-jbang io.unitycatalog:unitycatalog-server:0.7.0 --port 8080
+jbang --main io.unitycatalog.server.UnityCatalogServer \
+  io.unitycatalog:unitycatalog-server:0.8.0 --port 8080
 ```
 
 The first start downloads the server's dependencies. The server then runs in the foreground on `http://localhost:8080`, and prints its banner. Stop it with Ctrl+C. To use another port, change `--port`.
@@ -67,7 +68,7 @@ curl -s -X POST http://localhost:8080/api/2.1/unity-catalog/catalogs \
 
 ## Keep the metadata between restarts
 
-Without configuration, the server keeps its metadata in an in-memory H2 database, so a restart discards every catalog. To keep it in an H2 file instead, stop the server and write `etc/conf/hibernate.properties` from the folder you started it in:
+Without configuration, the server keeps its metadata in an in-memory H2 database, so a restart discards every catalog. To keep it in an H2 file instead, stop the server, write `etc/conf/hibernate.properties` from the folder you started it in, and create the database's tables:
 
 `run_server.sh`
 
@@ -76,11 +77,13 @@ cd uc-server
 cat > etc/conf/hibernate.properties <<'EOF'
 hibernate.connection.driver_class=org.h2.Driver
 hibernate.connection.url=jdbc:h2:file:./etc/db/h2db;DB_CLOSE_DELAY=-1
-hibernate.hbm2ddl.auto=update
 EOF
+touch etc/conf/server.properties
+jbang --main io.unitycatalog.server.UnityCatalogServer \
+  io.unitycatalog:unitycatalog-server:0.8.0 --upgrade-schema
 ```
 
-Start the server again. It creates its tables in `etc/db/` and keeps them across restarts.
+The server doesn't create or change its tables when it starts, so run `--upgrade-schema` once more after each upgrade of the server. Start the server again: it keeps its metadata in `etc/db/` across restarts.
 
 For a database other people or servers share, use PostgreSQL. The server artifact doesn't depend on the PostgreSQL JDBC driver, so add `org.postgresql:postgresql` to the server's classpath, then follow [Configure PostgreSQL as the metadata database](https://unitycatalog.io/docs/how-to/configure-backend-db/).
 

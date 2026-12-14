@@ -20,7 +20,7 @@ scripts use the same calls to manage catalog objects.
 ::::journey
 ## Start the environment
 
-Download the docs' environment and start Unity Catalog 0.7.0. Already running it? Skip this.
+Download the docs' environment and start Unity Catalog 0.8.0. Already running it? Skip this.
 
 ```bash
 curl -fsSL https://unitycatalog.io/docs/env/unitycatalog.tar.gz | tar -xz
@@ -29,13 +29,13 @@ export UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog
 ```
 
 ```trestle /docs/assets/trestle/unitycatalog/diagram.trestle-graph.json
-The services Unity Catalog 0.7.0 runs and how clients reach them
+The services Unity Catalog 0.8.0 runs and how clients reach them
 ```
 
 ```mermaid fallback
 flowchart LR
     n0(["<b>Clients</b>"]):::clients
-    n1["<b>Unity Catalog</b><br/>data catalog"]:::component
+    n1["<b>Unity Catalog (OSS)</b><br/>data catalog"]:::component
     n0 -->|":8080"| n1
     classDef clients fill:#f1f5f9,stroke:#64748b
     classDef gateway fill:#ede9fe,stroke:#7c3aed
@@ -51,7 +51,7 @@ Open a Python session with the
 client installed:
 
 ```bash
-uv run --with unitycatalog-client==0.7.0 python -m asyncio
+uv run --with unitycatalog-client==0.8.0 python -m asyncio
 ```
 
 Enter each of the following snippets in it, in order.

@@ -54,9 +54,9 @@
 
 ## API reference
 
-- [Unity Catalog REST API](https://unitycatalog.io/docs/api/catalog/) ([md](https://unitycatalog.io/docs/api/catalog.md), [OpenAPI](https://raw.githubusercontent.com/unitycatalog/unitycatalog/v0.7.0/api/all.yaml)): Catalogs, schemas, tables, volumes, functions, registered models, temporary credentials, and permissions.
-- [Unity Control API](https://unitycatalog.io/docs/api/control/) ([md](https://unitycatalog.io/docs/api/control.md), [OpenAPI](https://raw.githubusercontent.com/unitycatalog/unitycatalog/v0.7.0/api/control.yaml)): SCIM user management, token exchange, and logout on the Unity Catalog server.
-- [UC Delta API](https://unitycatalog.io/docs/api/delta/) ([md](https://unitycatalog.io/docs/api/delta.md), [OpenAPI](https://raw.githubusercontent.com/unitycatalog/unitycatalog/v0.7.0/api/delta.yaml)): The Delta-native REST catalog for Delta clients: configuration, tables and commits, and temporary credentials.
+- [Unity Catalog REST API](https://unitycatalog.io/docs/api/catalog/) ([md](https://unitycatalog.io/docs/api/catalog.md), [OpenAPI](https://raw.githubusercontent.com/unitycatalog/unitycatalog/v0.8.0/api/all.yaml)): Catalogs, schemas, tables, volumes, functions, registered models, temporary credentials, and permissions.
+- [Unity Control API](https://unitycatalog.io/docs/api/control/) ([md](https://unitycatalog.io/docs/api/control.md), [OpenAPI](https://raw.githubusercontent.com/unitycatalog/unitycatalog/v0.8.0/api/control.yaml)): SCIM user management, token exchange, and logout on the Unity Catalog server.
+- [UC Delta API](https://unitycatalog.io/docs/api/delta/) ([md](https://unitycatalog.io/docs/api/delta.md), [OpenAPI](https://raw.githubusercontent.com/unitycatalog/unitycatalog/v0.8.0/api/delta.yaml)): The Delta-native REST catalog for Delta clients: configuration, tables and commits, and temporary credentials.
 - [Iceberg REST Catalog API](https://unitycatalog.io/docs/api/iceberg/) ([md](https://unitycatalog.io/docs/api/iceberg.md), [OpenAPI](https://raw.githubusercontent.com/apache/iceberg/apache-iceberg-1.11.0/open-api/rest-catalog-open-api.yaml)): The Apache Iceberg REST Catalog spec, which Unity Catalog implements at /api/2.1/unity-catalog/iceberg.
 
 ## Resources

@@ -12,7 +12,7 @@ volumes, functions, and registered models. For how these objects relate, see
 
 :::prerequisites
 - [Docker](https://docs.docker.com/get-started/get-docker/) with Compose v2, for the local environment.
-- Unity Catalog 0.7.0, running: [Run a local Unity Catalog server](/docs/how-to/run-local-server/).
+- Unity Catalog 0.8.0, running: [Run a local Unity Catalog server](/docs/how-to/run-local-server/).
 - [uv](https://docs.astral.sh/uv/getting-started/installation/), for the Python
   examples.
 :::
@@ -25,7 +25,7 @@ Set up the client for your interface:
 Start Python with the SDK:
 
 ```bash
-uv run --with unitycatalog-client==0.7.0 python -m asyncio
+uv run --with unitycatalog-client==0.8.0 python -m asyncio
 ```
 
 ```python title="catalogs.py" script="/docs/how-to/manage-catalogs-and-schemas/snippets/catalogs.py"

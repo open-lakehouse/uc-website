@@ -14,9 +14,9 @@ companions:
     requires-python: "==3.12.*"
     services: ["unitycatalog", "mlflow"]
 environment:
-  title: "Unity Catalog 0.7.0 with MLflow, simulated S3, and PostgreSQL"
+  title: "Unity Catalog 0.8.0 with MLflow, simulated S3, and PostgreSQL"
   dir: "uc-docs-env/uc-mlflow"
-  start: ["curl -fsSL https://unitycatalog.io/docs/env/uc-mlflow.tar.gz | tar -xz", "cd uc-docs-env/uc-mlflow && docker compose up -d --wait", "export AWS_ALLOW_HTTP=true", "export AWS_ENDPOINT_URL=http://localhost:9000", "export AWS_ENDPOINT_URL_S3=http://localhost:9000", "export AWS_REGION=us-east-1", "export MLFLOW_AI_GATEWAY_URL=http://localhost:8080/ai-gateway", "export MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD=false", "export MLFLOW_ENABLE_PROXY_MULTIPART_UPLOAD=false", "export MLFLOW_REGISTRY_URI=uc:http://localhost:8080", "export MLFLOW_TRACKING_URI=http://localhost:8080", "export UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog"]
+  start: ["curl -fsSL https://unitycatalog.io/docs/env/uc-mlflow.tar.gz | tar -xz", "export MLFLOW_CRYPTO_KEK_PASSPHRASE=\"${MLFLOW_CRYPTO_KEK_PASSPHRASE:-$(openssl rand -base64 32)}\"", "export UC_SERVER_CREDENTIAL_ENCRYPTION_KEY=\"${UC_SERVER_CREDENTIAL_ENCRYPTION_KEY:-$(openssl rand -base64 32)}\"", "cd uc-docs-env/uc-mlflow && docker compose up -d --wait", "export AWS_ALLOW_HTTP=true", "export AWS_ENDPOINT_URL=http://localhost:9000", "export AWS_ENDPOINT_URL_S3=http://localhost:9000", "export AWS_REGION=us-east-1", "export MLFLOW_AI_GATEWAY_URL=http://localhost:8080/ai-gateway", "export MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD=false", "export MLFLOW_ENABLE_PROXY_MULTIPART_UPLOAD=false", "export MLFLOW_REGISTRY_URI=uc:http://localhost:8080", "export MLFLOW_TRACKING_URI=http://localhost:8080", "export UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog"]
   stop: "docker compose down"
   elements: ["envoy", "mlflow", "postgresql", "rustfs", "unityCatalogServer"]
   index: "https://unitycatalog.io/docs/env/environments.json"
@@ -26,10 +26,12 @@ environment:
 
 CI-tested scripts that run this page's examples end to end. A script that exits 0 has passed its checks.
 
-They need Unity Catalog 0.7.0 with MLflow, simulated S3, and PostgreSQL running. To start it (also `environment` in this file's frontmatter):
+They need Unity Catalog 0.8.0 with MLflow, simulated S3, and PostgreSQL running. To start it (also `environment` in this file's frontmatter):
 
 ```bash
 curl -fsSL https://unitycatalog.io/docs/env/uc-mlflow.tar.gz | tar -xz
+export MLFLOW_CRYPTO_KEK_PASSPHRASE="${MLFLOW_CRYPTO_KEK_PASSPHRASE:-$(openssl rand -base64 32)}"
+export UC_SERVER_CREDENTIAL_ENCRYPTION_KEY="${UC_SERVER_CREDENTIAL_ENCRYPTION_KEY:-$(openssl rand -base64 32)}"
 cd uc-docs-env/uc-mlflow && docker compose up -d --wait
 export AWS_ALLOW_HTTP=true
 export AWS_ENDPOINT_URL=http://localhost:9000
@@ -60,7 +62,7 @@ Unity Catalog keeps the governed side of the model: the registered model, its ve
 
 A registered model lives in a schema next to tables, volumes, and functions, and has a three-level name, `catalog.schema.model`. Each registration adds a version with the next number: 1, 2, 3. A version records its `status`, a `storage_location` for its files, and two links back to MLflow. `source` holds the logged model's URI, `models:/m-<id>`. `run_id` holds the run's ID when you register from a `runs:/<run-id>/<path>` URI, and stays empty when you register from `models:/m-<id>`.
 
-The server chooses a registered model's storage when the model is created. It uses the schema's managed storage, or the catalog's if the schema has none ([`ModelRepository.java`](https://github.com/unitycatalog/unitycatalog/blob/v0.7.0/server/src/main/java/io/unitycatalog/server/persist/ModelRepository.java#L241-L245), [`ExternalLocationUtils.java`](https://github.com/unitycatalog/unitycatalog/blob/v0.7.0/server/src/main/java/io/unitycatalog/server/persist/utils/ExternalLocationUtils.java#L668-L688)). If neither has managed storage, creating the model fails. Each version then gets its own folder under the model's location. In the `uc-mlflow` environment, a version of a model in the `unity` catalog lands at `s3://amzn-s3-demo-bucket/unity/__unitystorage/catalogs/<id>/models/<id>/versions/<id>`.
+The server chooses a registered model's storage when the model is created. It uses the schema's managed storage, or the catalog's if the schema has none ([`ModelRepository.java`](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/server/src/main/java/io/unitycatalog/server/persist/ModelRepository.java#L241-L245), [`ExternalLocationUtils.java`](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/server/src/main/java/io/unitycatalog/server/persist/utils/ExternalLocationUtils.java#L668-L688)). If neither has managed storage, creating the model fails. Each version then gets its own folder under the model's location. In the `uc-mlflow` environment, a version of a model in the `unity` catalog lands at `s3://amzn-s3-demo-bucket/unity/__unitystorage/catalogs/<id>/models/<id>/versions/<id>`.
 
 A registered model is a securable, so the [privilege model](https://unitycatalog.io/docs/explanation/uc-basics/#ownership-and-privileges) applies to it when authorization is enabled. The `uc-mlflow` environment runs with authorization disabled. Creating a model takes `CREATE MODEL` on the schema. Using one takes `EXECUTE` on the model, plus `USE SCHEMA` on its schema and `USE CATALOG` on its catalog. Versions aren't securables of their own: the privileges on the model cover every version.
 
@@ -76,7 +78,7 @@ flowchart LR
     n1{{"<b>Envoy</b><br/>gateway"}}:::gateway
     n2["<b>Postgres</b><br/>relational db"]:::component
     n3["<b>RustFS</b><br/>object store"]:::component
-    n4["<b>Unity Catalog</b><br/>data catalog"]:::component
+    n4["<b>Unity Catalog (OSS)</b><br/>data catalog"]:::component
     n5["<b>MLflow</b><br/>experiment tracking"]:::component
     n0 -->|":8080"| n1
     n0 -->|":9000"| n1
@@ -131,7 +133,7 @@ Unity Catalog's registry, and MLflow's store for it, leave out several features 
 
 A check links the published page whose tests prove that the client can do the operation. A cross links the page whose tests show the client refusing it: MLflow can't rename a model or use an alias. A dash marks a pair that no published page tests.
 
-| Operation                 | [uc CLI 0.7](https://unitycatalog.io/docs/how-to/run-local-server/#run-the-uc-cli "Command-line client for managing Unity Catalog objects and storage access.") | [Python SDK 0.7](https://pypi.org/project/unitycatalog-client/ "Generated asynchronous Python client for Unity Catalog REST APIs.") | [MLflow 3.17](https://mlflow.org "Open source platform for the ML lifecycle: experiment tracking, model registry, and deployment.") |
+| Operation                 | [uc CLI 0.8](https://unitycatalog.io/docs/how-to/run-local-server/#run-the-uc-cli "Command-line client for managing Unity Catalog objects and storage access.") | [Python SDK 0.8](https://pypi.org/project/unitycatalog-client/ "Generated asynchronous Python client for Unity Catalog REST APIs.") | [MLflow 3.17](https://mlflow.org "Open source platform for the ML lifecycle: experiment tracking, model registry, and deployment.") |
 | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
 | Register a model version  | —                                                                                                                                                               | —                                                                                                                                   | [✓](https://unitycatalog.io/docs/how-to/manage-models/#register-a-model-version)                                                    |
 | View models and versions  | [✓](https://unitycatalog.io/docs/how-to/manage-models/#view-models-and-versions)                                                                                | [✓](https://unitycatalog.io/docs/how-to/manage-models/#view-models-and-versions)                                                    | [✓](https://unitycatalog.io/docs/how-to/manage-models/#view-models-and-versions)                                                    |

@@ -6,7 +6,7 @@ diataxis: how-to
 ---
 
 The [Unity Catalog](/docs/explanation/what-is-unity-catalog/ "The open-source reference server implementing the Unity Catalog specification.") server is published to Maven
-Central as a runnable jar, `io.unitycatalog:unitycatalog-server:0.7.0`.
+Central as a runnable jar, `io.unitycatalog:unitycatalog-server:0.8.0`.
 [JBang](https://www.jbang.dev) downloads it with its dependencies and starts
 it, so you can run the server on any machine with a JDK, without Docker or a
 source checkout. To run it in a container instead, see
@@ -24,7 +24,8 @@ Make a folder for the server and start it from there:
 
 ```bash title="run_server.sh" script="/docs/how-to/run-server-with-java/snippets/run_server.sh"
 mkdir -p uc-server && cd uc-server
-jbang io.unitycatalog:unitycatalog-server:0.7.0 --port 8080
+jbang --main io.unitycatalog.server.UnityCatalogServer \
+  io.unitycatalog:unitycatalog-server:0.8.0 --port 8080
 ```
 
 The first start downloads the server's dependencies. The server then runs in
@@ -62,20 +63,23 @@ curl -s -X POST http://localhost:8080/api/2.1/unity-catalog/catalogs \
 
 Without configuration, the server keeps its metadata in an in-memory H2
 database, so a restart discards every catalog. To keep it in an H2 file
-instead, stop the server and write `etc/conf/hibernate.properties` from the
-folder you started it in:
+instead, stop the server, write `etc/conf/hibernate.properties` from the
+folder you started it in, and create the database's tables:
 
 ```bash title="run_server.sh" script="/docs/how-to/run-server-with-java/snippets/run_server.sh"
 cd uc-server
 cat > etc/conf/hibernate.properties <<'EOF'
 hibernate.connection.driver_class=org.h2.Driver
 hibernate.connection.url=jdbc:h2:file:./etc/db/h2db;DB_CLOSE_DELAY=-1
-hibernate.hbm2ddl.auto=update
 EOF
+touch etc/conf/server.properties
+jbang --main io.unitycatalog.server.UnityCatalogServer \
+  io.unitycatalog:unitycatalog-server:0.8.0 --upgrade-schema
 ```
 
-Start the server again. It creates its tables in `etc/db/` and keeps them
-across restarts.
+The server doesn't create or change its tables when it starts, so run
+`--upgrade-schema` once more after each upgrade of the server. Start the
+server again: it keeps its metadata in `etc/db/` across restarts.
 
 For a database other people or servers share, use PostgreSQL. The server
 artifact doesn't depend on the PostgreSQL JDBC driver, so add

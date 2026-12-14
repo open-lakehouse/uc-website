@@ -20,7 +20,7 @@ companions:
     requires-python: ">=3.11"
     services: ["unitycatalog"]
 environment:
-  title: "Unity Catalog 0.7.0"
+  title: "Unity Catalog 0.8.0"
   dir: "uc-docs-env/unitycatalog"
   start: ["curl -fsSL https://unitycatalog.io/docs/env/unitycatalog.tar.gz | tar -xz", "cd uc-docs-env/unitycatalog && docker compose up -d --wait", "export UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog"]
   stop: "docker compose down"
@@ -32,7 +32,7 @@ environment:
 
 CI-tested scripts that run this page's examples end to end. A script that exits 0 has passed its checks.
 
-They need Unity Catalog 0.7.0 running. To start it (also `environment` in this file's frontmatter):
+They need Unity Catalog 0.8.0 running. To start it (also `environment` in this file's frontmatter):
 
 ```bash
 curl -fsSL https://unitycatalog.io/docs/env/unitycatalog.tar.gz | tar -xz
@@ -50,7 +50,7 @@ A metric view stores dimensions and measures in Unity Catalog as YAML. The catal
 > **Prerequisites**
 >
 > - [Docker](https://docs.docker.com/get-started/get-docker/) with Compose v2, for the local environment.
-> - Unity Catalog 0.7.0, running: [Run a local Unity Catalog server](https://unitycatalog.io/docs/how-to/run-local-server/).
+> - Unity Catalog 0.8.0, running: [Run a local Unity Catalog server](https://unitycatalog.io/docs/how-to/run-local-server/).
 > - The TPC-H sample in `samples.tpch`: [Seed TPC-H data into Unity Catalog](https://unitycatalog.io/docs/how-to/seed-tpch-data/).
 > - [uv](https://docs.astral.sh/uv/getting-started/installation/).
 > - [Java 17](https://adoptium.net/temurin/releases/?version=17).
@@ -87,7 +87,7 @@ builder = (
     SparkSession.builder.appName("metric-views")
     .config(
         "spark.jars.packages",
-        "io.unitycatalog:unitycatalog-spark_4.2_2.13:0.7.0,"
+        "io.unitycatalog:unitycatalog-spark_4.2_2.13:0.8.0,"
         "io.delta:delta-spark_4.2_2.13:4.4.1",
     )
     .config("spark.sql.extensions", "io.delta.sql.DeltaSparkSessionExtension")
@@ -309,7 +309,7 @@ You can store a definition without Spark, for example from a deployment pipeline
 - `columns`: every dimension and then every measure, in order, with the type Spark computes for it. Spark uses these as the view's schema, so a wrong type fails at query time, with an error such as `Cannot up cast`. Read the types off `DESCRIBE` of a view Spark created from the same definition.
 - `view_dependencies`: at least one table the definition reads.
 
-From a Python session with the Unity Catalog client (`uv run --with unitycatalog-client==0.7.0 python`), in the folder with `orders_metrics.yaml`, and with no `samples.tpch.orders_metrics` in the catalog yet:
+From a Python session with the Unity Catalog client (`uv run --with unitycatalog-client==0.8.0 python`), in the folder with `orders_metrics.yaml`, and with no `samples.tpch.orders_metrics` in the catalog yet:
 
 `register_metric_view.py`
 

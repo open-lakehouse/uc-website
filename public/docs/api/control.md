@@ -2,14 +2,14 @@
 title: "Unity Control API"
 description: "SCIM user management, token exchange, and logout on the Unity Catalog server."
 canonical: https://unitycatalog.io/docs/api/control/
-openapi: https://raw.githubusercontent.com/unitycatalog/unitycatalog/v0.7.0/api/control.yaml
+openapi: https://raw.githubusercontent.com/unitycatalog/unitycatalog/v0.8.0/api/control.yaml
 ---
 
 # Unity Control API
 
 SCIM user management, token exchange, and logout on the Unity Catalog server.
 
-OpenAPI document: <https://raw.githubusercontent.com/unitycatalog/unitycatalog/v0.7.0/api/control.yaml> ([v0.7.0](https://github.com/unitycatalog/unitycatalog/blob/v0.7.0/api/control.yaml)).
+OpenAPI document: <https://raw.githubusercontent.com/unitycatalog/unitycatalog/v0.8.0/api/control.yaml> ([v0.8.0](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/api/control.yaml)).
 
 Paths are relative to `http://localhost:8080/api/1.0/unity-control`.
 
@@ -25,4 +25,4 @@ Paths are relative to `http://localhost:8080/api/1.0/unity-control`.
 ## OAuth2
 
 - `POST /auth/tokens`: Get a token using an OAuth2 flow
-- `POST /auth/logout`: Revoke access token cookie
+- `POST /auth/logout`: Log out and revoke the access token

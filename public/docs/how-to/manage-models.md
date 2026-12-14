@@ -24,9 +24,9 @@ companions:
     requires-python: ">=3.11"
     services: ["unitycatalog"]
 environment:
-  title: "Unity Catalog 0.7.0 with MLflow, simulated S3, and PostgreSQL"
+  title: "Unity Catalog 0.8.0 with MLflow, simulated S3, and PostgreSQL"
   dir: "uc-docs-env/uc-mlflow"
-  start: ["curl -fsSL https://unitycatalog.io/docs/env/uc-mlflow.tar.gz | tar -xz", "cd uc-docs-env/uc-mlflow && docker compose up -d --wait", "export AWS_ALLOW_HTTP=true", "export AWS_ENDPOINT_URL=http://localhost:9000", "export AWS_ENDPOINT_URL_S3=http://localhost:9000", "export AWS_REGION=us-east-1", "export MLFLOW_AI_GATEWAY_URL=http://localhost:8080/ai-gateway", "export MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD=false", "export MLFLOW_ENABLE_PROXY_MULTIPART_UPLOAD=false", "export MLFLOW_REGISTRY_URI=uc:http://localhost:8080", "export MLFLOW_TRACKING_URI=http://localhost:8080", "export UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog"]
+  start: ["curl -fsSL https://unitycatalog.io/docs/env/uc-mlflow.tar.gz | tar -xz", "export MLFLOW_CRYPTO_KEK_PASSPHRASE=\"${MLFLOW_CRYPTO_KEK_PASSPHRASE:-$(openssl rand -base64 32)}\"", "export UC_SERVER_CREDENTIAL_ENCRYPTION_KEY=\"${UC_SERVER_CREDENTIAL_ENCRYPTION_KEY:-$(openssl rand -base64 32)}\"", "cd uc-docs-env/uc-mlflow && docker compose up -d --wait", "export AWS_ALLOW_HTTP=true", "export AWS_ENDPOINT_URL=http://localhost:9000", "export AWS_ENDPOINT_URL_S3=http://localhost:9000", "export AWS_REGION=us-east-1", "export MLFLOW_AI_GATEWAY_URL=http://localhost:8080/ai-gateway", "export MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD=false", "export MLFLOW_ENABLE_PROXY_MULTIPART_UPLOAD=false", "export MLFLOW_REGISTRY_URI=uc:http://localhost:8080", "export MLFLOW_TRACKING_URI=http://localhost:8080", "export UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog"]
   stop: "docker compose down"
   elements: ["envoy", "mlflow", "postgresql", "rustfs", "unityCatalogServer"]
   index: "https://unitycatalog.io/docs/env/environments.json"
@@ -36,10 +36,12 @@ environment:
 
 CI-tested scripts that run this page's examples end to end. A script that exits 0 has passed its checks.
 
-They need Unity Catalog 0.7.0 with MLflow, simulated S3, and PostgreSQL running. To start it (also `environment` in this file's frontmatter):
+They need Unity Catalog 0.8.0 with MLflow, simulated S3, and PostgreSQL running. To start it (also `environment` in this file's frontmatter):
 
 ```bash
 curl -fsSL https://unitycatalog.io/docs/env/uc-mlflow.tar.gz | tar -xz
+export MLFLOW_CRYPTO_KEK_PASSPHRASE="${MLFLOW_CRYPTO_KEK_PASSPHRASE:-$(openssl rand -base64 32)}"
+export UC_SERVER_CREDENTIAL_ENCRYPTION_KEY="${UC_SERVER_CREDENTIAL_ENCRYPTION_KEY:-$(openssl rand -base64 32)}"
 cd uc-docs-env/uc-mlflow && docker compose up -d --wait
 export AWS_ALLOW_HTTP=true
 export AWS_ENDPOINT_URL=http://localhost:9000
@@ -64,12 +66,12 @@ A [registered model](https://unitycatalog.io/docs/explanation/models-and-mlflow/
 
 On this page, MLflow uploads a version's files and loads them. MLflow, the Python SDK, and the CLI all view, update, and delete models and versions, and only the SDK and the CLI rename them.
 
-Each task lists the privileges that the server's [authorization rules for models](https://github.com/unitycatalog/unitycatalog/blob/v0.7.0/server/src/main/java/io/unitycatalog/server/service/ModelService.java) require when authorization is enabled.
+Each task lists the privileges that the server's [authorization rules for models](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/server/src/main/java/io/unitycatalog/server/service/ModelService.java) require when authorization is enabled.
 
 > **Prerequisites**
 >
 > - [Docker](https://docs.docker.com/get-started/get-docker/) with Compose v2, for the local environment.
-> - Unity Catalog 0.7.0 with MLflow, simulated S3, and PostgreSQL, running: [Run a local Unity Catalog server](https://unitycatalog.io/docs/how-to/run-local-server/).
+> - Unity Catalog 0.8.0 with MLflow, simulated S3, and PostgreSQL, running: [Run a local Unity Catalog server](https://unitycatalog.io/docs/how-to/run-local-server/).
 > - [uv](https://docs.astral.sh/uv/getting-started/installation/).
 > - A catalog with managed storage, such as `unity`, and a schema in it, such as `unity.manage_models`: [Manage catalogs and schemas](https://unitycatalog.io/docs/how-to/manage-catalogs-and-schemas/).
 > - For the Python SDK and CLI examples, the model `unity.manage_models.linear` with versions 1 and 2, registered with MLflow as in [Register a model version](#register-a-model-version).
@@ -109,7 +111,7 @@ client = MlflowClient()
 Start Python with the SDK:
 
 ```bash
-uv run --with unitycatalog-client==0.7.0 python -m asyncio
+uv run --with unitycatalog-client==0.8.0 python -m asyncio
 ```
 
 `models_sdk.py`
@@ -213,7 +215,7 @@ MLflow doesn't pass `tags` to Unity Catalog. Tags given to `register_model` or `
 
 - To create the model, even when it exists: `USE_CATALOG` or ownership on the catalog, and on the schema either ownership, or `USE_SCHEMA` plus `CREATE_MODEL` (or `CREATE_FUNCTION`). Whoever creates the model owns it.
 - To add and finalize the version: ownership of the catalog; or `USE_CATALOG` and ownership of the schema; or `USE_CATALOG`, `USE_SCHEMA`, and ownership of the model.
-- To [write the version's files](https://github.com/unitycatalog/unitycatalog/blob/v0.7.0/server/src/main/java/io/unitycatalog/server/service/TemporaryModelVersionCredentialsService.java#L40-L47): ownership of the model, plus `USE_SCHEMA` or ownership on the schema and `USE_CATALOG` or ownership on the catalog. Owning the catalog doesn't replace owning the model.
+- To [write the version's files](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/server/src/main/java/io/unitycatalog/server/service/TemporaryModelVersionCredentialsService.java#L40-L47): ownership of the model, plus `USE_SCHEMA` or ownership on the schema and `USE_CATALOG` or ownership on the catalog. Owning the catalog doesn't replace owning the model.
 
 ## View models and versions
 
@@ -286,7 +288,7 @@ The session prints the version's signature, with the input column `x` as a `doub
 
 Load by number only. Unity Catalog's registry has no aliases and no stages, so `models:/<name>@<alias>` and `models:/<name>/latest` raise `NotImplementedError: Method not implemented`. So do setting an alias, `get_latest_versions`, and `transition_model_version_stage`.
 
-**Required privileges:** the privileges to view the version, and to [read its files](https://github.com/unitycatalog/unitycatalog/blob/v0.7.0/server/src/main/java/io/unitycatalog/server/service/TemporaryModelVersionCredentialsService.java#L40-L47), `EXECUTE` or ownership on the model, plus `USE_SCHEMA` or ownership on the schema and `USE_CATALOG` or ownership on the catalog. Owning the catalog or the metastore doesn't replace these.
+**Required privileges:** the privileges to view the version, and to [read its files](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/server/src/main/java/io/unitycatalog/server/service/TemporaryModelVersionCredentialsService.java#L40-L47), `EXECUTE` or ownership on the model, plus `USE_SCHEMA` or ownership on the schema and `USE_CATALOG` or ownership on the catalog. Owning the catalog or the metastore doesn't replace these.
 
 ## Update comments
 
@@ -460,7 +462,7 @@ uc registered_model delete --full_name unity.manage_models.linear --force true
 
 ### What happens to the files
 
-The catalog entry goes at once. A background worker in the server deletes the version's or the model's directory in managed storage no sooner than [`server.storage-cleanup.initial-delay`](https://github.com/unitycatalog/unitycatalog/blob/v0.7.0/etc/conf/server.properties#L67-L76) after the delete, 7 days by default, and retries a deletion that fails. The run and the logged model on the MLflow tracking server, with their files, stay.
+The catalog entry goes at once. A background worker in the server deletes the version's or the model's directory in managed storage no sooner than [`server.storage-cleanup.initial-delay`](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/etc/conf/server.properties#L67-L76) after the delete, 7 days by default, and retries a deletion that fails. The run and the logged model on the MLflow tracking server, with their files, stay.
 
 > **Warning**
 >

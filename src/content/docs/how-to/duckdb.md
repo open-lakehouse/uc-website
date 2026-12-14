@@ -13,7 +13,7 @@ to a catalog-managed table go through the server, like a Spark write.
 
 :::prerequisites
 - [Docker](https://docs.docker.com/get-started/get-docker/) with Compose v2, for the local environment.
-- Unity Catalog 0.7.0, running: [Run a local Unity Catalog server](/docs/how-to/run-local-server/).
+- Unity Catalog 0.8.0, running: [Run a local Unity Catalog server](/docs/how-to/run-local-server/).
 - A Delta table in Unity Catalog, such as `retail.sales.orders` from
   [Create and update a catalog-managed Delta table](/docs/tutorials/managed-delta-table/).
 - Table files that DuckDB can reach, such as the local server's

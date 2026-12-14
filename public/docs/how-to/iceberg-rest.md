@@ -10,7 +10,7 @@ companions:
   - url: "https://unitycatalog.io/docs/how-to/iceberg-rest/snippets/datafusion_iceberg.rs"
     kind: rust
     purpose: "Create, change, and drop an Iceberg table in Unity Catalog from DataFusion in Rust, through"
-    run: "cargo add datafusion@55.1 && cargo add iceberg --git https://github.com/apache/iceberg-rust --rev 5b82ab99aeaf50bf4f5b3b776ac9cd6380a5f3e3 && cargo add iceberg-catalog-rest --git https://github.com/apache/iceberg-rust --rev 5b82ab99aeaf50bf4f5b3b776ac9cd6380a5f3e3 && cargo add iceberg-datafusion --git https://github.com/apache/datafusion-iceberg --rev 8979482936eff6509e40c2e4e3bfc1235d965d60 && cargo add iceberg-storage-opendal --git https://github.com/apache/iceberg-rust --rev 5b82ab99aeaf50bf4f5b3b776ac9cd6380a5f3e3 && cargo add reqwest@0.12 --features json && cargo add serde_json@1 && cargo add tokio@1 --features macros,rt-multi-thread && cargo run"
+    run: "cargo add datafusion@55.3 && cargo add iceberg --git https://github.com/apache/iceberg-rust --rev 5b82ab99aeaf50bf4f5b3b776ac9cd6380a5f3e3 && cargo add iceberg-catalog-rest --git https://github.com/apache/iceberg-rust --rev 5b82ab99aeaf50bf4f5b3b776ac9cd6380a5f3e3 && cargo add iceberg-datafusion --git https://github.com/apache/datafusion-iceberg --rev 8979482936eff6509e40c2e4e3bfc1235d965d60 && cargo add iceberg-storage-opendal --git https://github.com/apache/iceberg-rust --rev 5b82ab99aeaf50bf4f5b3b776ac9cd6380a5f3e3 && cargo add reqwest@0.13 --features json && cargo add serde_json@1 && cargo add tokio@1 --features macros,rt-multi-thread && cargo run"
     services: ["unitycatalog"]
   - url: "https://unitycatalog.io/docs/how-to/iceberg-rest/snippets/duckdb_iceberg.py"
     kind: python
@@ -41,9 +41,9 @@ companions:
     requires-python: ">=3.11"
     services: ["unitycatalog"]
 environment:
-  title: "Unity Catalog 0.7.0 with simulated S3 and PostgreSQL"
+  title: "Unity Catalog 0.8.0 with simulated S3 and PostgreSQL"
   dir: "uc-docs-env/uc-aws"
-  start: ["curl -fsSL https://unitycatalog.io/docs/env/uc-aws.tar.gz | tar -xz", "cd uc-docs-env/uc-aws && docker compose up -d --wait", "export AWS_ALLOW_HTTP=true", "export AWS_ENDPOINT_URL=http://localhost:9000", "export AWS_ENDPOINT_URL_S3=http://localhost:9000", "export AWS_REGION=us-east-1", "export UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog"]
+  start: ["curl -fsSL https://unitycatalog.io/docs/env/uc-aws.tar.gz | tar -xz", "export UC_SERVER_CREDENTIAL_ENCRYPTION_KEY=\"${UC_SERVER_CREDENTIAL_ENCRYPTION_KEY:-$(openssl rand -base64 32)}\"", "cd uc-docs-env/uc-aws && docker compose up -d --wait", "export AWS_ALLOW_HTTP=true", "export AWS_ENDPOINT_URL=http://localhost:9000", "export AWS_ENDPOINT_URL_S3=http://localhost:9000", "export AWS_REGION=us-east-1", "export UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog"]
   stop: "docker compose down"
   elements: ["envoy", "postgresql", "rustfs", "unityCatalogServer"]
   index: "https://unitycatalog.io/docs/env/environments.json"
@@ -53,10 +53,11 @@ environment:
 
 CI-tested scripts that run this page's examples end to end. A script that exits 0 has passed its checks.
 
-They need Unity Catalog 0.7.0 with simulated S3 and PostgreSQL running. To start it (also `environment` in this file's frontmatter):
+They need Unity Catalog 0.8.0 with simulated S3 and PostgreSQL running. To start it (also `environment` in this file's frontmatter):
 
 ```bash
 curl -fsSL https://unitycatalog.io/docs/env/uc-aws.tar.gz | tar -xz
+export UC_SERVER_CREDENTIAL_ENCRYPTION_KEY="${UC_SERVER_CREDENTIAL_ENCRYPTION_KEY:-$(openssl rand -base64 32)}"
 cd uc-docs-env/uc-aws && docker compose up -d --wait
 export AWS_ALLOW_HTTP=true
 export AWS_ENDPOINT_URL=http://localhost:9000
@@ -66,7 +67,7 @@ export UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog
 ```
 
 - [`datafusion_iceberg.rs`](https://unitycatalog.io/docs/how-to/iceberg-rest/snippets/datafusion_iceberg.rs) (Rust): Create, change, and drop an Iceberg table in Unity Catalog from DataFusion in Rust, through
-  - run: `cargo add datafusion@55.1 && cargo add iceberg --git https://github.com/apache/iceberg-rust --rev 5b82ab99aeaf50bf4f5b3b776ac9cd6380a5f3e3 && cargo add iceberg-catalog-rest --git https://github.com/apache/iceberg-rust --rev 5b82ab99aeaf50bf4f5b3b776ac9cd6380a5f3e3 && cargo add iceberg-datafusion --git https://github.com/apache/datafusion-iceberg --rev 8979482936eff6509e40c2e4e3bfc1235d965d60 && cargo add iceberg-storage-opendal --git https://github.com/apache/iceberg-rust --rev 5b82ab99aeaf50bf4f5b3b776ac9cd6380a5f3e3 && cargo add reqwest@0.12 --features json && cargo add serde_json@1 && cargo add tokio@1 --features macros,rt-multi-thread && cargo run`, in a new Cargo project with it as `src/main.rs`
+  - run: `cargo add datafusion@55.3 && cargo add iceberg --git https://github.com/apache/iceberg-rust --rev 5b82ab99aeaf50bf4f5b3b776ac9cd6380a5f3e3 && cargo add iceberg-catalog-rest --git https://github.com/apache/iceberg-rust --rev 5b82ab99aeaf50bf4f5b3b776ac9cd6380a5f3e3 && cargo add iceberg-datafusion --git https://github.com/apache/datafusion-iceberg --rev 8979482936eff6509e40c2e4e3bfc1235d965d60 && cargo add iceberg-storage-opendal --git https://github.com/apache/iceberg-rust --rev 5b82ab99aeaf50bf4f5b3b776ac9cd6380a5f3e3 && cargo add reqwest@0.13 --features json && cargo add serde_json@1 && cargo add tokio@1 --features macros,rt-multi-thread && cargo run`, in a new Cargo project with it as `src/main.rs`
 - [`duckdb_iceberg.py`](https://unitycatalog.io/docs/how-to/iceberg-rest/snippets/duckdb_iceberg.py) (Python): Create, change, and drop an Iceberg table in Unity Catalog from DuckDB, through Iceberg REST.
   - run: `AWS_ALLOW_HTTP=true AWS_ENDPOINT_URL=http://localhost:9000 AWS_ENDPOINT_URL_S3=http://localhost:9000 AWS_REGION=us-east-1 UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog uv run duckdb_iceberg.py`
   - save [`_setup.py`](https://unitycatalog.io/docs/how-to/iceberg-rest/snippets/_setup.py) beside it first; the script imports it
@@ -85,7 +86,7 @@ export UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog
 > **Prerequisites**
 >
 > - [Docker](https://docs.docker.com/get-started/get-docker/) with Compose v2, for the local environment.
-> - Unity Catalog 0.7.0 with simulated S3 and PostgreSQL, running: [Run a local Unity Catalog server](https://unitycatalog.io/docs/how-to/run-local-server/#start-the-server-with-simulated-s3).
+> - Unity Catalog 0.8.0 with simulated S3 and PostgreSQL, running: [Run a local Unity Catalog server](https://unitycatalog.io/docs/how-to/run-local-server/#start-the-server-with-simulated-s3).
 > - A catalog with managed storage on S3, such as `retail`: [Set managed storage for catalogs and schemas on S3](https://unitycatalog.io/docs/how-to/managed-storage-s3/).
 > - [uv](https://docs.astral.sh/uv/getting-started/installation/).
 > - [Java 17](https://adoptium.net/temurin/releases/?version=17), for Spark.
@@ -661,9 +662,9 @@ One Spark session can hold both kinds of table: register the catalog twice, once
 from pyspark.sql import SparkSession
 
 PACKAGES = [
-    "io.unitycatalog:unitycatalog-spark_4.1_2.13:0.7.0",
-    "io.delta:delta-spark_4.1_2.13:4.3.1",
-    "org.apache.hadoop:hadoop-aws:3.4.2",
+    "io.unitycatalog:unitycatalog-spark_4.1_2.13:0.8.0",
+    "io.delta:delta-spark_4.1_2.13:4.4.1",
+    "org.apache.hadoop:hadoop-aws:3.4.3",
     "org.apache.iceberg:iceberg-spark-runtime-4.1_2.13:1.11.0",
     "org.apache.iceberg:iceberg-aws-bundle:1.11.0",
 ]

@@ -47,8 +47,8 @@ from `models:/m-<id>`.
 
 The server chooses a registered model's storage when the model is created. It
 uses the schema's managed storage, or the catalog's if the schema has none
-([`ModelRepository.java`](https://github.com/unitycatalog/unitycatalog/blob/v0.7.0/server/src/main/java/io/unitycatalog/server/persist/ModelRepository.java#L241-L245),
-[`ExternalLocationUtils.java`](https://github.com/unitycatalog/unitycatalog/blob/v0.7.0/server/src/main/java/io/unitycatalog/server/persist/utils/ExternalLocationUtils.java#L668-L688)).
+([`ModelRepository.java`](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/server/src/main/java/io/unitycatalog/server/persist/ModelRepository.java#L241-L245),
+[`ExternalLocationUtils.java`](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/server/src/main/java/io/unitycatalog/server/persist/utils/ExternalLocationUtils.java#L668-L688)).
 If neither has managed storage, creating the model fails. Each version then
 gets its own folder under the model's location. In the `uc-mlflow`
 environment, a version of a model in the `unity` catalog lands at
@@ -77,7 +77,7 @@ flowchart LR
     n1{{"<b>Envoy</b><br/>gateway"}}:::gateway
     n2["<b>Postgres</b><br/>relational db"]:::component
     n3["<b>RustFS</b><br/>object store"]:::component
-    n4["<b>Unity Catalog</b><br/>data catalog"]:::component
+    n4["<b>Unity Catalog (OSS)</b><br/>data catalog"]:::component
     n5["<b>MLflow</b><br/>experiment tracking"]:::component
     n0 -->|":8080"| n1
     n0 -->|":9000"| n1
@@ -167,7 +167,7 @@ operation. A cross links the page whose tests show the client refusing it:
 MLflow can't rename a model or use an alias. A dash marks a pair that no
 published page tests.
 
-| Operation                 | [uc CLI 0.7](https://unitycatalog.io/docs/how-to/run-local-server/#run-the-uc-cli "Command-line client for managing Unity Catalog objects and storage access.") | [Python SDK 0.7](https://pypi.org/project/unitycatalog-client/ "Generated asynchronous Python client for Unity Catalog REST APIs.") | [MLflow 3.17](https://mlflow.org "Open source platform for the ML lifecycle: experiment tracking, model registry, and deployment.") |
+| Operation                 | [uc CLI 0.8](https://unitycatalog.io/docs/how-to/run-local-server/#run-the-uc-cli "Command-line client for managing Unity Catalog objects and storage access.") | [Python SDK 0.8](https://pypi.org/project/unitycatalog-client/ "Generated asynchronous Python client for Unity Catalog REST APIs.") | [MLflow 3.17](https://mlflow.org "Open source platform for the ML lifecycle: experiment tracking, model registry, and deployment.") |
 | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
 | Register a model version  | —                                                                                                                                                               | —                                                                                                                                   | [✓](/docs/how-to/manage-models/#register-a-model-version)                                                                           |
 | View models and versions  | [✓](/docs/how-to/manage-models/#view-models-and-versions)                                                                                                       | [✓](/docs/how-to/manage-models/#view-models-and-versions)                                                                           | [✓](/docs/how-to/manage-models/#view-models-and-versions)                                                                           |
