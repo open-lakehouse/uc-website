@@ -14,19 +14,19 @@ companions:
   - url: "https://unitycatalog.io/docs/how-to/manage-models/snippets/models_mlflow.py"
     kind: python
     purpose: "Register, view, load, update, and delete Unity Catalog models with MLflow."
-    run: "AWS_ALLOW_HTTP=true AWS_ENDPOINT_URL=http://localhost:9000 AWS_ENDPOINT_URL_S3=http://localhost:9000 AWS_REGION=us-east-1 MLFLOW_AI_GATEWAY_URL=http://localhost:8080/ai-gateway MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD=false MLFLOW_ENABLE_PROXY_MULTIPART_UPLOAD=false MLFLOW_REGISTRY_URI=uc:http://localhost:8080 MLFLOW_TRACKING_URI=http://localhost:8080 UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog uv run https://unitycatalog.io/docs/how-to/manage-models/snippets/models_mlflow.py"
+    run: "AWS_ALLOW_HTTP=true AWS_ENDPOINT_URL=http://s3.uc-docs.localhost:9000 AWS_ENDPOINT_URL_S3=http://s3.uc-docs.localhost:9000 AWS_REGION=us-east-1 MLFLOW_AI_GATEWAY_URL=http://localhost:8080/ai-gateway MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD=false MLFLOW_ENABLE_PROXY_MULTIPART_UPLOAD=false MLFLOW_REGISTRY_URI=uc:http://localhost:8080 MLFLOW_TRACKING_URI=http://localhost:8080 UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog uv run https://unitycatalog.io/docs/how-to/manage-models/snippets/models_mlflow.py"
     requires-python: "==3.12.*"
     services: ["unitycatalog", "mlflow"]
   - url: "https://unitycatalog.io/docs/how-to/manage-models/snippets/models_sdk.py"
     kind: python
     purpose: "View, update, rename, and delete registered models with the Python SDK."
-    run: "AWS_ALLOW_HTTP=true AWS_ENDPOINT_URL=http://localhost:9000 AWS_ENDPOINT_URL_S3=http://localhost:9000 AWS_REGION=us-east-1 MLFLOW_AI_GATEWAY_URL=http://localhost:8080/ai-gateway MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD=false MLFLOW_ENABLE_PROXY_MULTIPART_UPLOAD=false MLFLOW_REGISTRY_URI=uc:http://localhost:8080 MLFLOW_TRACKING_URI=http://localhost:8080 UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog uv run https://unitycatalog.io/docs/how-to/manage-models/snippets/models_sdk.py"
+    run: "AWS_ALLOW_HTTP=true AWS_ENDPOINT_URL=http://s3.uc-docs.localhost:9000 AWS_ENDPOINT_URL_S3=http://s3.uc-docs.localhost:9000 AWS_REGION=us-east-1 MLFLOW_AI_GATEWAY_URL=http://localhost:8080/ai-gateway MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD=false MLFLOW_ENABLE_PROXY_MULTIPART_UPLOAD=false MLFLOW_REGISTRY_URI=uc:http://localhost:8080 MLFLOW_TRACKING_URI=http://localhost:8080 UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog uv run https://unitycatalog.io/docs/how-to/manage-models/snippets/models_sdk.py"
     requires-python: ">=3.11"
     services: ["unitycatalog"]
 environment:
   title: "Unity Catalog 0.8.0 with MLflow, simulated S3, and PostgreSQL"
   dir: "uc-docs-env/uc-mlflow"
-  start: ["curl -fsSL https://unitycatalog.io/docs/env/uc-mlflow.tar.gz | tar -xz", "export MLFLOW_CRYPTO_KEK_PASSPHRASE=\"${MLFLOW_CRYPTO_KEK_PASSPHRASE:-$(openssl rand -base64 32)}\"", "export UC_SERVER_CREDENTIAL_ENCRYPTION_KEY=\"${UC_SERVER_CREDENTIAL_ENCRYPTION_KEY:-$(openssl rand -base64 32)}\"", "cd uc-docs-env/uc-mlflow && docker compose up -d --wait", "export AWS_ALLOW_HTTP=true", "export AWS_ENDPOINT_URL=http://localhost:9000", "export AWS_ENDPOINT_URL_S3=http://localhost:9000", "export AWS_REGION=us-east-1", "export MLFLOW_AI_GATEWAY_URL=http://localhost:8080/ai-gateway", "export MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD=false", "export MLFLOW_ENABLE_PROXY_MULTIPART_UPLOAD=false", "export MLFLOW_REGISTRY_URI=uc:http://localhost:8080", "export MLFLOW_TRACKING_URI=http://localhost:8080", "export UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog"]
+  start: ["curl -fsSL https://unitycatalog.io/docs/env/uc-mlflow.tar.gz | tar -xz", "export MLFLOW_CRYPTO_KEK_PASSPHRASE=\"${MLFLOW_CRYPTO_KEK_PASSPHRASE:-$(openssl rand -base64 32)}\"", "export UC_SERVER_CREDENTIAL_ENCRYPTION_KEY=\"${UC_SERVER_CREDENTIAL_ENCRYPTION_KEY:-$(openssl rand -base64 32)}\"", "cd uc-docs-env/uc-mlflow && docker compose up -d --wait", "export AWS_ALLOW_HTTP=true", "export AWS_ENDPOINT_URL=http://s3.uc-docs.localhost:9000", "export AWS_ENDPOINT_URL_S3=http://s3.uc-docs.localhost:9000", "export AWS_REGION=us-east-1", "export MLFLOW_AI_GATEWAY_URL=http://localhost:8080/ai-gateway", "export MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD=false", "export MLFLOW_ENABLE_PROXY_MULTIPART_UPLOAD=false", "export MLFLOW_REGISTRY_URI=uc:http://localhost:8080", "export MLFLOW_TRACKING_URI=http://localhost:8080", "export UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog"]
   stop: "docker compose down"
   elements: ["envoy", "mlflow", "postgresql", "rustfs", "unityCatalogServer"]
   index: "https://unitycatalog.io/docs/env/environments.json"
@@ -44,8 +44,8 @@ export MLFLOW_CRYPTO_KEK_PASSPHRASE="${MLFLOW_CRYPTO_KEK_PASSPHRASE:-$(openssl r
 export UC_SERVER_CREDENTIAL_ENCRYPTION_KEY="${UC_SERVER_CREDENTIAL_ENCRYPTION_KEY:-$(openssl rand -base64 32)}"
 cd uc-docs-env/uc-mlflow && docker compose up -d --wait
 export AWS_ALLOW_HTTP=true
-export AWS_ENDPOINT_URL=http://localhost:9000
-export AWS_ENDPOINT_URL_S3=http://localhost:9000
+export AWS_ENDPOINT_URL=http://s3.uc-docs.localhost:9000
+export AWS_ENDPOINT_URL_S3=http://s3.uc-docs.localhost:9000
 export AWS_REGION=us-east-1
 export MLFLOW_AI_GATEWAY_URL=http://localhost:8080/ai-gateway
 export MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD=false
@@ -58,9 +58,9 @@ export UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog
 - [`models.sh`](https://unitycatalog.io/docs/how-to/manage-models/snippets/models.sh) (Shell): View, update, rename, and delete registered models with the uc CLI.
   - run: `bash models.sh` from `uc-docs-env/uc-mlflow`
 - [`models_mlflow.py`](https://unitycatalog.io/docs/how-to/manage-models/snippets/models_mlflow.py) (Python): Register, view, load, update, and delete Unity Catalog models with MLflow.
-  - run: `AWS_ALLOW_HTTP=true AWS_ENDPOINT_URL=http://localhost:9000 AWS_ENDPOINT_URL_S3=http://localhost:9000 AWS_REGION=us-east-1 MLFLOW_AI_GATEWAY_URL=http://localhost:8080/ai-gateway MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD=false MLFLOW_ENABLE_PROXY_MULTIPART_UPLOAD=false MLFLOW_REGISTRY_URI=uc:http://localhost:8080 MLFLOW_TRACKING_URI=http://localhost:8080 UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog uv run https://unitycatalog.io/docs/how-to/manage-models/snippets/models_mlflow.py`
+  - run: `AWS_ALLOW_HTTP=true AWS_ENDPOINT_URL=http://s3.uc-docs.localhost:9000 AWS_ENDPOINT_URL_S3=http://s3.uc-docs.localhost:9000 AWS_REGION=us-east-1 MLFLOW_AI_GATEWAY_URL=http://localhost:8080/ai-gateway MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD=false MLFLOW_ENABLE_PROXY_MULTIPART_UPLOAD=false MLFLOW_REGISTRY_URI=uc:http://localhost:8080 MLFLOW_TRACKING_URI=http://localhost:8080 UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog uv run https://unitycatalog.io/docs/how-to/manage-models/snippets/models_mlflow.py`
 - [`models_sdk.py`](https://unitycatalog.io/docs/how-to/manage-models/snippets/models_sdk.py) (Python): View, update, rename, and delete registered models with the Python SDK.
-  - run: `AWS_ALLOW_HTTP=true AWS_ENDPOINT_URL=http://localhost:9000 AWS_ENDPOINT_URL_S3=http://localhost:9000 AWS_REGION=us-east-1 MLFLOW_AI_GATEWAY_URL=http://localhost:8080/ai-gateway MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD=false MLFLOW_ENABLE_PROXY_MULTIPART_UPLOAD=false MLFLOW_REGISTRY_URI=uc:http://localhost:8080 MLFLOW_TRACKING_URI=http://localhost:8080 UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog uv run https://unitycatalog.io/docs/how-to/manage-models/snippets/models_sdk.py`
+  - run: `AWS_ALLOW_HTTP=true AWS_ENDPOINT_URL=http://s3.uc-docs.localhost:9000 AWS_ENDPOINT_URL_S3=http://s3.uc-docs.localhost:9000 AWS_REGION=us-east-1 MLFLOW_AI_GATEWAY_URL=http://localhost:8080/ai-gateway MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD=false MLFLOW_ENABLE_PROXY_MULTIPART_UPLOAD=false MLFLOW_REGISTRY_URI=uc:http://localhost:8080 MLFLOW_TRACKING_URI=http://localhost:8080 UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog uv run https://unitycatalog.io/docs/how-to/manage-models/snippets/models_sdk.py`
 
 A [registered model](https://unitycatalog.io/docs/explanation/models-and-mlflow/ "A governed ML model.") in [Unity Catalog](https://unitycatalog.io/docs/explanation/what-is-unity-catalog/ "The open-source reference server implementing the Unity Catalog specification.") lives in a schema and has a three-level name, such as `unity.manage_models.linear`. It holds numbered versions, and each version has its own copy of the model's files in the catalog's managed storage. MLflow's tracking server keeps the runs and the logged models. Unity Catalog keeps the registered models and their versions ([how the two services divide the work](https://unitycatalog.io/docs/explanation/models-and-mlflow/)).
 
@@ -98,7 +98,7 @@ import os
 import mlflow
 from mlflow import MlflowClient
 
-os.environ["AWS_ENDPOINT_URL_S3"] = "http://localhost:9000"
+os.environ["AWS_ENDPOINT_URL_S3"] = "http://s3.uc-docs.localhost:9000"
 os.environ["MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD"] = "false"
 os.environ["MLFLOW_ENABLE_PROXY_MULTIPART_UPLOAD"] = "false"
 mlflow.set_tracking_uri("http://localhost:8080")
@@ -214,8 +214,7 @@ MLflow doesn't pass `tags` to Unity Catalog. Tags given to `register_model` or `
 **Required privileges:** `mlflow.register_model` [tries to create the model first](https://github.com/mlflow/mlflow/blob/v3.17.0/mlflow/tracking/_model_registry/fluent.py#L177-L188) and continues only if it already exists, so every call needs all of these:
 
 - To create the model, even when it exists: `USE_CATALOG` or ownership on the catalog, and on the schema either ownership, or `USE_SCHEMA` plus `CREATE_MODEL` (or `CREATE_FUNCTION`). Whoever creates the model owns it.
-- To add and finalize the version: ownership of the catalog; or `USE_CATALOG` and ownership of the schema; or `USE_CATALOG`, `USE_SCHEMA`, and ownership of the model.
-- To [write the version's files](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/server/src/main/java/io/unitycatalog/server/service/TemporaryModelVersionCredentialsService.java#L40-L47): ownership of the model, plus `USE_SCHEMA` or ownership on the schema and `USE_CATALOG` or ownership on the catalog. Owning the catalog doesn't replace owning the model.
+- To add and finalize the version, and to [write the version's files](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/server/src/main/java/io/unitycatalog/server/auth/AuthorizeExpressions.java#L323-L332): `CREATE_MODEL_VERSION` or ownership on the model, plus `USE_SCHEMA` or ownership on the schema and `USE_CATALOG` or ownership on the catalog. Owning the catalog doesn't replace owning the model.
 
 ## View models and versions
 
@@ -269,7 +268,7 @@ uc model_version get --full_name unity.manage_models.linear --version 1 --output
 
 A version's `status` is `READY` once registration finishes. Its `source` is the logged model it was copied from, `models:/m-<id>`. Its `run_id` is set only when you register from a `runs:/<run-id>/<path>` URI. A model's `storage_location` is a directory in the catalog's managed storage, and each version's files sit below it, under `versions/`.
 
-**Required privileges:** one of ownership of the metastore; ownership of the catalog; `USE_CATALOG` and ownership of the schema; or `EXECUTE` or ownership on the model, plus `USE_SCHEMA` and `USE_CATALOG`. A list of models returns only the models you could get.
+**Required privileges:** one of ownership of the metastore; ownership of or `MANAGE` on the catalog; `USE_CATALOG` and ownership of or `MANAGE` on the schema; or `EXECUTE`, `MANAGE`, or ownership on the model, plus `USE_SCHEMA` and `USE_CATALOG`. A list of models returns only the models you could get.
 
 ## Load a model version
 
@@ -343,7 +342,7 @@ uc model_version update --full_name unity.manage_models.linear --version 2 \
 
 The Python sessions echo the updated model and version. Other versions keep their comments. Models and versions have no tags: `set_registered_model_tag` and `set_model_version_tag` raise `NotImplementedError`. A version's signature and input example live in its files, not in Unity Catalog.
 
-**Required privileges:** one of ownership of the catalog; `USE_CATALOG` and ownership of the schema; or `USE_CATALOG`, `USE_SCHEMA`, and ownership of the model. The same holds for a model's comment and a version's.
+**Required privileges:** one of ownership of or `MANAGE` on the catalog; `USE_CATALOG` and ownership of or `MANAGE` on the schema; or `USE_CATALOG`, `USE_SCHEMA`, and ownership of or `MANAGE` on the model. The same holds for a model's comment and a version's.
 
 ## Rename a model
 
@@ -383,7 +382,7 @@ uc registered_model update --full_name unity.manage_models.linear_regression \
 
 The model keeps its id, storage location, comment, and versions. Only its name changes.
 
-**Required privileges:** the same as for updating a comment.
+**Required privileges:** the same as for updating a comment, plus the privileges to create a model in the schema: `USE_CATALOG` and `USE_SCHEMA` (or ownership of the catalog and schema), and `CREATE_MODEL`, `CREATE_FUNCTION`, or ownership on the schema.
 
 ## Delete versions and models
 

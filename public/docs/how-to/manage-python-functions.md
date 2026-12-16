@@ -9,7 +9,7 @@ canonical: https://unitycatalog.io/docs/how-to/manage-python-functions/
 companions:
   - url: "https://unitycatalog.io/docs/how-to/manage-python-functions/snippets/caching.py"
     kind: python
-    purpose: "How a client's function cache behaves across a replace."
+    purpose: "How a client's function cache behaves across a replace and a delete."
     run: "UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog uv run https://unitycatalog.io/docs/how-to/manage-python-functions/snippets/caching.py"
     requires-python: "==3.12.*"
     services: ["unitycatalog"]
@@ -47,7 +47,7 @@ cd uc-docs-env/unitycatalog && docker compose up -d --wait
 export UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog
 ```
 
-- [`caching.py`](https://unitycatalog.io/docs/how-to/manage-python-functions/snippets/caching.py) (Python): How a client's function cache behaves across a replace.
+- [`caching.py`](https://unitycatalog.io/docs/how-to/manage-python-functions/snippets/caching.py) (Python): How a client's function cache behaves across a replace and a delete.
   - run: `UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog uv run https://unitycatalog.io/docs/how-to/manage-python-functions/snippets/caching.py`
 - [`functions.py`](https://unitycatalog.io/docs/how-to/manage-python-functions/snippets/functions.py) (Python): Register, view, replace, and delete Python functions in Unity Catalog.
   - run: `UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog uv run functions.py`
@@ -69,10 +69,10 @@ A registered function in [Unity Catalog](https://unitycatalog.io/docs/explanatio
 In the folder that holds your functions, start Python with `unitycatalog-ai`:
 
 ```bash
-EXECUTOR_MAX_MEMORY_LIMIT=4096 uv run --python 3.12 --with unitycatalog-ai==0.4.0 python -m asyncio
+uv run --python 3.12 --with unitycatalog-ai==0.8.0 python -m asyncio
 ```
 
-Use Python 3.12, the version this page's scripts run on. The command raises the function sandbox's memory cap (`EXECUTOR_MAX_MEMORY_LIMIT`, in megabytes) to 4096, the value the scripts use.
+Use Python 3.12, the version this page's scripts run on.
 
 Create the function client:
 
@@ -123,32 +123,31 @@ The client reads the source from the module's file. A function with no source fi
 
 Every parameter and the return value need a type hint. The catalog stores each one as SQL type text:
 
-| Python type hint           | Stored type text    |
-| -------------------------- | ------------------- |
-| `int`                      | `LONG`              |
-| `float`                    | `DOUBLE`            |
-| `str`                      | `STRING`            |
-| `bool`                     | `BOOLEAN`           |
-| `datetime.date`            | `DATE`              |
-| `datetime.datetime`        | `TIMESTAMP`         |
-| `bytes`                    | `BINARY`            |
-| `list[int]`                | `ARRAY<LONG>`       |
-| `dict[str, int]`           | `MAP<STRING, LONG>` |
-| `list`                     | `ARRAY`             |
-| `dict`                     | `MAP`               |
-| `list[str]` (return value) | `ARRAY<STRING>`     |
-| `Optional[int]`            | `LONG`              |
+| Python type hint               | Stored type text         |
+| ------------------------------ | ------------------------ |
+| `int`                          | `LONG`                   |
+| `float`                        | `DOUBLE`                 |
+| `str`                          | `STRING`                 |
+| `bool`                         | `BOOLEAN`                |
+| `datetime.date`                | `DATE`                   |
+| `datetime.datetime`            | `TIMESTAMP`              |
+| `bytes`                        | `BINARY`                 |
+| `list[int]`                    | `ARRAY<LONG>`            |
+| `dict[str, int]`               | `MAP<STRING, LONG>`      |
+| `list`                         | `ARRAY`                  |
+| `dict`                         | `MAP`                    |
+| `list[str]` (return value)     | `ARRAY<STRING>`          |
+| `decimal.Decimal`              | `DECIMAL(38, 18)`        |
+| `datetime.timedelta`           | `INTERVAL DAY TO SECOND` |
+| `Optional[int]`, `int \| None` | `LONG`                   |
 
 A plain `list` or `dict` is accepted, but `typing.List` with no element type isn't. A parameter gets a stored default only from a Python default: `= None` is stored as `NULL`, and `= 7` as `7`.
 
 The client rejects these hints with a `ValueError` before it sends a request:
 
 - `Union[...]`, `Any`, and `typing.List` with no element type.
-- `int | None`. Write `Optional[int]` instead.
 - `*args` and `**kwargs`.
 - A parameter with no hint (`Missing type hint for parameter: x.`) or a return value with no hint.
-
-A `decimal.Decimal` hint fails too, with a pydantic `ValidationError`.
 
 ### Docstrings
 
@@ -267,9 +266,9 @@ The client rebuilds both from the stored record. The docstring is regenerated, w
 
 **Required privileges:** one of the following. A call to the function looks it up first, so running it needs the same.
 
-- Ownership of the metastore or of the function's catalog.
-- Ownership of the function's schema, plus `USE CATALOG` on its catalog.
-- `USE CATALOG` on the catalog, `USE SCHEMA` on the schema, and `EXECUTE` on the function or ownership of it.
+- Ownership of the metastore, or ownership of or `MANAGE` on the function's catalog.
+- Ownership of or `MANAGE` on the function's schema, plus `USE CATALOG` on its catalog.
+- `USE CATALOG` on the catalog, `USE SCHEMA` on the schema, and `EXECUTE` or `MANAGE` on the function, or ownership of it.
 
 Listing returns only the functions you could view this way.
 
@@ -325,21 +324,11 @@ info = await client.create_python_function_async(
 print(info.comment)
 ```
 
-A replace deletes the function and creates it again. The new function has a new `function_id`, and the client that replaced it runs the new body.
+A replace deletes the function and creates it again. The new function has a new `function_id`, and every client runs the new body from its next call.
 
 > **Warning**
 >
 > A replace isn't atomic. If the create fails after the delete, no function is left under the name. For example, the server stores a comment of at most 65,535 characters ([`FunctionInfoDAO.java`](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/server/src/main/java/io/unitycatalog/server/persist/dao/FunctionInfoDAO.java#L35)), so a replace with a 70,000-character docstring fails with HTTP 500 and the original is gone. Register the function again to restore it.
-
-> **Warning**
->
-> Other clients keep running the old body. A client caches each function the first time it runs it, and a replace from another client doesn't clear that cache. In each application that already ran the function, clear the cache:
->
-> `caching.py`
->
-> ```python
-> client.clear_function_cache()
-> ```
 
 **Required privileges:** those for viewing, deleting, and registering a function. The client gets, deletes, then creates the function ([`client.py`](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/ai/core/src/unitycatalog/ai/core/client.py)), so a replace needs all three.
 
@@ -357,9 +346,9 @@ After the delete, `get_function_async` returns `None`.
 
 **Required privileges:** one of the following.
 
-- Ownership of the function's catalog.
-- Ownership of the function's schema, plus `USE CATALOG` on its catalog.
-- `USE CATALOG` on the catalog, `USE SCHEMA` on the schema, and ownership of the function.
+- Ownership of or `MANAGE` on the function's catalog.
+- Ownership of or `MANAGE` on the function's schema, plus `USE CATALOG` on its catalog.
+- `USE CATALOG` on the catalog, `USE SCHEMA` on the schema, and ownership of or `MANAGE` on the function.
 
 ## Next steps
 

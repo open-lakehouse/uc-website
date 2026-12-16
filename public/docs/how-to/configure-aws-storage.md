@@ -159,7 +159,7 @@ The server reads each key from a JVM system property first, then from an environ
 
 ### Run outside AWS
 
-On premises, prefer [IAM Roles Anywhere](https://docs.aws.amazon.com/rolesanywhere/latest/userguide/introduction.html): it gives the host temporary credentials for the master role through the same default credential chain, so the configuration above doesn't change. If that isn't possible, use an IAM user as the master identity. Grant it the same policy, set `aws.masterRoleArn` to the user's ARN, and pass its keys in `aws.accessKey` and `aws.secretKey` (or the standard `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` variables). The local stack does this, with its simulated S3 keys.
+On premises, prefer [IAM Roles Anywhere](https://docs.aws.amazon.com/rolesanywhere/latest/userguide/introduction.html): it gives the host temporary credentials for the master role through the same default credential chain, so the configuration above doesn't change. If that isn't possible, use an IAM user as the master identity. Grant it the same policy, set `aws.masterRoleArn` to the user's ARN, and pass its keys in `aws.accessKey` and the `UC_AWS_SECRETKEY` environment variable (or the standard `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` variables). `aws.secretKey` in `server.properties` still works, but the server logs a deprecation warning for it. The local stack does this, with its simulated S3 keys.
 
 ## Create a storage credential
 
@@ -370,9 +370,9 @@ uc credential get --name lake_storage --output jsonPretty
 uc external_location list --output jsonPretty
 ```
 
-The CLI's `credential` and `external_location` commands take the flags `--name`, `--aws_iam_role_arn`, `--url`, `--credential_name`, `--comment`, `--new_name`, and `--force`. Their `--help` pages crash.
+For IAM roles, the CLI's `credential` and `external_location` commands take the flags `--name`, `--aws_iam_role_arn`, `--url`, `--credential_name`, `--comment`, `--new_name`, and `--force`. Their `--help` pages crash: to list a command's flags, run it without any, such as `uc credential create`.
 
-**Required privileges:** ownership of the metastore, or ownership of (or `CREATE EXTERNAL LOCATION` on) the credential. For an external location: ownership, or any of `READ FILES`, `WRITE FILES`, `CREATE EXTERNAL TABLE`, `CREATE EXTERNAL VOLUME`, and `CREATE MANAGED STORAGE` on it.
+**Required privileges:** ownership of the metastore, or ownership of (or `MANAGE` or `CREATE EXTERNAL LOCATION` on) the credential. For an external location: ownership, or any of `MANAGE`, `READ FILES`, `WRITE FILES`, `CREATE EXTERNAL TABLE`, `CREATE EXTERNAL VOLUME`, and `CREATE MANAGED STORAGE` on it.
 
 ## Update a credential or external location
 
@@ -437,7 +437,7 @@ uc external_location update --name lake \
 >
 > The server doesn't check what lives under a location before it accepts a new URL. Tables, volumes, and managed storage roots under the old URL lose their credential, and vending for them fails with `FAILED_PRECONDITION`. Before you change a URL, create the new location alongside the old one if the prefixes don't overlap, and move the data first.
 
-**Required privileges:** for a credential, ownership of it or of the metastore. For an external location, ownership of the metastore, or ownership of the location plus ownership of (or `CREATE EXTERNAL LOCATION` on) any new credential.
+**Required privileges:** for a credential, ownership of or `MANAGE` on it, or ownership of the metastore. For an external location, ownership of the metastore, or ownership of or `MANAGE` on the location plus ownership of (or `CREATE EXTERNAL LOCATION` on) any new credential.
 
 ## Delete an external location and credential
 
@@ -463,11 +463,11 @@ uc credential delete --name lake_storage
 
 An external location can't be deleted while a table, volume, or registered model is stored under it. Catalog and schema storage roots don't count. A credential can't be deleted while an external location uses it. `force` skips these checks. Deleting either object removes only the catalog entry. The data in S3 and the IAM roles stay.
 
-> **Danger**
+> **Warning**
 >
-> Always delete the location before its credential. Force-deleting a credential that a location still uses breaks every list of external locations. To recover, force-delete the location by name: `uc external_location delete --name <name> --force true`.
+> Delete the location before its credential. Force-deleting a credential that a location still uses leaves the location in the catalog without a credential. To remove it, force-delete the location by name: `uc external_location delete --name <name> --force true`.
 
-**Required privileges:** ownership of the object or of the metastore.
+**Required privileges:** ownership of or `MANAGE` on the object, or ownership of the metastore.
 
 ## Next steps
 

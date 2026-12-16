@@ -42,12 +42,13 @@ Scala 2.13. The release notes name a Delta Spark release that the connector
 works with. The connector's own tests build against the version in the last
 column, so where the two differ, the release notes name the newer release.
 
-| Unity Catalog                                                             | Spark 4.0 | Spark 4.1 | Spark 4.2 | Delta Spark in the release notes | Delta Spark the connector tests with |
-| ------------------------------------------------------------------------- | --------- | --------- | --------- | -------------------------------- | ------------------------------------ |
-| [0.7.0](https://github.com/unitycatalog/unitycatalog/releases/tag/v0.7.0) | ✓         | ✓         | ✓         | Not named                        | 4.3.1                                |
-| [0.6.0](https://github.com/unitycatalog/unitycatalog/releases/tag/v0.6.0) | ✓         | ✓         | ✓         | 4.4.0                            | 4.3.1                                |
-| [0.5.1](https://github.com/unitycatalog/unitycatalog/releases/tag/v0.5.1) | ✓         | ✓         | —         | Not named                        | 4.2.0                                |
-| [0.5.0](https://github.com/unitycatalog/unitycatalog/releases/tag/v0.5.0) | ✓         | ✓         | —         | 4.3.0                            | 4.2.0                                |
+| Unity Catalog                                                             | Spark 4.0 | Spark 4.1 | Spark 4.2 | Spark 4.3 | Delta Spark in the release notes | Delta Spark the connector tests with |
+| ------------------------------------------------------------------------- | --------- | --------- | --------- | --------- | -------------------------------- | ------------------------------------ |
+| [0.8.0](https://github.com/unitycatalog/unitycatalog/releases/tag/v0.8.0) | ✓         | ✓         | ✓         | ✓         | 4.5.0, for Spark 4.3             | 4.4.1                                |
+| [0.7.0](https://github.com/unitycatalog/unitycatalog/releases/tag/v0.7.0) | ✓         | ✓         | ✓         | —         | Not named                        | 4.3.1                                |
+| [0.6.0](https://github.com/unitycatalog/unitycatalog/releases/tag/v0.6.0) | ✓         | ✓         | ✓         | —         | 4.4.0                            | 4.3.1                                |
+| [0.5.1](https://github.com/unitycatalog/unitycatalog/releases/tag/v0.5.1) | ✓         | ✓         | —         | —         | Not named                        | 4.2.0                                |
+| [0.5.0](https://github.com/unitycatalog/unitycatalog/releases/tag/v0.5.0) | ✓         | ✓         | —         | —         | 4.3.0                            | 4.2.0                                |
 
 Releases before 0.5.0 shipped a single `unitycatalog-spark_2.13` artifact.
 

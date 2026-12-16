@@ -56,8 +56,11 @@ hibernate.show_sql=false
 
 The file replaces the image's own `hibernate.properties`, so write all of
 these keys, not only the ones you change. With Docker, bind-mount it read-only
-over the path above. On Kubernetes, mount it from a Secret, because it holds
-the password.
+over the path above. On Kubernetes, mount it from a Secret while it holds the
+password. To keep the password out of the file, set it in the
+`UC_HIBERNATE_CONNECTION_PASSWORD` environment variable instead, which takes
+precedence. A password in the file works, but the server logs a deprecation
+warning for it.
 
 The server doesn't create or change its tables when it starts: it refuses a
 database that isn't at its release's schema. With the file in place, run
@@ -155,12 +158,31 @@ docker compose exec db \
   pg_dump -U postgres unitycatalog > uc-metadata.sql
 ```
 
-Take a backup before you upgrade the server. On its first start, a new release
-adds the tables and columns it needs to the database, and nothing reverses
-that change. To roll back, restore the backup and start the old release.
+Take a backup before you upgrade the server. A new release refuses to start
+until `bin/start-uc-server --upgrade-schema` brings the database to its
+schema. The upgrade adds the tables and columns the release needs, and
+nothing reverses it. To roll back, restore the backup and start the old
+release.
+
+To see what an upgrade would do first, run the new release's
+`bin/start-uc-server --check-schema` against the database. It lists the
+steps `--upgrade-schema` would apply, or why it would refuse, and changes
+nothing, so you can run it while the old servers still run. On the local
+stack:
+
+```bash title="backend_db.sh" script="/docs/how-to/configure-backend-db/snippets/backend_db.sh"
+docker compose run --rm unitycatalog-schema ./bin/start-uc-server --check-schema
+```
+
+An up-to-date database answers `Pending steps: none.` Both commands exit with
+1 and their reasons when they refuse.
 
 The backup holds metadata only. Table and volume data stays in its storage
-locations.
+locations. The secrets of `s3_compatible_access_key` and
+`gcp_service_account_key` credentials are in the backup encrypted, so a
+restore can use them only with the same credential encryption key: keep the
+key with the backup. See
+[Set and rotate the credential encryption key](/docs/how-to/credential-encryption-key/).
 
 To move from the default H2 database, recreate your catalogs and their
 contents through the API, or register existing external tables again. There's

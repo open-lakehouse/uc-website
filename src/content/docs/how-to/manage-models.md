@@ -58,7 +58,7 @@ import os
 import mlflow
 from mlflow import MlflowClient
 
-os.environ["AWS_ENDPOINT_URL_S3"] = "http://localhost:9000"
+os.environ["AWS_ENDPOINT_URL_S3"] = "http://s3.uc-docs.localhost:9000"
 os.environ["MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD"] = "false"
 os.environ["MLFLOW_ENABLE_PROXY_MULTIPART_UPLOAD"] = "false"
 mlflow.set_tracking_uri("http://localhost:8080")
@@ -180,13 +180,11 @@ if it already exists, so every call needs all of these:
 - To create the model, even when it exists: `USE_CATALOG` or ownership on the
   catalog, and on the schema either ownership, or `USE_SCHEMA` plus
   `CREATE_MODEL` (or `CREATE_FUNCTION`). Whoever creates the model owns it.
-- To add and finalize the version: ownership of the catalog; or `USE_CATALOG`
-  and ownership of the schema; or `USE_CATALOG`, `USE_SCHEMA`, and ownership of
-  the model.
-- To [write the version's files](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/server/src/main/java/io/unitycatalog/server/service/TemporaryModelVersionCredentialsService.java#L40-L47): ownership of the
-  model, plus `USE_SCHEMA` or ownership on the schema and `USE_CATALOG` or
-  ownership on the catalog. Owning the catalog doesn't replace owning the
-  model.
+- To add and finalize the version, and to
+  [write the version's files](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/server/src/main/java/io/unitycatalog/server/auth/AuthorizeExpressions.java#L323-L332):
+  `CREATE_MODEL_VERSION` or ownership on the model, plus `USE_SCHEMA` or
+  ownership on the schema and `USE_CATALOG` or ownership on the catalog.
+  Owning the catalog doesn't replace owning the model.
 
 ## View models and versions
 
@@ -240,9 +238,10 @@ when you register from a `runs:/<run-id>/<path>` URI. A model's
 `storage_location` is a directory in the catalog's managed storage, and each
 version's files sit below it, under `versions/`.
 
-**Required privileges:** one of ownership of the metastore; ownership of the
-catalog; `USE_CATALOG` and ownership of the schema; or `EXECUTE` or ownership
-on the model, plus `USE_SCHEMA` and `USE_CATALOG`. A list of models returns
+**Required privileges:** one of ownership of the metastore; ownership of or
+`MANAGE` on the catalog; `USE_CATALOG` and ownership of or `MANAGE` on the
+schema; or `EXECUTE`, `MANAGE`, or ownership on the model, plus `USE_SCHEMA`
+and `USE_CATALOG`. A list of models returns
 only the models you could get.
 
 ## Load a model version
@@ -325,9 +324,10 @@ their comments. Models and versions have no tags: `set_registered_model_tag`
 and `set_model_version_tag` raise `NotImplementedError`. A version's signature
 and input example live in its files, not in Unity Catalog.
 
-**Required privileges:** one of ownership of the catalog; `USE_CATALOG` and
-ownership of the schema; or `USE_CATALOG`, `USE_SCHEMA`, and ownership of the
-model. The same holds for a model's comment and a version's.
+**Required privileges:** one of ownership of or `MANAGE` on the catalog;
+`USE_CATALOG` and ownership of or `MANAGE` on the schema; or `USE_CATALOG`,
+`USE_SCHEMA`, and ownership of or `MANAGE` on the model. The same holds for a
+model's comment and a version's.
 
 ## Rename a model
 
@@ -367,7 +367,10 @@ uc registered_model update --full_name unity.manage_models.linear_regression \
 The model keeps its id, storage location, comment, and versions. Only its name
 changes.
 
-**Required privileges:** the same as for updating a comment.
+**Required privileges:** the same as for updating a comment, plus the
+privileges to create a model in the schema: `USE_CATALOG` and `USE_SCHEMA` (or
+ownership of the catalog and schema), and `CREATE_MODEL`, `CREATE_FUNCTION`, or
+ownership on the schema.
 
 ## Delete versions and models
 

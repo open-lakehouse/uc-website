@@ -19,4 +19,6 @@ docker compose exec db \
 docker compose exec db \
   pg_dump -U postgres unitycatalog > uc-metadata.sql
 
+docker compose run --rm unitycatalog-schema ./bin/start-uc-server --check-schema
+
 docker compose down -v

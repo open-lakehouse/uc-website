@@ -83,7 +83,7 @@ Create an empty folder and, in it, open a Python session with `unitycatalog-ai`,
 
 ```bash
 mkdir first-function && cd first-function
-EXECUTOR_MAX_MEMORY_LIMIT=4096 uv run --python 3.12 --with unitycatalog-ai==0.4.0 python -m asyncio
+uv run --python 3.12 --with unitycatalog-ai==0.8.0 python -m asyncio
 ```
 
 Use Python 3.12, the version this page's scripts run on. Enter each of the following snippets in the session, in order.
@@ -91,10 +91,6 @@ Use Python 3.12, the version this page's scripts run on. Enter each of the follo
 > **Note**
 >
 > `python -m asyncio` is a Python shell that accepts `await` at the top level, which the asynchronous client needs.
-
-> **Note**
->
-> The function sandbox caps each call's virtual memory at `EXECUTOR_MAX_MEMORY_LIMIT` megabytes (100 by default), a limit that applies only on Linux. The command above sets it to 4096, the value this tutorial's script runs with.
 
 ## Step 3 — Connect to the server
 
@@ -237,7 +233,7 @@ The first call returns `53.97`, and the second `59.97`.
 
 ## Step 9 — Pass the right types
 
-The client checks every argument against the stored parameter types before it runs anything. `20` is an `int`, but `unit_price` is a `DOUBLE`:
+The client checks every argument against the stored parameter types before it runs anything. `"20"` is a `str`, but `unit_price` is a `DOUBLE`:
 
 `first_function.py`
 
@@ -245,13 +241,13 @@ The client checks every argument against the stored parameter types before it ru
 try:
     await client.execute_function_async(
         "tools.pricing.order_total",
-        parameters={"quantity": 3, "unit_price": 20},
+        parameters={"quantity": 3, "unit_price": "20"},
     )
 except ValueError as exc:
     print(exc)  # ... unit_price should be of type ... DOUBLE ...
 ```
 
-The call raises `ValueError` and doesn't run the function. Pass `20.0` instead.
+The call raises `ValueError` and doesn't run the function. Pass `20.0`, or `20`: an `int` is accepted for a `DOUBLE`.
 
 ## Step 10 — List and clean up
 

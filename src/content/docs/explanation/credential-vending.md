@@ -102,8 +102,8 @@ on its parents, or ownership of them.
 | Endpoint                               | Operations                                          | Privileges required                                                                                                                                                                                                         |
 | -------------------------------------- | --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `/temporary-table-credentials`         | `READ`, `READ_WRITE`                                | `SELECT` to read; `SELECT` and `MODIFY` to write; or ownership                                                                                                                                                              |
-| `/temporary-volume-credentials`        | `READ_VOLUME`, `WRITE_VOLUME`                       | `READ VOLUME` to read; ownership to write                                                                                                                                                                                   |
-| `/temporary-model-version-credentials` | `READ_MODEL_VERSION`, `READ_WRITE_MODEL_VERSION`    | `EXECUTE` on the registered model to read; ownership to write                                                                                                                                                               |
+| `/temporary-volume-credentials`        | `READ_VOLUME`, `WRITE_VOLUME`                       | `READ VOLUME` to read; `READ VOLUME` and `WRITE VOLUME` to write; or ownership                                                                                                                                              |
+| `/temporary-model-version-credentials` | `READ_MODEL_VERSION`, `READ_WRITE_MODEL_VERSION`    | `EXECUTE` on the registered model to read; `CREATE MODEL VERSION` on it to write; or ownership                                                                                                                              |
 | `/temporary-path-credentials`          | `PATH_READ`, `PATH_READ_WRITE`, `PATH_CREATE_TABLE` | The privileges of the object that owns the path. For a path no object owns: `READ FILES` on the external location to read, `READ FILES` and `WRITE FILES` to write, `CREATE EXTERNAL TABLE` to create a table, or ownership |
 
 A path request can't get around a table's grants. If the path falls inside a
@@ -172,6 +172,13 @@ are the places where that assumption ends:
 - **A vended credential is a bearer credential.** Storage doesn't know who it
   was vended to. Whoever holds it can use it until it expires, so treat it like
   any other secret in logs and job configuration.
+- **The server records issuing, not use.** With audit records on
+  (`server.audit.sink`), the server records every credential it issues, cached
+  ones included: the user, the location, the access asked for, and the expiry,
+  never the credential itself
+  ([Audit records](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/docs/server/configuration.md#audit-records)).
+  What the holder then reads or writes shows up only in the storage service's
+  own access logs.
 - **Access is all-or-nothing per location.** A credential opens every file
   under the table's location. The catalog can't use it to hide rows or columns,
   because the client reads the files itself. Row filters and column masks need

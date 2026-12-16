@@ -334,12 +334,12 @@ The server deletes the files only if it can write to them.
 
 With authorization enabled, each task needs these privileges. Owners have all of them.
 
-| Task                           | Privileges                                                                  |
-| ------------------------------ | --------------------------------------------------------------------------- |
-| Create a table                 | `USE CATALOG` on the catalog, `USE SCHEMA` and `CREATE TABLE` on the schema |
-| Read a table                   | `USE CATALOG`, `USE SCHEMA`, and `SELECT` on the table                      |
-| Append, update, or delete rows | `USE CATALOG`, `USE SCHEMA`, and `SELECT` and `MODIFY` on the table         |
-| Drop a table                   | Owner of the table, or of its schema or catalog                             |
+| Task                           | Privileges                                                                                                              |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| Create a table                 | `USE CATALOG` on the catalog, `USE SCHEMA` and `CREATE TABLE` on the schema                                             |
+| Read a table                   | `USE CATALOG`, `USE SCHEMA`, and `SELECT` on the table                                                                  |
+| Append, update, or delete rows | `USE CATALOG`, `USE SCHEMA`, and `SELECT` and `MODIFY` on the table                                                     |
+| Drop a table                   | Ownership of or `MANAGE` on the table, its schema, or its catalog, with `USE CATALOG` and `USE SCHEMA` above that level |
 
 See [Ownership and privileges](https://unitycatalog.io/docs/explanation/uc-basics/#ownership-and-privileges).
 

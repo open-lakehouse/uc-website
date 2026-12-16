@@ -266,15 +266,14 @@ Restoring commits a new version, 5, whose operation is `RESTORE`. Versions 3 and
 
 A replacement keeps the table's identity. Statements that try to change it fail before they commit, and the table keeps its rows, ID, and history:
 
-| You try to change                                                               | What you see                                                                                              |
-| ------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| The format, for example `USING PARQUET`                                         | `Cannot change table format from DELTA to PARQUET`                                                        |
-| The location, with `LOCATION`                                                   | `cannot specify 'location' or 'external': only catalog-managed Delta tables can be replaced on this path` |
-| The table ID, with `TBLPROPERTIES ('io.unitycatalog.tableId' = …)`              | `cannot specify catalog-managed property 'io.unitycatalog.tableId'`                                       |
-| The catalog-managed feature, with `'delta.feature.catalogManaged' = 'disabled'` | `cannot override 'delta.feature.catalogManaged'='disabled'; expected 'supported'`                         |
-| An external table, with `CREATE OR REPLACE` or `REPLACE TABLE`                  | `REPLACE TABLE is only supported for catalog-managed UC Delta tables; … is EXTERNAL`                      |
-
-Other table properties aren't protected this way. For example, a replacement with `TBLPROPERTIES ('delta.enableDeletionVectors' = 'false')` commits, and the table has deletion vectors off.
+| You try to change                                                                 | What you see                                                                         |
+| --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| The format, for example `USING PARQUET`                                           | `Cannot change table format from DELTA to PARQUET`                                   |
+| The location, with `LOCATION`                                                     | `CREATE OR REPLACE TABLE with LOCATION is not supported`                             |
+| The table ID, with `TBLPROPERTIES ('io.unitycatalog.tableId' = …)`                | `cannot specify catalog-managed property 'io.unitycatalog.tableId'`                  |
+| The catalog-managed feature, with `'delta.feature.catalogManaged' = 'disabled'`   | `cannot override 'delta.feature.catalogManaged'='disabled'; expected 'supported'`    |
+| A property the server requires, such as `'delta.enableDeletionVectors' = 'false'` | `MANAGED table required property 'delta.enableDeletionVectors' must be 'true'`       |
+| An external table, with `CREATE OR REPLACE` or `REPLACE TABLE`                    | `REPLACE TABLE is only supported for catalog-managed UC Delta tables; … is EXTERNAL` |
 
 These statements are verified with Spark. DuckDB can't create a table from a query, and the `deltalake`-based clients can't open catalog-managed tables.
 

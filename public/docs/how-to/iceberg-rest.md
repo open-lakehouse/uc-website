@@ -40,6 +40,13 @@ companions:
     helpers: ["https://unitycatalog.io/docs/how-to/iceberg-rest/snippets/_setup.py"]
     requires-python: ">=3.11"
     services: ["unitycatalog"]
+  - url: "https://unitycatalog.io/docs/how-to/iceberg-rest/snippets/unregister.py"
+    kind: python
+    purpose: "Unregister a managed Iceberg table from Unity Catalog and keep its files."
+    run: "AWS_ALLOW_HTTP=true AWS_ENDPOINT_URL=http://localhost:9000 AWS_ENDPOINT_URL_S3=http://localhost:9000 AWS_REGION=us-east-1 UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog uv run unregister.py"
+    helpers: ["https://unitycatalog.io/docs/how-to/iceberg-rest/snippets/_setup.py"]
+    requires-python: ">=3.11"
+    services: ["unitycatalog"]
 environment:
   title: "Unity Catalog 0.8.0 with simulated S3 and PostgreSQL"
   dir: "uc-docs-env/uc-aws"
@@ -79,6 +86,9 @@ export UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog
   - save [`_setup.py`](https://unitycatalog.io/docs/how-to/iceberg-rest/snippets/_setup.py) beside it first; the script imports it
 - [`spark_iceberg.py`](https://unitycatalog.io/docs/how-to/iceberg-rest/snippets/spark_iceberg.py) (Python): Create, change, and drop an Iceberg table in Unity Catalog from Spark, through Iceberg REST.
   - run: `AWS_ALLOW_HTTP=true AWS_ENDPOINT_URL=http://localhost:9000 AWS_ENDPOINT_URL_S3=http://localhost:9000 AWS_REGION=us-east-1 UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog uv run spark_iceberg.py`
+  - save [`_setup.py`](https://unitycatalog.io/docs/how-to/iceberg-rest/snippets/_setup.py) beside it first; the script imports it
+- [`unregister.py`](https://unitycatalog.io/docs/how-to/iceberg-rest/snippets/unregister.py) (Python): Unregister a managed Iceberg table from Unity Catalog and keep its files.
+  - run: `AWS_ALLOW_HTTP=true AWS_ENDPOINT_URL=http://localhost:9000 AWS_ENDPOINT_URL_S3=http://localhost:9000 AWS_REGION=us-east-1 UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog uv run unregister.py`
   - save [`_setup.py`](https://unitycatalog.io/docs/how-to/iceberg-rest/snippets/_setup.py) beside it first; the script imports it
 
 [Unity Catalog](https://unitycatalog.io/docs/explanation/what-is-unity-catalog/ "The open-source reference server implementing the Unity Catalog specification.") serves the [Iceberg REST catalog API](https://iceberg.apache.org/rest-catalog-spec/ "Open specification for an Iceberg catalog served over REST: engines use it to create, load, and commit Iceberg tables through any conforming catalog."), so any client that speaks it can create, write, read, rename, and drop [Iceberg](https://iceberg.apache.org "Open table-format specification for huge analytic datasets, with hidden partitioning and snapshot isolation.") tables in a Unity Catalog catalog. The server allocates storage for each new table and vends short-lived credentials for it, so clients never hold bucket keys. Iceberg tables live next to Delta tables in the same schemas, under the same privileges.
@@ -652,6 +662,51 @@ A rename keeps the table in its schema. Dropping a managed table removes it from
 
 Only tables created through Iceberg REST can be dropped through it. Drop a Delta table through Spark's Unity Catalog connector or the [Unity Catalog API](https://unitycatalog.io/docs/tutorials/python-client/).
 
+## Unregister a managed table
+
+Unregistering removes a managed Iceberg table from the catalog and keeps all of its data and metadata files, where a drop schedules them for deletion. The clients here have no call for it, so send the request directly. The response carries the table's final `metadata-location` and `metadata`:
+
+`unregister.py`
+
+```python
+iceberg = "http://localhost:8080/api/2.1/unity-catalog/iceberg/v1"
+response = httpx.post(
+    f"{iceberg}/catalogs/retail/namespaces/sales/tables/orders_2025/unregister",
+    headers={"Authorization": "Bearer not-used"},
+)
+response.raise_for_status()
+metadata_location = response.json()["metadata-location"]
+print(metadata_location)
+```
+
+Afterwards the catalog no longer has the table: loading it or committing to it fails, and a second unregister returns 404 without the metadata, so keep `metadata-location` from the first response. The server schedules no cleanup for the files, even when you later force-delete the schema or catalog. A storage lifecycle rule can still delete them.
+
+To reach the files again through the catalog, request path credentials under an external location that covers the table's folder: `READ FILES` to read, and `WRITE FILES` too to write (see [Request temporary credentials](https://unitycatalog.io/docs/how-to/temporary-credentials/)).
+
+Unregister works only on native Iceberg tables of type `MANAGED`. An external table, a Delta table, or a UniForm table returns HTTP 400. If the table changes while the server reads its final metadata, the request returns 503 and the table stays registered; send it again ([Unregistering a managed Iceberg table](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/docs/usage/api/iceberg.md#unregistering-a-managed-iceberg-table)).
+
+## Endpoints the server implements
+
+Paths are relative to `/api/2.1/unity-catalog/iceberg`, and the operation names are the ones in the Iceberg REST catalog specification ([UC Iceberg REST API](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/docs/usage/api/iceberg.md#endpoints)):
+
+| Method                          | Path                                                                       | Operation                                                   |
+| ------------------------------- | -------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| `GET`                           | `/v1/config`                                                               | `getConfig`                                                 |
+| `GET`, `POST`                   | `/v1/catalogs/{catalog}/namespaces`                                        | `listNamespaces`, `createNamespace`                         |
+| `HEAD`, `GET`, `DELETE`         | `/v1/catalogs/{catalog}/namespaces/{namespace}`                            | `namespaceExists`, `loadNamespaceMetadata`, `dropNamespace` |
+| `POST`                          | `/v1/catalogs/{catalog}/namespaces/{namespace}/properties`                 | `updateProperties`                                          |
+| `GET`, `POST`                   | `/v1/catalogs/{catalog}/namespaces/{namespace}/tables`                     | `listTables`, `createTable`                                 |
+| `HEAD`, `GET`, `POST`, `DELETE` | `/v1/catalogs/{catalog}/namespaces/{namespace}/tables/{table}`             | `tableExists`, `loadTable`, `updateTable`, `dropTable`      |
+| `POST`                          | `/v1/catalogs/{catalog}/namespaces/{namespace}/tables/{table}/unregister`  | `unregisterTable`                                           |
+| `GET`                           | `/v1/catalogs/{catalog}/namespaces/{namespace}/tables/{table}/credentials` | `loadCredentials`                                           |
+| `POST`                          | `/v1/catalogs/{catalog}/namespaces/{namespace}/tables/{table}/metrics`     | `reportMetrics`                                             |
+| `POST`                          | `/v1/catalogs/{catalog}/tables/rename`                                     | `renameTable`                                               |
+| `GET`                           | `/v1/catalogs/{catalog}/namespaces/{namespace}/views/{view}`               | `loadView`                                                  |
+
+`loadView` always returns 404: it exists because clients look for a view when a table isn't found. The server accepts metrics reports but doesn't store them. `getConfig` lists the endpoints the server supports.
+
+Setting `server.iceberg-table.enabled=false` in `server.properties` turns off the writes: creating, updating, renaming, and dropping namespaces and tables, and unregistering tables. They return HTTP 400 with `Iceberg table writes are currently disabled.`, and `getConfig` stops listing them. Tables already created stay readable.
+
 ## Join Delta and Iceberg tables in Spark
 
 One Spark session can hold both kinds of table: register the catalog twice, once through the Unity Catalog connector for Delta tables and once through Iceberg REST for Iceberg tables.
@@ -744,7 +799,7 @@ Name each table through the catalog for its format. The connector lists the Iceb
 
 ## Required privileges
 
-With authorization enabled, the server checks the same privileges as for any other table. Reading needs `USE CATALOG` on the catalog, `USE SCHEMA` on the schema, and `SELECT` on the table. Writing also needs `MODIFY`; without it, the server vends read-only credentials. Creating a table needs `CREATE TABLE` on the schema, and creating a schema needs `CREATE SCHEMA` on the catalog. Owners have all of these. See [Core concepts](https://unitycatalog.io/docs/explanation/uc-basics/#ownership-and-privileges).
+With authorization enabled, the server checks the same privileges as for any other table. Reading needs `USE CATALOG` on the catalog, `USE SCHEMA` on the schema, and `SELECT` on the table. Writing also needs `MODIFY`; without it, the server vends read-only credentials. Creating a table needs `CREATE TABLE` on the schema, and creating a schema needs `CREATE SCHEMA` on the catalog. Dropping or unregistering a table needs ownership of or `MANAGE` on the table, its schema, or its catalog, with `USE CATALOG` and `USE SCHEMA` above that level. Owners have all of these. See [Core concepts](https://unitycatalog.io/docs/explanation/uc-basics/#ownership-and-privileges).
 
 ## Next steps
 

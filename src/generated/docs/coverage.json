@@ -40,8 +40,8 @@
         "proven": 39,
         "draft": 0,
         "documented": 0,
-        "no": 13,
-        "unknown": 41
+        "no": 12,
+        "unknown": 42
       },
       "groups": [
         {
@@ -802,8 +802,8 @@
             "proven": 12,
             "draft": 0,
             "documented": 0,
-            "no": 2,
-            "unknown": 3
+            "no": 1,
+            "unknown": 4
           },
           "columns": [
             {
@@ -814,8 +814,8 @@
                 "proven": 12,
                 "draft": 0,
                 "documented": 0,
-                "no": 2,
-                "unknown": 3
+                "no": 1,
+                "unknown": 4
               }
             }
           ],
@@ -1203,21 +1203,14 @@
               "id": "iceberg.read-uniform",
               "title": "Read a Delta table as Iceberg",
               "summary": "Read a Delta table with Iceberg metadata (UniForm) through Iceberg REST.",
-              "bucket": "no",
+              "bucket": "unknown",
               "variants": [
                 {
                   "key": "spark",
                   "label": "Spark",
-                  "bucket": "no",
+                  "bucket": "unknown",
                   "proofs": [],
-                  "evidence": [
-                    {
-                      "outcome": "fails",
-                      "why": "A managed UniForm table can't be created and an external one isn't served through Iceberg REST.",
-                      "href": null,
-                      "api": null
-                    }
-                  ]
+                  "evidence": []
                 }
               ]
             }
@@ -3085,8 +3078,8 @@
         "proven": 16,
         "draft": 0,
         "documented": 0,
-        "no": 14,
-        "unknown": 49
+        "no": 13,
+        "unknown": 50
       },
       "groups": [
         {
@@ -3627,8 +3620,8 @@
             "proven": 10,
             "draft": 0,
             "documented": 0,
-            "no": 2,
-            "unknown": 5
+            "no": 1,
+            "unknown": 6
           },
           "columns": [
             {
@@ -3639,8 +3632,8 @@
                 "proven": 10,
                 "draft": 0,
                 "documented": 0,
-                "no": 2,
-                "unknown": 5
+                "no": 1,
+                "unknown": 6
               }
             }
           ],
@@ -4006,21 +3999,14 @@
               "id": "iceberg.read-uniform",
               "title": "Read a Delta table as Iceberg",
               "summary": "Read a Delta table with Iceberg metadata (UniForm) through Iceberg REST.",
-              "bucket": "no",
+              "bucket": "unknown",
               "variants": [
                 {
                   "key": "duckdb",
                   "label": "DuckDB",
-                  "bucket": "no",
+                  "bucket": "unknown",
                   "proofs": [],
-                  "evidence": [
-                    {
-                      "outcome": "fails",
-                      "why": "A managed UniForm table can't be created and an external one isn't served through Iceberg REST.",
-                      "href": null,
-                      "api": null
-                    }
-                  ]
+                  "evidence": []
                 }
               ]
             }
@@ -7467,8 +7453,8 @@
         "proven": 10,
         "draft": 0,
         "documented": 0,
-        "no": 7,
-        "unknown": 30
+        "no": 6,
+        "unknown": 31
       },
       "groups": [
         {
@@ -7478,8 +7464,8 @@
             "proven": 10,
             "draft": 0,
             "documented": 0,
-            "no": 2,
-            "unknown": 5
+            "no": 1,
+            "unknown": 6
           },
           "columns": [
             {
@@ -7490,8 +7476,8 @@
                 "proven": 10,
                 "draft": 0,
                 "documented": 0,
-                "no": 2,
-                "unknown": 5
+                "no": 1,
+                "unknown": 6
               }
             }
           ],
@@ -7857,21 +7843,14 @@
               "id": "iceberg.read-uniform",
               "title": "Read a Delta table as Iceberg",
               "summary": "Read a Delta table with Iceberg metadata (UniForm) through Iceberg REST.",
-              "bucket": "no",
+              "bucket": "unknown",
               "variants": [
                 {
                   "key": "pyiceberg",
                   "label": "PyIceberg",
-                  "bucket": "no",
+                  "bucket": "unknown",
                   "proofs": [],
-                  "evidence": [
-                    {
-                      "outcome": "fails",
-                      "why": "A managed UniForm table can't be created and an external one isn't served through Iceberg REST.",
-                      "href": null,
-                      "api": null
-                    }
-                  ]
+                  "evidence": []
                 }
               ]
             }
@@ -9549,6 +9528,16 @@
                       "fails": null,
                       "version": null,
                       "draft": false
+                    },
+                    {
+                      "href": "/docs/how-to/s3-compatible-storage/#create-a-storage-credential",
+                      "page": "Configure S3-compatible storage",
+                      "script": null,
+                      "api": "uc credential create",
+                      "note": null,
+                      "fails": null,
+                      "version": null,
+                      "draft": false
                     }
                   ],
                   "evidence": []
@@ -9569,6 +9558,16 @@
                     {
                       "href": "/docs/how-to/configure-aws-storage/#update-a-credential-or-external-location",
                       "page": "Configure AWS storage credentials and external locations",
+                      "script": null,
+                      "api": "uc credential update",
+                      "note": null,
+                      "fails": null,
+                      "version": null,
+                      "draft": false
+                    },
+                    {
+                      "href": "/docs/how-to/s3-compatible-storage/#vend-without-sts",
+                      "page": "Configure S3-compatible storage",
                       "script": null,
                       "api": "uc credential update",
                       "note": null,
@@ -9601,6 +9600,16 @@
                       "fails": null,
                       "version": null,
                       "draft": false
+                    },
+                    {
+                      "href": "/docs/how-to/s3-compatible-storage/#create-an-external-location",
+                      "page": "Configure S3-compatible storage",
+                      "script": null,
+                      "api": "uc external_location create",
+                      "note": null,
+                      "fails": null,
+                      "version": null,
+                      "draft": false
                     }
                   ],
                   "evidence": []
@@ -9621,6 +9630,16 @@
                     {
                       "href": "/docs/how-to/configure-aws-storage/#update-a-credential-or-external-location",
                       "page": "Configure AWS storage credentials and external locations",
+                      "script": null,
+                      "api": "uc external_location update",
+                      "note": null,
+                      "fails": null,
+                      "version": null,
+                      "draft": false
+                    },
+                    {
+                      "href": "/docs/how-to/s3-compatible-storage/#update-or-delete-an-external-location",
+                      "page": "Configure S3-compatible storage",
                       "script": null,
                       "api": "uc external_location update",
                       "note": null,
@@ -9673,6 +9692,16 @@
                     {
                       "href": "/docs/how-to/configure-aws-storage/#delete-an-external-location-and-credential",
                       "page": "Configure AWS storage credentials and external locations",
+                      "script": null,
+                      "api": null,
+                      "note": null,
+                      "fails": null,
+                      "version": null,
+                      "draft": false
+                    },
+                    {
+                      "href": "/docs/how-to/s3-compatible-storage/#update-or-delete-an-external-location",
+                      "page": "Configure S3-compatible storage",
                       "script": null,
                       "api": null,
                       "note": null,
@@ -10894,6 +10923,16 @@
                       "fails": null,
                       "version": "0.8.0",
                       "draft": false
+                    },
+                    {
+                      "href": "/docs/how-to/s3-compatible-storage/#create-a-storage-credential",
+                      "page": "Configure S3-compatible storage",
+                      "script": "/docs/how-to/s3-compatible-storage/snippets/s3_compatible.py",
+                      "api": "CredentialsApi.create_credential",
+                      "note": null,
+                      "fails": null,
+                      "version": "0.8.0",
+                      "draft": false
                     }
                   ],
                   "evidence": []
@@ -10915,6 +10954,16 @@
                       "href": "/docs/how-to/configure-aws-storage/#update-a-credential-or-external-location",
                       "page": "Configure AWS storage credentials and external locations",
                       "script": "/docs/how-to/configure-aws-storage/snippets/aws_storage.py",
+                      "api": "CredentialsApi.update_credential",
+                      "note": null,
+                      "fails": null,
+                      "version": "0.8.0",
+                      "draft": false
+                    },
+                    {
+                      "href": "/docs/how-to/s3-compatible-storage/#vend-without-sts",
+                      "page": "Configure S3-compatible storage",
+                      "script": "/docs/how-to/s3-compatible-storage/snippets/s3_compatible.py",
                       "api": "CredentialsApi.update_credential",
                       "note": null,
                       "fails": null,
@@ -10946,6 +10995,16 @@
                       "fails": null,
                       "version": "0.8.0",
                       "draft": false
+                    },
+                    {
+                      "href": "/docs/how-to/s3-compatible-storage/#create-an-external-location",
+                      "page": "Configure S3-compatible storage",
+                      "script": "/docs/how-to/s3-compatible-storage/snippets/s3_compatible.py",
+                      "api": "ExternalLocationsApi.create_external_location",
+                      "note": null,
+                      "fails": null,
+                      "version": "0.8.0",
+                      "draft": false
                     }
                   ],
                   "evidence": []
@@ -10967,6 +11026,16 @@
                       "href": "/docs/how-to/configure-aws-storage/#update-a-credential-or-external-location",
                       "page": "Configure AWS storage credentials and external locations",
                       "script": "/docs/how-to/configure-aws-storage/snippets/aws_storage.py",
+                      "api": "ExternalLocationsApi.update_external_location",
+                      "note": null,
+                      "fails": null,
+                      "version": "0.8.0",
+                      "draft": false
+                    },
+                    {
+                      "href": "/docs/how-to/s3-compatible-storage/#update-or-delete-an-external-location",
+                      "page": "Configure S3-compatible storage",
+                      "script": "/docs/how-to/s3-compatible-storage/snippets/s3_compatible.py",
                       "api": "ExternalLocationsApi.update_external_location",
                       "note": null,
                       "fails": null,
@@ -11019,6 +11088,16 @@
                       "href": "/docs/how-to/configure-aws-storage/#delete-an-external-location-and-credential",
                       "page": "Configure AWS storage credentials and external locations",
                       "script": "/docs/how-to/configure-aws-storage/snippets/aws_storage.py",
+                      "api": null,
+                      "note": null,
+                      "fails": null,
+                      "version": "0.8.0",
+                      "draft": false
+                    },
+                    {
+                      "href": "/docs/how-to/s3-compatible-storage/#update-or-delete-an-external-location",
+                      "page": "Configure S3-compatible storage",
+                      "script": "/docs/how-to/s3-compatible-storage/snippets/s3_compatible.py",
                       "api": null,
                       "note": null,
                       "fails": null,
@@ -11179,6 +11258,16 @@
                       "href": "/docs/how-to/temporary-credentials/#get-credentials-for-a-path",
                       "page": "Request temporary storage credentials",
                       "script": "/docs/how-to/temporary-credentials/snippets/temporary_credentials.py",
+                      "api": "generate_temporary_path_credentials",
+                      "note": null,
+                      "fails": null,
+                      "version": "0.8.0",
+                      "draft": false
+                    },
+                    {
+                      "href": "/docs/how-to/s3-compatible-storage/#check-that-the-server-vends-credentials",
+                      "page": "Configure S3-compatible storage",
+                      "script": "/docs/how-to/s3-compatible-storage/snippets/s3_compatible.py",
                       "api": "generate_temporary_path_credentials",
                       "note": null,
                       "fails": null,
@@ -12312,7 +12401,7 @@
         {
           "key": "unitycatalog-ai",
           "label": "unitycatalog-ai",
-          "version": "0.4.0",
+          "version": "0.8.0",
           "via": null,
           "viaVersion": null
         }
@@ -12339,7 +12428,7 @@
             {
               "key": "unitycatalog-ai",
               "label": "unitycatalog-ai",
-              "version": "0.4.0",
+              "version": "0.8.0",
               "counts": {
                 "proven": 8,
                 "draft": 0,
@@ -12368,7 +12457,7 @@
                       "api": "create_python_function_async",
                       "note": null,
                       "fails": null,
-                      "version": "0.4.0",
+                      "version": "0.8.0",
                       "draft": false
                     },
                     {
@@ -12378,7 +12467,7 @@
                       "api": "create_python_function_async",
                       "note": null,
                       "fails": null,
-                      "version": "0.4.0",
+                      "version": "0.8.0",
                       "draft": false
                     }
                   ],
@@ -12404,7 +12493,7 @@
                       "api": "create_wrapped_function_async",
                       "note": null,
                       "fails": null,
-                      "version": "0.4.0",
+                      "version": "0.8.0",
                       "draft": false
                     }
                   ],
@@ -12430,7 +12519,7 @@
                       "api": "get_function_async",
                       "note": null,
                       "fails": null,
-                      "version": "0.4.0",
+                      "version": "0.8.0",
                       "draft": false
                     },
                     {
@@ -12440,7 +12529,7 @@
                       "api": "get_function_async",
                       "note": null,
                       "fails": null,
-                      "version": "0.4.0",
+                      "version": "0.8.0",
                       "draft": false
                     }
                   ],
@@ -12466,7 +12555,7 @@
                       "api": "execute_function",
                       "note": null,
                       "fails": null,
-                      "version": "0.4.0",
+                      "version": "0.8.0",
                       "draft": false
                     },
                     {
@@ -12476,7 +12565,7 @@
                       "api": "execute_function_async",
                       "note": null,
                       "fails": null,
-                      "version": "0.4.0",
+                      "version": "0.8.0",
                       "draft": false
                     }
                   ],
@@ -12502,7 +12591,7 @@
                       "api": "list_functions_async",
                       "note": null,
                       "fails": null,
-                      "version": "0.4.0",
+                      "version": "0.8.0",
                       "draft": false
                     },
                     {
@@ -12512,7 +12601,7 @@
                       "api": "list_functions_async",
                       "note": null,
                       "fails": null,
-                      "version": "0.4.0",
+                      "version": "0.8.0",
                       "draft": false
                     }
                   ],
@@ -12538,7 +12627,7 @@
                       "api": "get_function_source",
                       "note": null,
                       "fails": null,
-                      "version": "0.4.0",
+                      "version": "0.8.0",
                       "draft": false
                     }
                   ],
@@ -12564,7 +12653,7 @@
                       "api": "create_python_function_async(replace=True)",
                       "note": null,
                       "fails": null,
-                      "version": "0.4.0",
+                      "version": "0.8.0",
                       "draft": false
                     }
                   ],
@@ -12590,7 +12679,7 @@
                       "api": "delete_function_async",
                       "note": null,
                       "fails": null,
-                      "version": "0.4.0",
+                      "version": "0.8.0",
                       "draft": false
                     },
                     {
@@ -12600,7 +12689,7 @@
                       "api": "delete_function_async",
                       "note": null,
                       "fails": null,
-                      "version": "0.4.0",
+                      "version": "0.8.0",
                       "draft": false
                     }
                   ],
@@ -12635,7 +12724,7 @@
         {
           "key": "unitycatalog-langchain",
           "label": "unitycatalog-langchain",
-          "version": "0.4.0",
+          "version": "0.8.0",
           "via": null,
           "viaVersion": null
         }
@@ -12662,7 +12751,7 @@
             {
               "key": "unitycatalog-langchain",
               "label": "unitycatalog-langchain",
-              "version": "0.4.0",
+              "version": "0.8.0",
               "counts": {
                 "proven": 2,
                 "draft": 0,
@@ -12691,7 +12780,7 @@
                       "api": "UCFunctionToolkit",
                       "note": null,
                       "fails": null,
-                      "version": "0.4.0",
+                      "version": "0.8.0",
                       "draft": false
                     }
                   ],
@@ -12715,9 +12804,9 @@
                       "page": "Use catalog functions as LangChain tools",
                       "script": "/docs/how-to/langchain-tools/snippets/tools.py",
                       "api": "create_agent",
-                      "note": "through an async adapter; `toolkit.tools` as-is fails in LangGraph's tool threads",
+                      "note": null,
                       "fails": null,
-                      "version": "0.4.0",
+                      "version": "0.8.0",
                       "draft": false
                     }
                   ],
@@ -12737,7 +12826,7 @@
         {
           "key": "unitycatalog-openai",
           "label": "unitycatalog-openai",
-          "version": "0.4.0",
+          "version": "0.8.0",
           "via": null,
           "viaVersion": null
         }
@@ -12764,7 +12853,7 @@
             {
               "key": "unitycatalog-openai",
               "label": "unitycatalog-openai",
-              "version": "0.4.0",
+              "version": "0.8.0",
               "counts": {
                 "proven": 0,
                 "draft": 0,
@@ -14777,8 +14866,8 @@
         "proven": 12,
         "draft": 0,
         "documented": 0,
-        "no": 2,
-        "unknown": 3
+        "no": 1,
+        "unknown": 4
       },
       "columns": [
         {
@@ -14789,8 +14878,8 @@
             "proven": 12,
             "draft": 0,
             "documented": 0,
-            "no": 2,
-            "unknown": 3
+            "no": 1,
+            "unknown": 4
           }
         },
         {
@@ -14801,8 +14890,8 @@
             "proven": 10,
             "draft": 0,
             "documented": 0,
-            "no": 2,
-            "unknown": 5
+            "no": 1,
+            "unknown": 6
           }
         },
         {
@@ -14813,8 +14902,8 @@
             "proven": 10,
             "draft": 0,
             "documented": 0,
-            "no": 2,
-            "unknown": 5
+            "no": 1,
+            "unknown": 6
           }
         },
         {
@@ -16156,49 +16245,28 @@
           "id": "iceberg.read-uniform",
           "title": "Read a Delta table as Iceberg",
           "summary": "Read a Delta table with Iceberg metadata (UniForm) through Iceberg REST.",
-          "bucket": "no",
+          "bucket": "unknown",
           "variants": [
             {
               "key": "spark",
               "label": "Spark",
-              "bucket": "no",
+              "bucket": "unknown",
               "proofs": [],
-              "evidence": [
-                {
-                  "outcome": "fails",
-                  "why": "A managed UniForm table can't be created and an external one isn't served through Iceberg REST.",
-                  "href": null,
-                  "api": null
-                }
-              ]
+              "evidence": []
             },
             {
               "key": "duckdb",
               "label": "DuckDB",
-              "bucket": "no",
+              "bucket": "unknown",
               "proofs": [],
-              "evidence": [
-                {
-                  "outcome": "fails",
-                  "why": "A managed UniForm table can't be created and an external one isn't served through Iceberg REST.",
-                  "href": null,
-                  "api": null
-                }
-              ]
+              "evidence": []
             },
             {
               "key": "pyiceberg",
               "label": "PyIceberg",
-              "bucket": "no",
+              "bucket": "unknown",
               "proofs": [],
-              "evidence": [
-                {
-                  "outcome": "fails",
-                  "why": "A managed UniForm table can't be created and an external one isn't served through Iceberg REST.",
-                  "href": null,
-                  "api": null
-                }
-              ]
+              "evidence": []
             },
             {
               "key": "datafusion-rust",
@@ -19043,6 +19111,16 @@
                   "fails": null,
                   "version": null,
                   "draft": false
+                },
+                {
+                  "href": "/docs/how-to/s3-compatible-storage/#create-a-storage-credential",
+                  "page": "Configure S3-compatible storage",
+                  "script": null,
+                  "api": "uc credential create",
+                  "note": null,
+                  "fails": null,
+                  "version": null,
+                  "draft": false
                 }
               ],
               "evidence": []
@@ -19056,6 +19134,16 @@
                   "href": "/docs/how-to/configure-aws-storage/#create-a-storage-credential",
                   "page": "Configure AWS storage credentials and external locations",
                   "script": "/docs/how-to/configure-aws-storage/snippets/aws_storage.py",
+                  "api": "CredentialsApi.create_credential",
+                  "note": null,
+                  "fails": null,
+                  "version": "0.8.0",
+                  "draft": false
+                },
+                {
+                  "href": "/docs/how-to/s3-compatible-storage/#create-a-storage-credential",
+                  "page": "Configure S3-compatible storage",
+                  "script": "/docs/how-to/s3-compatible-storage/snippets/s3_compatible.py",
                   "api": "CredentialsApi.create_credential",
                   "note": null,
                   "fails": null,
@@ -19087,6 +19175,16 @@
                   "fails": null,
                   "version": null,
                   "draft": false
+                },
+                {
+                  "href": "/docs/how-to/s3-compatible-storage/#vend-without-sts",
+                  "page": "Configure S3-compatible storage",
+                  "script": null,
+                  "api": "uc credential update",
+                  "note": null,
+                  "fails": null,
+                  "version": null,
+                  "draft": false
                 }
               ],
               "evidence": []
@@ -19100,6 +19198,16 @@
                   "href": "/docs/how-to/configure-aws-storage/#update-a-credential-or-external-location",
                   "page": "Configure AWS storage credentials and external locations",
                   "script": "/docs/how-to/configure-aws-storage/snippets/aws_storage.py",
+                  "api": "CredentialsApi.update_credential",
+                  "note": null,
+                  "fails": null,
+                  "version": "0.8.0",
+                  "draft": false
+                },
+                {
+                  "href": "/docs/how-to/s3-compatible-storage/#vend-without-sts",
+                  "page": "Configure S3-compatible storage",
+                  "script": "/docs/how-to/s3-compatible-storage/snippets/s3_compatible.py",
                   "api": "CredentialsApi.update_credential",
                   "note": null,
                   "fails": null,
@@ -19131,6 +19239,16 @@
                   "fails": null,
                   "version": null,
                   "draft": false
+                },
+                {
+                  "href": "/docs/how-to/s3-compatible-storage/#create-an-external-location",
+                  "page": "Configure S3-compatible storage",
+                  "script": null,
+                  "api": "uc external_location create",
+                  "note": null,
+                  "fails": null,
+                  "version": null,
+                  "draft": false
                 }
               ],
               "evidence": []
@@ -19144,6 +19262,16 @@
                   "href": "/docs/how-to/configure-aws-storage/#create-an-external-location",
                   "page": "Configure AWS storage credentials and external locations",
                   "script": "/docs/how-to/configure-aws-storage/snippets/aws_storage.py",
+                  "api": "ExternalLocationsApi.create_external_location",
+                  "note": null,
+                  "fails": null,
+                  "version": "0.8.0",
+                  "draft": false
+                },
+                {
+                  "href": "/docs/how-to/s3-compatible-storage/#create-an-external-location",
+                  "page": "Configure S3-compatible storage",
+                  "script": "/docs/how-to/s3-compatible-storage/snippets/s3_compatible.py",
                   "api": "ExternalLocationsApi.create_external_location",
                   "note": null,
                   "fails": null,
@@ -19175,6 +19303,16 @@
                   "fails": null,
                   "version": null,
                   "draft": false
+                },
+                {
+                  "href": "/docs/how-to/s3-compatible-storage/#update-or-delete-an-external-location",
+                  "page": "Configure S3-compatible storage",
+                  "script": null,
+                  "api": "uc external_location update",
+                  "note": null,
+                  "fails": null,
+                  "version": null,
+                  "draft": false
                 }
               ],
               "evidence": []
@@ -19188,6 +19326,16 @@
                   "href": "/docs/how-to/configure-aws-storage/#update-a-credential-or-external-location",
                   "page": "Configure AWS storage credentials and external locations",
                   "script": "/docs/how-to/configure-aws-storage/snippets/aws_storage.py",
+                  "api": "ExternalLocationsApi.update_external_location",
+                  "note": null,
+                  "fails": null,
+                  "version": "0.8.0",
+                  "draft": false
+                },
+                {
+                  "href": "/docs/how-to/s3-compatible-storage/#update-or-delete-an-external-location",
+                  "page": "Configure S3-compatible storage",
+                  "script": "/docs/how-to/s3-compatible-storage/snippets/s3_compatible.py",
                   "api": "ExternalLocationsApi.update_external_location",
                   "note": null,
                   "fails": null,
@@ -19263,6 +19411,16 @@
                   "fails": null,
                   "version": null,
                   "draft": false
+                },
+                {
+                  "href": "/docs/how-to/s3-compatible-storage/#update-or-delete-an-external-location",
+                  "page": "Configure S3-compatible storage",
+                  "script": null,
+                  "api": null,
+                  "note": null,
+                  "fails": null,
+                  "version": null,
+                  "draft": false
                 }
               ],
               "evidence": []
@@ -19276,6 +19434,16 @@
                   "href": "/docs/how-to/configure-aws-storage/#delete-an-external-location-and-credential",
                   "page": "Configure AWS storage credentials and external locations",
                   "script": "/docs/how-to/configure-aws-storage/snippets/aws_storage.py",
+                  "api": null,
+                  "note": null,
+                  "fails": null,
+                  "version": "0.8.0",
+                  "draft": false
+                },
+                {
+                  "href": "/docs/how-to/s3-compatible-storage/#update-or-delete-an-external-location",
+                  "page": "Configure S3-compatible storage",
+                  "script": "/docs/how-to/s3-compatible-storage/snippets/s3_compatible.py",
                   "api": null,
                   "note": null,
                   "fails": null,
@@ -19515,6 +19683,16 @@
                   "fails": null,
                   "version": "0.8.0",
                   "draft": false
+                },
+                {
+                  "href": "/docs/how-to/s3-compatible-storage/#check-that-the-server-vends-credentials",
+                  "page": "Configure S3-compatible storage",
+                  "script": "/docs/how-to/s3-compatible-storage/snippets/s3_compatible.py",
+                  "api": "generate_temporary_path_credentials",
+                  "note": null,
+                  "fails": null,
+                  "version": "0.8.0",
+                  "draft": false
                 }
               ],
               "evidence": []
@@ -19627,7 +19805,7 @@
         {
           "key": "unitycatalog-ai",
           "label": "unitycatalog-ai",
-          "version": "0.4.0",
+          "version": "0.8.0",
           "counts": {
             "proven": 8,
             "draft": 0,
@@ -19706,7 +19884,7 @@
                   "api": "create_python_function_async",
                   "note": null,
                   "fails": null,
-                  "version": "0.4.0",
+                  "version": "0.8.0",
                   "draft": false
                 },
                 {
@@ -19716,7 +19894,7 @@
                   "api": "create_python_function_async",
                   "note": null,
                   "fails": null,
-                  "version": "0.4.0",
+                  "version": "0.8.0",
                   "draft": false
                 }
               ],
@@ -19777,7 +19955,7 @@
                   "api": "create_wrapped_function_async",
                   "note": null,
                   "fails": null,
-                  "version": "0.4.0",
+                  "version": "0.8.0",
                   "draft": false
                 }
               ],
@@ -19838,7 +20016,7 @@
                   "api": "get_function_async",
                   "note": null,
                   "fails": null,
-                  "version": "0.4.0",
+                  "version": "0.8.0",
                   "draft": false
                 },
                 {
@@ -19848,7 +20026,7 @@
                   "api": "get_function_async",
                   "note": null,
                   "fails": null,
-                  "version": "0.4.0",
+                  "version": "0.8.0",
                   "draft": false
                 }
               ],
@@ -19909,7 +20087,7 @@
                   "api": "execute_function",
                   "note": null,
                   "fails": null,
-                  "version": "0.4.0",
+                  "version": "0.8.0",
                   "draft": false
                 },
                 {
@@ -19919,7 +20097,7 @@
                   "api": "execute_function_async",
                   "note": null,
                   "fails": null,
-                  "version": "0.4.0",
+                  "version": "0.8.0",
                   "draft": false
                 }
               ],
@@ -19980,7 +20158,7 @@
                   "api": "list_functions_async",
                   "note": null,
                   "fails": null,
-                  "version": "0.4.0",
+                  "version": "0.8.0",
                   "draft": false
                 },
                 {
@@ -19990,7 +20168,7 @@
                   "api": "list_functions_async",
                   "note": null,
                   "fails": null,
-                  "version": "0.4.0",
+                  "version": "0.8.0",
                   "draft": false
                 }
               ],
@@ -20051,7 +20229,7 @@
                   "api": "get_function_source",
                   "note": null,
                   "fails": null,
-                  "version": "0.4.0",
+                  "version": "0.8.0",
                   "draft": false
                 }
               ],
@@ -20112,7 +20290,7 @@
                   "api": "create_python_function_async(replace=True)",
                   "note": null,
                   "fails": null,
-                  "version": "0.4.0",
+                  "version": "0.8.0",
                   "draft": false
                 }
               ],
@@ -20173,7 +20351,7 @@
                   "api": "delete_function_async",
                   "note": null,
                   "fails": null,
-                  "version": "0.4.0",
+                  "version": "0.8.0",
                   "draft": false
                 },
                 {
@@ -20183,7 +20361,7 @@
                   "api": "delete_function_async",
                   "note": null,
                   "fails": null,
-                  "version": "0.4.0",
+                  "version": "0.8.0",
                   "draft": false
                 }
               ],
@@ -20779,7 +20957,7 @@
         {
           "key": "unitycatalog-langchain",
           "label": "unitycatalog-langchain",
-          "version": "0.4.0",
+          "version": "0.8.0",
           "counts": {
             "proven": 2,
             "draft": 0,
@@ -20791,7 +20969,7 @@
         {
           "key": "unitycatalog-openai",
           "label": "unitycatalog-openai",
-          "version": "0.4.0",
+          "version": "0.8.0",
           "counts": {
             "proven": 0,
             "draft": 0,
@@ -20832,7 +21010,7 @@
                   "api": "UCFunctionToolkit",
                   "note": null,
                   "fails": null,
-                  "version": "0.4.0",
+                  "version": "0.8.0",
                   "draft": false
                 }
               ],
@@ -20870,9 +21048,9 @@
                   "page": "Use catalog functions as LangChain tools",
                   "script": "/docs/how-to/langchain-tools/snippets/tools.py",
                   "api": "create_agent",
-                  "note": "through an async adapter; `toolkit.tools` as-is fails in LangGraph's tool threads",
+                  "note": null,
                   "fails": null,
-                  "version": "0.4.0",
+                  "version": "0.8.0",
                   "draft": false
                 }
               ],
@@ -21710,7 +21888,7 @@
         "proven": 36,
         "draft": 0,
         "documented": 0,
-        "no": 9,
+        "no": 8,
         "unknown": 0
       },
       "columns": [
@@ -21722,7 +21900,7 @@
             "proven": 26,
             "draft": 0,
             "documented": 0,
-            "no": 9,
+            "no": 8,
             "unknown": 10
           }
         },
@@ -21734,7 +21912,7 @@
             "proven": 13,
             "draft": 0,
             "documented": 0,
-            "no": 14,
+            "no": 13,
             "unknown": 18
           }
         },
@@ -21747,7 +21925,7 @@
             "draft": 0,
             "documented": 0,
             "no": 11,
-            "unknown": 29
+            "unknown": 28
           }
         },
         {
@@ -21759,7 +21937,7 @@
             "draft": 0,
             "documented": 0,
             "no": 12,
-            "unknown": 31
+            "unknown": 30
           }
         },
         {
@@ -21771,7 +21949,7 @@
             "draft": 0,
             "documented": 0,
             "no": 6,
-            "unknown": 36
+            "unknown": 35
           }
         },
         {
@@ -21782,7 +21960,7 @@
             "proven": 7,
             "draft": 0,
             "documented": 0,
-            "no": 7,
+            "no": 6,
             "unknown": 31
           }
         },
@@ -21795,7 +21973,7 @@
             "draft": 0,
             "documented": 0,
             "no": 7,
-            "unknown": 33
+            "unknown": 32
           }
         },
         {
@@ -21807,7 +21985,7 @@
             "draft": 0,
             "documented": 0,
             "no": 2,
-            "unknown": 36
+            "unknown": 35
           }
         },
         {
@@ -21819,7 +21997,7 @@
             "draft": 0,
             "documented": 0,
             "no": 2,
-            "unknown": 38
+            "unknown": 37
           }
         }
       ],
@@ -25387,98 +25565,6 @@
           ]
         },
         {
-          "id": "iceberg.read-uniform",
-          "title": "Read a Delta table as Iceberg",
-          "summary": "Read a Delta table with Iceberg metadata (UniForm) through Iceberg REST.",
-          "bucket": "no",
-          "variants": [
-            {
-              "key": "spark",
-              "label": "Spark",
-              "bucket": "no",
-              "proofs": [],
-              "evidence": [
-                {
-                  "outcome": "fails",
-                  "why": "A managed UniForm table can't be created and an external one isn't served through Iceberg REST.",
-                  "href": null,
-                  "api": null
-                }
-              ]
-            },
-            {
-              "key": "duckdb",
-              "label": "DuckDB",
-              "bucket": "no",
-              "proofs": [],
-              "evidence": [
-                {
-                  "outcome": "fails",
-                  "why": "A managed UniForm table can't be created and an external one isn't served through Iceberg REST.",
-                  "href": null,
-                  "api": null
-                }
-              ]
-            },
-            {
-              "key": "polars",
-              "label": "Polars",
-              "bucket": "unknown",
-              "proofs": [],
-              "evidence": []
-            },
-            {
-              "key": "daft",
-              "label": "Daft",
-              "bucket": "unknown",
-              "proofs": [],
-              "evidence": []
-            },
-            {
-              "key": "pandas",
-              "label": "pandas",
-              "bucket": "unknown",
-              "proofs": [],
-              "evidence": []
-            },
-            {
-              "key": "pyiceberg",
-              "label": "PyIceberg",
-              "bucket": "no",
-              "proofs": [],
-              "evidence": [
-                {
-                  "outcome": "fails",
-                  "why": "A managed UniForm table can't be created and an external one isn't served through Iceberg REST.",
-                  "href": null,
-                  "api": null
-                }
-              ]
-            },
-            {
-              "key": "datafusion-rust",
-              "label": "DataFusion · Rust",
-              "bucket": "unknown",
-              "proofs": [],
-              "evidence": []
-            },
-            {
-              "key": "cli",
-              "label": "uc CLI",
-              "bucket": "unknown",
-              "proofs": [],
-              "evidence": []
-            },
-            {
-              "key": "python-sdk",
-              "label": "Python SDK",
-              "bucket": "unknown",
-              "proofs": [],
-              "evidence": []
-            }
-          ]
-        },
-        {
           "id": "iceberg.register",
           "title": "Register an existing Iceberg table",
           "summary": "Register a table from its metadata file, without copying data.",
@@ -27756,6 +27842,16 @@
                   "fails": null,
                   "version": null,
                   "draft": false
+                },
+                {
+                  "href": "/docs/how-to/s3-compatible-storage/#create-a-storage-credential",
+                  "page": "Configure S3-compatible storage",
+                  "script": null,
+                  "api": "uc credential create",
+                  "note": null,
+                  "fails": null,
+                  "version": null,
+                  "draft": false
                 }
               ],
               "evidence": []
@@ -27769,6 +27865,16 @@
                   "href": "/docs/how-to/configure-aws-storage/#create-a-storage-credential",
                   "page": "Configure AWS storage credentials and external locations",
                   "script": "/docs/how-to/configure-aws-storage/snippets/aws_storage.py",
+                  "api": "CredentialsApi.create_credential",
+                  "note": null,
+                  "fails": null,
+                  "version": "0.8.0",
+                  "draft": false
+                },
+                {
+                  "href": "/docs/how-to/s3-compatible-storage/#create-a-storage-credential",
+                  "page": "Configure S3-compatible storage",
+                  "script": "/docs/how-to/s3-compatible-storage/snippets/s3_compatible.py",
                   "api": "CredentialsApi.create_credential",
                   "note": null,
                   "fails": null,
@@ -27800,6 +27906,16 @@
                   "fails": null,
                   "version": null,
                   "draft": false
+                },
+                {
+                  "href": "/docs/how-to/s3-compatible-storage/#vend-without-sts",
+                  "page": "Configure S3-compatible storage",
+                  "script": null,
+                  "api": "uc credential update",
+                  "note": null,
+                  "fails": null,
+                  "version": null,
+                  "draft": false
                 }
               ],
               "evidence": []
@@ -27813,6 +27929,16 @@
                   "href": "/docs/how-to/configure-aws-storage/#update-a-credential-or-external-location",
                   "page": "Configure AWS storage credentials and external locations",
                   "script": "/docs/how-to/configure-aws-storage/snippets/aws_storage.py",
+                  "api": "CredentialsApi.update_credential",
+                  "note": null,
+                  "fails": null,
+                  "version": "0.8.0",
+                  "draft": false
+                },
+                {
+                  "href": "/docs/how-to/s3-compatible-storage/#vend-without-sts",
+                  "page": "Configure S3-compatible storage",
+                  "script": "/docs/how-to/s3-compatible-storage/snippets/s3_compatible.py",
                   "api": "CredentialsApi.update_credential",
                   "note": null,
                   "fails": null,
@@ -28003,6 +28129,16 @@
                   "href": "/docs/how-to/temporary-credentials/#get-credentials-for-a-path",
                   "page": "Request temporary storage credentials",
                   "script": "/docs/how-to/temporary-credentials/snippets/temporary_credentials.py",
+                  "api": "generate_temporary_path_credentials",
+                  "note": null,
+                  "fails": null,
+                  "version": "0.8.0",
+                  "draft": false
+                },
+                {
+                  "href": "/docs/how-to/s3-compatible-storage/#check-that-the-server-vends-credentials",
+                  "page": "Configure S3-compatible storage",
+                  "script": "/docs/how-to/s3-compatible-storage/snippets/s3_compatible.py",
                   "api": "generate_temporary_path_credentials",
                   "note": null,
                   "fails": null,
@@ -28482,6 +28618,16 @@
                   "fails": null,
                   "version": null,
                   "draft": false
+                },
+                {
+                  "href": "/docs/how-to/s3-compatible-storage/#create-an-external-location",
+                  "page": "Configure S3-compatible storage",
+                  "script": null,
+                  "api": "uc external_location create",
+                  "note": null,
+                  "fails": null,
+                  "version": null,
+                  "draft": false
                 }
               ],
               "evidence": []
@@ -28495,6 +28641,16 @@
                   "href": "/docs/how-to/configure-aws-storage/#create-an-external-location",
                   "page": "Configure AWS storage credentials and external locations",
                   "script": "/docs/how-to/configure-aws-storage/snippets/aws_storage.py",
+                  "api": "ExternalLocationsApi.create_external_location",
+                  "note": null,
+                  "fails": null,
+                  "version": "0.8.0",
+                  "draft": false
+                },
+                {
+                  "href": "/docs/how-to/s3-compatible-storage/#create-an-external-location",
+                  "page": "Configure S3-compatible storage",
+                  "script": "/docs/how-to/s3-compatible-storage/snippets/s3_compatible.py",
                   "api": "ExternalLocationsApi.create_external_location",
                   "note": null,
                   "fails": null,
@@ -28526,6 +28682,16 @@
                   "fails": null,
                   "version": null,
                   "draft": false
+                },
+                {
+                  "href": "/docs/how-to/s3-compatible-storage/#update-or-delete-an-external-location",
+                  "page": "Configure S3-compatible storage",
+                  "script": null,
+                  "api": "uc external_location update",
+                  "note": null,
+                  "fails": null,
+                  "version": null,
+                  "draft": false
                 }
               ],
               "evidence": []
@@ -28539,6 +28705,16 @@
                   "href": "/docs/how-to/configure-aws-storage/#update-a-credential-or-external-location",
                   "page": "Configure AWS storage credentials and external locations",
                   "script": "/docs/how-to/configure-aws-storage/snippets/aws_storage.py",
+                  "api": "ExternalLocationsApi.update_external_location",
+                  "note": null,
+                  "fails": null,
+                  "version": "0.8.0",
+                  "draft": false
+                },
+                {
+                  "href": "/docs/how-to/s3-compatible-storage/#update-or-delete-an-external-location",
+                  "page": "Configure S3-compatible storage",
+                  "script": "/docs/how-to/s3-compatible-storage/snippets/s3_compatible.py",
                   "api": "ExternalLocationsApi.update_external_location",
                   "note": null,
                   "fails": null,
@@ -28614,6 +28790,16 @@
                   "fails": null,
                   "version": null,
                   "draft": false
+                },
+                {
+                  "href": "/docs/how-to/s3-compatible-storage/#update-or-delete-an-external-location",
+                  "page": "Configure S3-compatible storage",
+                  "script": null,
+                  "api": null,
+                  "note": null,
+                  "fails": null,
+                  "version": null,
+                  "draft": false
                 }
               ],
               "evidence": []
@@ -28627,6 +28813,16 @@
                   "href": "/docs/how-to/configure-aws-storage/#delete-an-external-location-and-credential",
                   "page": "Configure AWS storage credentials and external locations",
                   "script": "/docs/how-to/configure-aws-storage/snippets/aws_storage.py",
+                  "api": null,
+                  "note": null,
+                  "fails": null,
+                  "version": "0.8.0",
+                  "draft": false
+                },
+                {
+                  "href": "/docs/how-to/s3-compatible-storage/#update-or-delete-an-external-location",
+                  "page": "Configure S3-compatible storage",
+                  "script": "/docs/how-to/s3-compatible-storage/snippets/s3_compatible.py",
                   "api": null,
                   "note": null,
                   "fails": null,
@@ -28654,7 +28850,7 @@
         {
           "key": "unitycatalog-ai",
           "label": "unitycatalog-ai",
-          "version": "0.4.0",
+          "version": "0.8.0",
           "counts": {
             "proven": 8,
             "draft": 0,
@@ -28666,7 +28862,7 @@
         {
           "key": "unitycatalog-langchain",
           "label": "unitycatalog-langchain",
-          "version": "0.4.0",
+          "version": "0.8.0",
           "counts": {
             "proven": 2,
             "draft": 0,
@@ -28695,7 +28891,7 @@
                   "api": "create_python_function_async",
                   "note": null,
                   "fails": null,
-                  "version": "0.4.0",
+                  "version": "0.8.0",
                   "draft": false
                 },
                 {
@@ -28705,7 +28901,7 @@
                   "api": "create_python_function_async",
                   "note": null,
                   "fails": null,
-                  "version": "0.4.0",
+                  "version": "0.8.0",
                   "draft": false
                 }
               ],
@@ -28738,7 +28934,7 @@
                   "api": "create_wrapped_function_async",
                   "note": null,
                   "fails": null,
-                  "version": "0.4.0",
+                  "version": "0.8.0",
                   "draft": false
                 }
               ],
@@ -28771,7 +28967,7 @@
                   "api": "get_function_async",
                   "note": null,
                   "fails": null,
-                  "version": "0.4.0",
+                  "version": "0.8.0",
                   "draft": false
                 },
                 {
@@ -28781,7 +28977,7 @@
                   "api": "get_function_async",
                   "note": null,
                   "fails": null,
-                  "version": "0.4.0",
+                  "version": "0.8.0",
                   "draft": false
                 }
               ],
@@ -28814,7 +29010,7 @@
                   "api": "execute_function",
                   "note": null,
                   "fails": null,
-                  "version": "0.4.0",
+                  "version": "0.8.0",
                   "draft": false
                 },
                 {
@@ -28824,7 +29020,7 @@
                   "api": "execute_function_async",
                   "note": null,
                   "fails": null,
-                  "version": "0.4.0",
+                  "version": "0.8.0",
                   "draft": false
                 }
               ],
@@ -28857,7 +29053,7 @@
                   "api": "list_functions_async",
                   "note": null,
                   "fails": null,
-                  "version": "0.4.0",
+                  "version": "0.8.0",
                   "draft": false
                 },
                 {
@@ -28867,7 +29063,7 @@
                   "api": "list_functions_async",
                   "note": null,
                   "fails": null,
-                  "version": "0.4.0",
+                  "version": "0.8.0",
                   "draft": false
                 }
               ],
@@ -28900,7 +29096,7 @@
                   "api": "get_function_source",
                   "note": null,
                   "fails": null,
-                  "version": "0.4.0",
+                  "version": "0.8.0",
                   "draft": false
                 }
               ],
@@ -28933,7 +29129,7 @@
                   "api": "create_python_function_async(replace=True)",
                   "note": null,
                   "fails": null,
-                  "version": "0.4.0",
+                  "version": "0.8.0",
                   "draft": false
                 }
               ],
@@ -28966,7 +29162,7 @@
                   "api": "delete_function_async",
                   "note": null,
                   "fails": null,
-                  "version": "0.4.0",
+                  "version": "0.8.0",
                   "draft": false
                 },
                 {
@@ -28976,7 +29172,7 @@
                   "api": "delete_function_async",
                   "note": null,
                   "fails": null,
-                  "version": "0.4.0",
+                  "version": "0.8.0",
                   "draft": false
                 }
               ],
@@ -29016,7 +29212,7 @@
                   "api": "UCFunctionToolkit",
                   "note": null,
                   "fails": null,
-                  "version": "0.4.0",
+                  "version": "0.8.0",
                   "draft": false
                 }
               ],
@@ -29047,9 +29243,9 @@
                   "page": "Use catalog functions as LangChain tools",
                   "script": "/docs/how-to/langchain-tools/snippets/tools.py",
                   "api": "create_agent",
-                  "note": "through an async adapter; `toolkit.tools` as-is fails in LangGraph's tool threads",
+                  "note": null,
                   "fails": null,
-                  "version": "0.4.0",
+                  "version": "0.8.0",
                   "draft": false
                 }
               ],

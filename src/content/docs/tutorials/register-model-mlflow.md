@@ -26,8 +26,8 @@ export MLFLOW_CRYPTO_KEK_PASSPHRASE="${MLFLOW_CRYPTO_KEK_PASSPHRASE:-$(openssl r
 export UC_SERVER_CREDENTIAL_ENCRYPTION_KEY="${UC_SERVER_CREDENTIAL_ENCRYPTION_KEY:-$(openssl rand -base64 32)}"
 cd uc-docs-env/uc-mlflow && docker compose up -d --wait
 export AWS_ALLOW_HTTP=true
-export AWS_ENDPOINT_URL=http://localhost:9000
-export AWS_ENDPOINT_URL_S3=http://localhost:9000
+export AWS_ENDPOINT_URL=http://s3.uc-docs.localhost:9000
+export AWS_ENDPOINT_URL_S3=http://s3.uc-docs.localhost:9000
 export AWS_REGION=us-east-1
 export MLFLOW_AI_GATEWAY_URL=http://localhost:8080/ai-gateway
 export MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD=false
@@ -99,7 +99,7 @@ import os
 
 import mlflow
 
-os.environ["AWS_ENDPOINT_URL_S3"] = "http://localhost:9000"
+os.environ["AWS_ENDPOINT_URL_S3"] = "http://s3.uc-docs.localhost:9000"
 os.environ["MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD"] = "false"
 os.environ["MLFLOW_ENABLE_PROXY_MULTIPART_UPLOAD"] = "false"
 mlflow.set_tracking_uri("http://localhost:8080")

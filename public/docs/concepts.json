@@ -4595,7 +4595,7 @@
         {
           "element": "rustfs",
           "role": "object_store",
-          "url": "http://localhost:9000"
+          "url": "http://s3.uc-local.localhost:9000"
         },
         {
           "element": "unityCatalogServer",
@@ -6212,7 +6212,8 @@
       "interface": "cli",
       "element": "unityCatalogCli",
       "pages": [
-        "https://unitycatalog.io/docs/how-to/configure-aws-storage/#create-a-storage-credential"
+        "https://unitycatalog.io/docs/how-to/configure-aws-storage/#create-a-storage-credential",
+        "https://unitycatalog.io/docs/how-to/s3-compatible-storage/#create-a-storage-credential"
       ]
     },
     {
@@ -6222,7 +6223,8 @@
       "interface": "python-sdk",
       "element": "unityCatalogPythonSdk",
       "pages": [
-        "https://unitycatalog.io/docs/how-to/configure-aws-storage/#create-a-storage-credential"
+        "https://unitycatalog.io/docs/how-to/configure-aws-storage/#create-a-storage-credential",
+        "https://unitycatalog.io/docs/how-to/s3-compatible-storage/#create-a-storage-credential"
       ]
     },
     {
@@ -6232,7 +6234,8 @@
       "interface": "cli",
       "element": "unityCatalogCli",
       "pages": [
-        "https://unitycatalog.io/docs/how-to/configure-aws-storage/#update-a-credential-or-external-location"
+        "https://unitycatalog.io/docs/how-to/configure-aws-storage/#update-a-credential-or-external-location",
+        "https://unitycatalog.io/docs/how-to/s3-compatible-storage/#vend-without-sts"
       ]
     },
     {
@@ -6242,7 +6245,8 @@
       "interface": "python-sdk",
       "element": "unityCatalogPythonSdk",
       "pages": [
-        "https://unitycatalog.io/docs/how-to/configure-aws-storage/#update-a-credential-or-external-location"
+        "https://unitycatalog.io/docs/how-to/configure-aws-storage/#update-a-credential-or-external-location",
+        "https://unitycatalog.io/docs/how-to/s3-compatible-storage/#vend-without-sts"
       ]
     },
     {
@@ -6252,7 +6256,8 @@
       "interface": "cli",
       "element": "unityCatalogCli",
       "pages": [
-        "https://unitycatalog.io/docs/how-to/configure-aws-storage/#create-an-external-location"
+        "https://unitycatalog.io/docs/how-to/configure-aws-storage/#create-an-external-location",
+        "https://unitycatalog.io/docs/how-to/s3-compatible-storage/#create-an-external-location"
       ]
     },
     {
@@ -6262,7 +6267,8 @@
       "interface": "python-sdk",
       "element": "unityCatalogPythonSdk",
       "pages": [
-        "https://unitycatalog.io/docs/how-to/configure-aws-storage/#create-an-external-location"
+        "https://unitycatalog.io/docs/how-to/configure-aws-storage/#create-an-external-location",
+        "https://unitycatalog.io/docs/how-to/s3-compatible-storage/#create-an-external-location"
       ]
     },
     {
@@ -6272,7 +6278,8 @@
       "interface": "cli",
       "element": "unityCatalogCli",
       "pages": [
-        "https://unitycatalog.io/docs/how-to/configure-aws-storage/#update-a-credential-or-external-location"
+        "https://unitycatalog.io/docs/how-to/configure-aws-storage/#update-a-credential-or-external-location",
+        "https://unitycatalog.io/docs/how-to/s3-compatible-storage/#update-or-delete-an-external-location"
       ]
     },
     {
@@ -6282,7 +6289,8 @@
       "interface": "python-sdk",
       "element": "unityCatalogPythonSdk",
       "pages": [
-        "https://unitycatalog.io/docs/how-to/configure-aws-storage/#update-a-credential-or-external-location"
+        "https://unitycatalog.io/docs/how-to/configure-aws-storage/#update-a-credential-or-external-location",
+        "https://unitycatalog.io/docs/how-to/s3-compatible-storage/#update-or-delete-an-external-location"
       ]
     },
     {
@@ -6312,7 +6320,8 @@
       "interface": "cli",
       "element": "unityCatalogCli",
       "pages": [
-        "https://unitycatalog.io/docs/how-to/configure-aws-storage/#delete-an-external-location-and-credential"
+        "https://unitycatalog.io/docs/how-to/configure-aws-storage/#delete-an-external-location-and-credential",
+        "https://unitycatalog.io/docs/how-to/s3-compatible-storage/#update-or-delete-an-external-location"
       ]
     },
     {
@@ -6322,7 +6331,8 @@
       "interface": "python-sdk",
       "element": "unityCatalogPythonSdk",
       "pages": [
-        "https://unitycatalog.io/docs/how-to/configure-aws-storage/#delete-an-external-location-and-credential"
+        "https://unitycatalog.io/docs/how-to/configure-aws-storage/#delete-an-external-location-and-credential",
+        "https://unitycatalog.io/docs/how-to/s3-compatible-storage/#update-or-delete-an-external-location"
       ]
     },
     {
@@ -6385,6 +6395,7 @@
       "element": "unityCatalogPythonSdk",
       "pages": [
         "https://unitycatalog.io/docs/how-to/configure-aws-storage/#check-that-the-server-vends-credentials",
+        "https://unitycatalog.io/docs/how-to/s3-compatible-storage/#check-that-the-server-vends-credentials",
         "https://unitycatalog.io/docs/how-to/temporary-credentials/#get-credentials-for-a-path"
       ]
     },

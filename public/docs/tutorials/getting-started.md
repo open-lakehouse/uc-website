@@ -161,7 +161,7 @@ You see rows with `order_id`, `customer`, and `amount` columns.
 
 > **Note**
 >
-> `uc table write` exists for trying things out: it writes randomly generated rows that match the table's columns, so your values differ from anyone else's. Real applications write through an engine such as Spark or a Delta library.
+> `uc table write` exists for trying things out: it writes randomly generated rows that match the table's columns, so your values differ from anyone else's. It writes `BYTE`, `SHORT`, `INT`, `LONG`, `FLOAT`, `DOUBLE`, and `STRING` columns, and fails on a table with any other column type. Real applications write through an engine such as Spark or a Delta library.
 
 ## Step 8 — Clean up
 

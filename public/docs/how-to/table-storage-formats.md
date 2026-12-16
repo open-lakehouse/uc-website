@@ -196,8 +196,6 @@ for fmt in parquet csv json; do
 done
 ```
 
-Whatever the format, the CLI also writes a Delta transaction log, `_delta_log/`, into the location. It lists no data files, and the readers below skip it.
-
 > **Warning**
 >
 > The server doesn't check that the files exist, match the columns, or use the declared format. It also stores no reader options, such as a CSV header or delimiter. If you want to record those, add them as table `properties`. Readers won't apply them on their own.
