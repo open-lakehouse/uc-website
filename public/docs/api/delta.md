@@ -2,14 +2,14 @@
 title: "UC Delta API"
 description: "The Delta-native REST catalog for Delta clients: configuration, tables and commits, and temporary credentials."
 canonical: https://unitycatalog.io/docs/api/delta/
-openapi: https://raw.githubusercontent.com/unitycatalog/unitycatalog/v0.7.0/api/delta.yaml
+openapi: https://raw.githubusercontent.com/unitycatalog/unitycatalog/v0.8.0/api/delta.yaml
 ---
 
 # UC Delta API
 
 The Delta-native REST catalog for Delta clients: configuration, tables and commits, and temporary credentials.
 
-OpenAPI document: <https://raw.githubusercontent.com/unitycatalog/unitycatalog/v0.7.0/api/delta.yaml> ([v0.7.0](https://github.com/unitycatalog/unitycatalog/blob/v0.7.0/api/delta.yaml)).
+OpenAPI document: <https://raw.githubusercontent.com/unitycatalog/unitycatalog/v0.8.0/api/delta.yaml> ([v0.8.0](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/api/delta.yaml)).
 
 Paths are relative to `http://localhost:8080/api/2.1/unity-catalog`.
 

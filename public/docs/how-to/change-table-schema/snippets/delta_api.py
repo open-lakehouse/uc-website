@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["pyspark==4.1.0", "unitycatalog-client==0.7.0"]
+# dependencies = ["pyspark==4.1.0", "unitycatalog-client==0.8.0"]
 # ///
 """Change an external table's columns, comment, and properties with Spark, then
 bring the catalog's record back in step with its Delta log through the Unity
@@ -70,8 +70,8 @@ spark = (
     SparkSession.builder.appName("delta-api")
     .config(
         "spark.jars.packages",
-        "io.unitycatalog:unitycatalog-spark_4.1_2.13:0.7.0,"
-        "io.delta:delta-spark_4.1_2.13:4.3.1",
+        "io.unitycatalog:unitycatalog-spark_4.1_2.13:0.8.0,"
+        "io.delta:delta-spark_4.1_2.13:4.4.1",
     )
     .config("spark.sql.extensions", "io.delta.sql.DeltaSparkSessionExtension")
     .config(

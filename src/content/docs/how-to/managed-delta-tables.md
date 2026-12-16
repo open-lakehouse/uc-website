@@ -13,7 +13,7 @@ for details.
 
 :::prerequisites
 - [Docker](https://docs.docker.com/get-started/get-docker/) with Compose v2, for the local environment.
-- Unity Catalog 0.7.0, running: [Run a local Unity Catalog server](/docs/how-to/run-local-server/).
+- Unity Catalog 0.8.0, running: [Run a local Unity Catalog server](/docs/how-to/run-local-server/).
 - A schema in a catalog with a storage root, such as `inventory.stock`:
   [Manage catalogs and schemas](/docs/how-to/manage-catalogs-and-schemas/), or
   [Set managed storage for catalogs and schemas on S3](/docs/how-to/managed-storage-s3/).
@@ -42,8 +42,8 @@ spark = (
     SparkSession.builder.appName("managed-delta-tables")
     .config(
         "spark.jars.packages",
-        "io.unitycatalog:unitycatalog-spark_4.1_2.13:0.7.0,"
-        "io.delta:delta-spark_4.1_2.13:4.3.1",
+        "io.unitycatalog:unitycatalog-spark_4.1_2.13:0.8.0,"
+        "io.delta:delta-spark_4.1_2.13:4.4.1",
     )
     .config("spark.sql.extensions", "io.delta.sql.DeltaSparkSessionExtension")
     .config(

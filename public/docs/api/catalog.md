@@ -2,14 +2,14 @@
 title: "Unity Catalog REST API"
 description: "Catalogs, schemas, tables, volumes, functions, registered models, temporary credentials, and permissions."
 canonical: https://unitycatalog.io/docs/api/catalog/
-openapi: https://raw.githubusercontent.com/unitycatalog/unitycatalog/v0.7.0/api/all.yaml
+openapi: https://raw.githubusercontent.com/unitycatalog/unitycatalog/v0.8.0/api/all.yaml
 ---
 
 # Unity Catalog REST API
 
 Catalogs, schemas, tables, volumes, functions, registered models, temporary credentials, and permissions.
 
-OpenAPI document: <https://raw.githubusercontent.com/unitycatalog/unitycatalog/v0.7.0/api/all.yaml> ([v0.7.0](https://github.com/unitycatalog/unitycatalog/blob/v0.7.0/api/all.yaml)).
+OpenAPI document: <https://raw.githubusercontent.com/unitycatalog/unitycatalog/v0.8.0/api/all.yaml> ([v0.8.0](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/api/all.yaml)).
 
 Paths are relative to `http://localhost:8080/api/2.1/unity-catalog`.
 
@@ -36,6 +36,7 @@ Paths are relative to `http://localhost:8080/api/2.1/unity-catalog`.
 - `POST /tables`: Create a table. Only external table creation is supported.
 WARNING: This API is experimental and will change in future versions.
 - `GET /tables/{full_name}`: Get a table
+- `PATCH /tables/{full_name}`: Update a table owner
 - `DELETE /tables/{full_name}`: Delete a table
 
 ## Volumes
@@ -52,6 +53,7 @@ WARNING: This API is experimental and will change in future versions.
 - `POST /functions`: Create a function.
 WARNING: This API is experimental and will change in future versions.
 - `GET /functions/{name}`: Get a function
+- `PATCH /functions/{name}`: Update a function owner
 - `DELETE /functions/{name}`: Delete a function
 
 ## RegisteredModels

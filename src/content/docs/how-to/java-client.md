@@ -15,7 +15,7 @@ client in an application and uses it for the calls most applications make.
 
 :::prerequisites
 - [Docker](https://docs.docker.com/get-started/get-docker/) with Compose v2, for the local environment.
-- Unity Catalog 0.7.0, running: [Run a local Unity Catalog server](/docs/how-to/run-local-server/).
+- Unity Catalog 0.8.0, running: [Run a local Unity Catalog server](/docs/how-to/run-local-server/).
 - A JDK, version 11 or later.
 - [JBang](https://www.jbang.dev/download/), to run the example as a single
   file. In a Maven or Gradle project, add the dependency below instead.
@@ -24,12 +24,12 @@ client in an application and uses it for the calls most applications make.
 ## Add the dependency
 
 The client is published to Maven Central as
-`io.unitycatalog:unitycatalog-client:0.7.0`. Add it to your build's
+`io.unitycatalog:unitycatalog-client:0.8.0`. Add it to your build's
 dependencies, or declare it at the top of a JBang file:
 
 ```java title="JavaClient.java" script="/docs/how-to/java-client/snippets/JavaClient.java"
 //JAVA 11+
-//DEPS io.unitycatalog:unitycatalog-client:0.7.0
+//DEPS io.unitycatalog:unitycatalog-client:0.8.0
 ```
 
 Pin the version of the server you run. The client brings Jackson and SLF4J
@@ -99,7 +99,7 @@ token to the next call until it comes back empty. The second argument of
 List<String> names = new ArrayList<>();
 String pageToken = null;
 do {
-  ListCatalogsResponse page = catalogs.listCatalogs(pageToken, 1);
+  ListCatalogsResponse page = catalogs.listCatalogs(pageToken, 1, null);
   page.getCatalogs().forEach(c -> names.add(c.getName()));
   pageToken = page.getNextPageToken();
 } while (pageToken != null && !pageToken.isEmpty());
@@ -151,19 +151,19 @@ table. The server doesn't check that the files are there. See
 List the tables in a schema, or get one by its three-level name:
 
 ```java title="JavaClient.java" script="/docs/how-to/java-client/snippets/JavaClient.java"
-tables.listTables("retail", "sales", 50, null).getTables()
+tables.listTables("retail", "sales", 50, null, null).getTables()
     .forEach(t -> System.out.println(t.getName() + " " + t.getTableType()));
 ```
 
 ```java title="JavaClient.java" script="/docs/how-to/java-client/snippets/JavaClient.java"
-TableInfo found = tables.getTable("retail.sales.orders", false, false);
+TableInfo found = tables.getTable("retail.sales.orders", false, false, null);
 System.out.println(found.getStorageLocation());
 found.getColumns().forEach(c -> System.out.println(c.getName() + " " + c.getTypeText()));
 ```
 
 The two `false` arguments of `getTable` are `readStreamingTableAsManaged` and
-`readMaterializedViewAsManaged`. `getCatalog` and `getSchema` take a name
-only.
+`readMaterializedViewAsManaged`. The last argument of each get and list method
+is `includeBrowse`; `null` leaves it to the server.
 
 ## Handle errors
 
@@ -174,7 +174,7 @@ whose `error_code` names the cause:
 ```java title="JavaClient.java" script="/docs/how-to/java-client/snippets/JavaClient.java"
 int status = 0;
 try {
-  tables.getTable("retail.sales.returns", false, false);
+  tables.getTable("retail.sales.returns", false, false, null);
 } catch (ApiException e) {
   status = e.getCode();
   System.out.println("HTTP " + status + ": " + e.getResponseBody());

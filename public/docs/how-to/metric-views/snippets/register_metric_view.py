@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["pyspark==4.2.0", "unitycatalog-client==0.7.0"]
+# dependencies = ["pyspark==4.2.0", "unitycatalog-client==0.8.0"]
 # ///
 """Register a metric view through the Unity Catalog REST API, then query it
 with Spark.
@@ -142,7 +142,7 @@ spark = (
     SparkSession.builder.appName("metric-views-rest")
     .config(
         "spark.jars.packages",
-        "io.unitycatalog:unitycatalog-spark_4.2_2.13:0.7.0,"
+        "io.unitycatalog:unitycatalog-spark_4.2_2.13:0.8.0,"
         "io.delta:delta-spark_4.2_2.13:4.4.1",
     )
     .config("spark.sql.extensions", "io.delta.sql.DeltaSparkSessionExtension")

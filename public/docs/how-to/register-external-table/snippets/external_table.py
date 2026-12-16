@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["unitycatalog-client==0.7.0", "deltalake==1.6.6", "pyarrow>=18"]
+# dependencies = ["unitycatalog-client==0.8.0", "deltalake==1.6.6", "pyarrow>=18"]
 # ///
 """Register an existing Delta table in Unity Catalog, read it back, and drop it.
 

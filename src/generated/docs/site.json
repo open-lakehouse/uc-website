@@ -440,7 +440,7 @@
       ],
       "twin": "/docs/tutorials/getting-started.md",
       "environment": {
-        "title": "Unity Catalog 0.7.0",
+        "title": "Unity Catalog 0.8.0",
         "bundle": "/docs/env/unitycatalog.tar.gz",
         "commands": [
           "curl -fsSL https://unitycatalog.io/docs/env/unitycatalog.tar.gz | tar -xz",
@@ -513,7 +513,7 @@
       ],
       "twin": "/docs/how-to/run-local-server.md",
       "environment": {
-        "title": "Unity Catalog 0.7.0",
+        "title": "Unity Catalog 0.8.0",
         "bundle": "/docs/env/unitycatalog.tar.gz",
         "commands": [
           "curl -fsSL https://unitycatalog.io/docs/env/unitycatalog.tar.gz | tar -xz",
@@ -600,7 +600,7 @@
       ],
       "twin": "/docs/tutorials/python-client.md",
       "environment": {
-        "title": "Unity Catalog 0.7.0",
+        "title": "Unity Catalog 0.8.0",
         "bundle": "/docs/env/unitycatalog.tar.gz",
         "commands": [
           "curl -fsSL https://unitycatalog.io/docs/env/unitycatalog.tar.gz | tar -xz",
@@ -699,7 +699,7 @@
       ],
       "twin": "/docs/tutorials/managed-delta-table.md",
       "environment": {
-        "title": "Unity Catalog 0.7.0",
+        "title": "Unity Catalog 0.8.0",
         "bundle": "/docs/env/unitycatalog.tar.gz",
         "commands": [
           "curl -fsSL https://unitycatalog.io/docs/env/unitycatalog.tar.gz | tar -xz",
@@ -798,7 +798,7 @@
       ],
       "twin": "/docs/tutorials/read-volume-files.md",
       "environment": {
-        "title": "Unity Catalog 0.7.0",
+        "title": "Unity Catalog 0.8.0",
         "bundle": "/docs/env/unitycatalog.tar.gz",
         "commands": [
           "curl -fsSL https://unitycatalog.io/docs/env/unitycatalog.tar.gz | tar -xz",
@@ -897,7 +897,7 @@
       ],
       "twin": "/docs/tutorials/first-python-function.md",
       "environment": {
-        "title": "Unity Catalog 0.7.0",
+        "title": "Unity Catalog 0.8.0",
         "bundle": "/docs/env/unitycatalog.tar.gz",
         "commands": [
           "curl -fsSL https://unitycatalog.io/docs/env/unitycatalog.tar.gz | tar -xz",
@@ -998,7 +998,7 @@
       ],
       "twin": "/docs/tutorials/first-metric-view.md",
       "environment": {
-        "title": "Unity Catalog 0.7.0",
+        "title": "Unity Catalog 0.8.0",
         "bundle": "/docs/env/unitycatalog.tar.gz",
         "commands": [
           "curl -fsSL https://unitycatalog.io/docs/env/unitycatalog.tar.gz | tar -xz",
@@ -1092,10 +1092,12 @@
       ],
       "twin": "/docs/tutorials/register-model-mlflow.md",
       "environment": {
-        "title": "Unity Catalog 0.7.0 with MLflow, simulated S3, and PostgreSQL",
+        "title": "Unity Catalog 0.8.0 with MLflow, simulated S3, and PostgreSQL",
         "bundle": "/docs/env/uc-mlflow.tar.gz",
         "commands": [
           "curl -fsSL https://unitycatalog.io/docs/env/uc-mlflow.tar.gz | tar -xz",
+          "export MLFLOW_CRYPTO_KEK_PASSPHRASE=\"${MLFLOW_CRYPTO_KEK_PASSPHRASE:-$(openssl rand -base64 32)}\"",
+          "export UC_SERVER_CREDENTIAL_ENCRYPTION_KEY=\"${UC_SERVER_CREDENTIAL_ENCRYPTION_KEY:-$(openssl rand -base64 32)}\"",
           "cd uc-docs-env/uc-mlflow && docker compose up -d --wait",
           "export AWS_ALLOW_HTTP=true",
           "export AWS_ENDPOINT_URL=http://localhost:9000",
@@ -1185,7 +1187,7 @@
       ],
       "twin": "/docs/how-to/manage-catalogs-and-schemas.md",
       "environment": {
-        "title": "Unity Catalog 0.7.0",
+        "title": "Unity Catalog 0.8.0",
         "bundle": "/docs/env/unitycatalog.tar.gz",
         "commands": [
           "curl -fsSL https://unitycatalog.io/docs/env/unitycatalog.tar.gz | tar -xz",
@@ -1270,7 +1272,7 @@
       ],
       "twin": "/docs/how-to/register-external-table.md",
       "environment": {
-        "title": "Unity Catalog 0.7.0",
+        "title": "Unity Catalog 0.8.0",
         "bundle": "/docs/env/unitycatalog.tar.gz",
         "commands": [
           "curl -fsSL https://unitycatalog.io/docs/env/unitycatalog.tar.gz | tar -xz",
@@ -1351,7 +1353,7 @@
       ],
       "twin": "/docs/how-to/table-storage-formats.md",
       "environment": {
-        "title": "Unity Catalog 0.7.0",
+        "title": "Unity Catalog 0.8.0",
         "bundle": "/docs/env/unitycatalog.tar.gz",
         "commands": [
           "curl -fsSL https://unitycatalog.io/docs/env/unitycatalog.tar.gz | tar -xz",
@@ -1446,7 +1448,7 @@
       ],
       "twin": "/docs/how-to/managed-delta-tables.md",
       "environment": {
-        "title": "Unity Catalog 0.7.0",
+        "title": "Unity Catalog 0.8.0",
         "bundle": "/docs/env/unitycatalog.tar.gz",
         "commands": [
           "curl -fsSL https://unitycatalog.io/docs/env/unitycatalog.tar.gz | tar -xz",
@@ -1545,7 +1547,7 @@
       ],
       "twin": "/docs/how-to/change-table-schema.md",
       "environment": {
-        "title": "Unity Catalog 0.7.0",
+        "title": "Unity Catalog 0.8.0",
         "bundle": "/docs/env/unitycatalog.tar.gz",
         "commands": [
           "curl -fsSL https://unitycatalog.io/docs/env/unitycatalog.tar.gz | tar -xz",
@@ -1668,7 +1670,7 @@
       ],
       "twin": "/docs/how-to/replace-and-overwrite-tables.md",
       "environment": {
-        "title": "Unity Catalog 0.7.0",
+        "title": "Unity Catalog 0.8.0",
         "bundle": "/docs/env/unitycatalog.tar.gz",
         "commands": [
           "curl -fsSL https://unitycatalog.io/docs/env/unitycatalog.tar.gz | tar -xz",
@@ -1732,7 +1734,7 @@
       ],
       "twin": "/docs/how-to/seed-tpch-data.md",
       "environment": {
-        "title": "Unity Catalog 0.7.0",
+        "title": "Unity Catalog 0.8.0",
         "bundle": "/docs/env/unitycatalog.tar.gz",
         "commands": [
           "curl -fsSL https://unitycatalog.io/docs/env/unitycatalog.tar.gz | tar -xz",
@@ -1811,7 +1813,7 @@
       ],
       "twin": "/docs/how-to/sql-views.md",
       "environment": {
-        "title": "Unity Catalog 0.7.0",
+        "title": "Unity Catalog 0.8.0",
         "bundle": "/docs/env/unitycatalog.tar.gz",
         "commands": [
           "curl -fsSL https://unitycatalog.io/docs/env/unitycatalog.tar.gz | tar -xz",
@@ -1912,7 +1914,7 @@
       ],
       "twin": "/docs/how-to/metric-views.md",
       "environment": {
-        "title": "Unity Catalog 0.7.0",
+        "title": "Unity Catalog 0.8.0",
         "bundle": "/docs/env/unitycatalog.tar.gz",
         "commands": [
           "curl -fsSL https://unitycatalog.io/docs/env/unitycatalog.tar.gz | tar -xz",
@@ -1997,7 +1999,7 @@
       ],
       "twin": "/docs/how-to/manage-volumes.md",
       "environment": {
-        "title": "Unity Catalog 0.7.0",
+        "title": "Unity Catalog 0.8.0",
         "bundle": "/docs/env/unitycatalog.tar.gz",
         "commands": [
           "curl -fsSL https://unitycatalog.io/docs/env/unitycatalog.tar.gz | tar -xz",
@@ -2087,10 +2089,11 @@
       ],
       "twin": "/docs/how-to/temporary-credentials.md",
       "environment": {
-        "title": "Unity Catalog 0.7.0 with simulated S3 and PostgreSQL",
+        "title": "Unity Catalog 0.8.0 with simulated S3 and PostgreSQL",
         "bundle": "/docs/env/uc-aws.tar.gz",
         "commands": [
           "curl -fsSL https://unitycatalog.io/docs/env/uc-aws.tar.gz | tar -xz",
+          "export UC_SERVER_CREDENTIAL_ENCRYPTION_KEY=\"${UC_SERVER_CREDENTIAL_ENCRYPTION_KEY:-$(openssl rand -base64 32)}\"",
           "cd uc-docs-env/uc-aws && docker compose up -d --wait",
           "export AWS_ALLOW_HTTP=true",
           "export AWS_ENDPOINT_URL=http://localhost:9000",
@@ -2176,10 +2179,11 @@
       ],
       "twin": "/docs/how-to/obstore-credentials.md",
       "environment": {
-        "title": "Unity Catalog 0.7.0 with simulated S3 and PostgreSQL",
+        "title": "Unity Catalog 0.8.0 with simulated S3 and PostgreSQL",
         "bundle": "/docs/env/uc-aws.tar.gz",
         "commands": [
           "curl -fsSL https://unitycatalog.io/docs/env/uc-aws.tar.gz | tar -xz",
+          "export UC_SERVER_CREDENTIAL_ENCRYPTION_KEY=\"${UC_SERVER_CREDENTIAL_ENCRYPTION_KEY:-$(openssl rand -base64 32)}\"",
           "cd uc-docs-env/uc-aws && docker compose up -d --wait",
           "export AWS_ALLOW_HTTP=true",
           "export AWS_ENDPOINT_URL=http://localhost:9000",
@@ -2244,10 +2248,11 @@
       ],
       "twin": "/docs/how-to/marimo-remote-storage.md",
       "environment": {
-        "title": "Unity Catalog 0.7.0 with simulated S3 and PostgreSQL",
+        "title": "Unity Catalog 0.8.0 with simulated S3 and PostgreSQL",
         "bundle": "/docs/env/uc-aws.tar.gz",
         "commands": [
           "curl -fsSL https://unitycatalog.io/docs/env/uc-aws.tar.gz | tar -xz",
+          "export UC_SERVER_CREDENTIAL_ENCRYPTION_KEY=\"${UC_SERVER_CREDENTIAL_ENCRYPTION_KEY:-$(openssl rand -base64 32)}\"",
           "cd uc-docs-env/uc-aws && docker compose up -d --wait",
           "export AWS_ALLOW_HTTP=true",
           "export AWS_ENDPOINT_URL=http://localhost:9000",
@@ -2342,7 +2347,7 @@
       ],
       "twin": "/docs/how-to/manage-python-functions.md",
       "environment": {
-        "title": "Unity Catalog 0.7.0",
+        "title": "Unity Catalog 0.8.0",
         "bundle": "/docs/env/unitycatalog.tar.gz",
         "commands": [
           "curl -fsSL https://unitycatalog.io/docs/env/unitycatalog.tar.gz | tar -xz",
@@ -2459,7 +2464,7 @@
       ],
       "twin": "/docs/how-to/run-functions.md",
       "environment": {
-        "title": "Unity Catalog 0.7.0",
+        "title": "Unity Catalog 0.8.0",
         "bundle": "/docs/env/unitycatalog.tar.gz",
         "commands": [
           "curl -fsSL https://unitycatalog.io/docs/env/unitycatalog.tar.gz | tar -xz",
@@ -2600,10 +2605,12 @@
       ],
       "twin": "/docs/how-to/langchain-tools.md",
       "environment": {
-        "title": "Unity Catalog 0.7.0 with MLflow, simulated S3, and PostgreSQL",
+        "title": "Unity Catalog 0.8.0 with MLflow, simulated S3, and PostgreSQL",
         "bundle": "/docs/env/uc-mlflow.tar.gz",
         "commands": [
           "curl -fsSL https://unitycatalog.io/docs/env/uc-mlflow.tar.gz | tar -xz",
+          "export MLFLOW_CRYPTO_KEK_PASSPHRASE=\"${MLFLOW_CRYPTO_KEK_PASSPHRASE:-$(openssl rand -base64 32)}\"",
+          "export UC_SERVER_CREDENTIAL_ENCRYPTION_KEY=\"${UC_SERVER_CREDENTIAL_ENCRYPTION_KEY:-$(openssl rand -base64 32)}\"",
           "cd uc-docs-env/uc-mlflow && docker compose up -d --wait",
           "export AWS_ALLOW_HTTP=true",
           "export AWS_ENDPOINT_URL=http://localhost:9000",
@@ -2721,10 +2728,12 @@
       ],
       "twin": "/docs/how-to/manage-models.md",
       "environment": {
-        "title": "Unity Catalog 0.7.0 with MLflow, simulated S3, and PostgreSQL",
+        "title": "Unity Catalog 0.8.0 with MLflow, simulated S3, and PostgreSQL",
         "bundle": "/docs/env/uc-mlflow.tar.gz",
         "commands": [
           "curl -fsSL https://unitycatalog.io/docs/env/uc-mlflow.tar.gz | tar -xz",
+          "export MLFLOW_CRYPTO_KEK_PASSPHRASE=\"${MLFLOW_CRYPTO_KEK_PASSPHRASE:-$(openssl rand -base64 32)}\"",
+          "export UC_SERVER_CREDENTIAL_ENCRYPTION_KEY=\"${UC_SERVER_CREDENTIAL_ENCRYPTION_KEY:-$(openssl rand -base64 32)}\"",
           "cd uc-docs-env/uc-mlflow && docker compose up -d --wait",
           "export AWS_ALLOW_HTTP=true",
           "export AWS_ENDPOINT_URL=http://localhost:9000",
@@ -2815,7 +2824,7 @@
       ],
       "twin": "/docs/how-to/configure-spark.md",
       "environment": {
-        "title": "Unity Catalog 0.7.0",
+        "title": "Unity Catalog 0.8.0",
         "bundle": "/docs/env/unitycatalog.tar.gz",
         "commands": [
           "curl -fsSL https://unitycatalog.io/docs/env/unitycatalog.tar.gz | tar -xz",
@@ -2893,7 +2902,7 @@
       ],
       "twin": "/docs/how-to/duckdb.md",
       "environment": {
-        "title": "Unity Catalog 0.7.0",
+        "title": "Unity Catalog 0.8.0",
         "bundle": "/docs/env/unitycatalog.tar.gz",
         "commands": [
           "curl -fsSL https://unitycatalog.io/docs/env/unitycatalog.tar.gz | tar -xz",
@@ -2966,10 +2975,11 @@
       ],
       "twin": "/docs/how-to/python-dataframes.md",
       "environment": {
-        "title": "Unity Catalog 0.7.0 with simulated S3 and PostgreSQL",
+        "title": "Unity Catalog 0.8.0 with simulated S3 and PostgreSQL",
         "bundle": "/docs/env/uc-aws.tar.gz",
         "commands": [
           "curl -fsSL https://unitycatalog.io/docs/env/uc-aws.tar.gz | tar -xz",
+          "export UC_SERVER_CREDENTIAL_ENCRYPTION_KEY=\"${UC_SERVER_CREDENTIAL_ENCRYPTION_KEY:-$(openssl rand -base64 32)}\"",
           "cd uc-docs-env/uc-aws && docker compose up -d --wait",
           "export AWS_ALLOW_HTTP=true",
           "export AWS_ENDPOINT_URL=http://localhost:9000",
@@ -3082,10 +3092,11 @@
       ],
       "twin": "/docs/how-to/iceberg-rest.md",
       "environment": {
-        "title": "Unity Catalog 0.7.0 with simulated S3 and PostgreSQL",
+        "title": "Unity Catalog 0.8.0 with simulated S3 and PostgreSQL",
         "bundle": "/docs/env/uc-aws.tar.gz",
         "commands": [
           "curl -fsSL https://unitycatalog.io/docs/env/uc-aws.tar.gz | tar -xz",
+          "export UC_SERVER_CREDENTIAL_ENCRYPTION_KEY=\"${UC_SERVER_CREDENTIAL_ENCRYPTION_KEY:-$(openssl rand -base64 32)}\"",
           "cd uc-docs-env/uc-aws && docker compose up -d --wait",
           "export AWS_ALLOW_HTTP=true",
           "export AWS_ENDPOINT_URL=http://localhost:9000",
@@ -3199,7 +3210,7 @@
       ],
       "twin": "/docs/how-to/java-client.md",
       "environment": {
-        "title": "Unity Catalog 0.7.0",
+        "title": "Unity Catalog 0.8.0",
         "bundle": "/docs/env/unitycatalog.tar.gz",
         "commands": [
           "curl -fsSL https://unitycatalog.io/docs/env/unitycatalog.tar.gz | tar -xz",
@@ -3329,10 +3340,11 @@
       ],
       "twin": "/docs/how-to/configure-backend-db.md",
       "environment": {
-        "title": "Unity Catalog 0.7.0 with simulated S3 and PostgreSQL",
+        "title": "Unity Catalog 0.8.0 with simulated S3 and PostgreSQL",
         "bundle": "/docs/env/uc-aws.tar.gz",
         "commands": [
           "curl -fsSL https://unitycatalog.io/docs/env/uc-aws.tar.gz | tar -xz",
+          "export UC_SERVER_CREDENTIAL_ENCRYPTION_KEY=\"${UC_SERVER_CREDENTIAL_ENCRYPTION_KEY:-$(openssl rand -base64 32)}\"",
           "cd uc-docs-env/uc-aws && docker compose up -d --wait",
           "export AWS_ALLOW_HTTP=true",
           "export AWS_ENDPOINT_URL=http://localhost:9000",
@@ -3427,10 +3439,11 @@
       ],
       "twin": "/docs/how-to/configure-aws-storage.md",
       "environment": {
-        "title": "Unity Catalog 0.7.0 with simulated S3 and PostgreSQL",
+        "title": "Unity Catalog 0.8.0 with simulated S3 and PostgreSQL",
         "bundle": "/docs/env/uc-aws.tar.gz",
         "commands": [
           "curl -fsSL https://unitycatalog.io/docs/env/uc-aws.tar.gz | tar -xz",
+          "export UC_SERVER_CREDENTIAL_ENCRYPTION_KEY=\"${UC_SERVER_CREDENTIAL_ENCRYPTION_KEY:-$(openssl rand -base64 32)}\"",
           "cd uc-docs-env/uc-aws && docker compose up -d --wait",
           "export AWS_ALLOW_HTTP=true",
           "export AWS_ENDPOINT_URL=http://localhost:9000",
@@ -3506,10 +3519,11 @@
       ],
       "twin": "/docs/how-to/managed-storage-s3.md",
       "environment": {
-        "title": "Unity Catalog 0.7.0 with simulated S3 and PostgreSQL",
+        "title": "Unity Catalog 0.8.0 with simulated S3 and PostgreSQL",
         "bundle": "/docs/env/uc-aws.tar.gz",
         "commands": [
           "curl -fsSL https://unitycatalog.io/docs/env/uc-aws.tar.gz | tar -xz",
+          "export UC_SERVER_CREDENTIAL_ENCRYPTION_KEY=\"${UC_SERVER_CREDENTIAL_ENCRYPTION_KEY:-$(openssl rand -base64 32)}\"",
           "cd uc-docs-env/uc-aws && docker compose up -d --wait",
           "export AWS_ALLOW_HTTP=true",
           "export AWS_ENDPOINT_URL=http://localhost:9000",
@@ -3595,7 +3609,7 @@
       ],
       "twin": "/docs/explanation/delta-api.md",
       "environment": {
-        "title": "Unity Catalog 0.7.0",
+        "title": "Unity Catalog 0.8.0",
         "bundle": "/docs/env/unitycatalog.tar.gz",
         "commands": [
           "curl -fsSL https://unitycatalog.io/docs/env/unitycatalog.tar.gz | tar -xz",
@@ -3851,10 +3865,12 @@
       ],
       "twin": "/docs/explanation/models-and-mlflow.md",
       "environment": {
-        "title": "Unity Catalog 0.7.0 with MLflow, simulated S3, and PostgreSQL",
+        "title": "Unity Catalog 0.8.0 with MLflow, simulated S3, and PostgreSQL",
         "bundle": "/docs/env/uc-mlflow.tar.gz",
         "commands": [
           "curl -fsSL https://unitycatalog.io/docs/env/uc-mlflow.tar.gz | tar -xz",
+          "export MLFLOW_CRYPTO_KEK_PASSPHRASE=\"${MLFLOW_CRYPTO_KEK_PASSPHRASE:-$(openssl rand -base64 32)}\"",
+          "export UC_SERVER_CREDENTIAL_ENCRYPTION_KEY=\"${UC_SERVER_CREDENTIAL_ENCRYPTION_KEY:-$(openssl rand -base64 32)}\"",
           "cd uc-docs-env/uc-mlflow && docker compose up -d --wait",
           "export AWS_ALLOW_HTTP=true",
           "export AWS_ENDPOINT_URL=http://localhost:9000",
@@ -3929,7 +3945,7 @@
       ],
       "twin": "/docs/explanation/views-and-metric-views.md",
       "environment": {
-        "title": "Unity Catalog 0.7.0",
+        "title": "Unity Catalog 0.8.0",
         "bundle": "/docs/env/unitycatalog.tar.gz",
         "commands": [
           "curl -fsSL https://unitycatalog.io/docs/env/unitycatalog.tar.gz | tar -xz",
@@ -3959,9 +3975,9 @@
       "title": "Unity Catalog REST API",
       "summary": "Catalogs, schemas, tables, volumes, functions, registered models, temporary credentials, and permissions.",
       "hint": "Catalogs, tables, volumes, and more",
-      "ref": "v0.7.0",
-      "specUrl": "https://raw.githubusercontent.com/unitycatalog/unitycatalog/v0.7.0/api/all.yaml",
-      "sourceUrl": "https://github.com/unitycatalog/unitycatalog/blob/v0.7.0/api/all.yaml",
+      "ref": "v0.8.0",
+      "specUrl": "https://raw.githubusercontent.com/unitycatalog/unitycatalog/v0.8.0/api/all.yaml",
+      "sourceUrl": "https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/api/all.yaml",
       "serverUrl": null,
       "default": true
     },
@@ -3971,9 +3987,9 @@
       "title": "Unity Control API",
       "summary": "SCIM user management, token exchange, and logout on the Unity Catalog server.",
       "hint": "Users and tokens",
-      "ref": "v0.7.0",
-      "specUrl": "https://raw.githubusercontent.com/unitycatalog/unitycatalog/v0.7.0/api/control.yaml",
-      "sourceUrl": "https://github.com/unitycatalog/unitycatalog/blob/v0.7.0/api/control.yaml",
+      "ref": "v0.8.0",
+      "specUrl": "https://raw.githubusercontent.com/unitycatalog/unitycatalog/v0.8.0/api/control.yaml",
+      "sourceUrl": "https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/api/control.yaml",
       "serverUrl": null,
       "default": false
     },
@@ -3983,9 +3999,9 @@
       "title": "UC Delta API",
       "summary": "The Delta-native REST catalog for Delta clients: configuration, tables and commits, and temporary credentials.",
       "hint": "Delta-native REST catalog",
-      "ref": "v0.7.0",
-      "specUrl": "https://raw.githubusercontent.com/unitycatalog/unitycatalog/v0.7.0/api/delta.yaml",
-      "sourceUrl": "https://github.com/unitycatalog/unitycatalog/blob/v0.7.0/api/delta.yaml",
+      "ref": "v0.8.0",
+      "specUrl": "https://raw.githubusercontent.com/unitycatalog/unitycatalog/v0.8.0/api/delta.yaml",
+      "sourceUrl": "https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/api/delta.yaml",
       "serverUrl": null,
       "default": false
     },

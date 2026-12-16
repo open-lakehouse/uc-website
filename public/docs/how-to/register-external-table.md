@@ -24,7 +24,7 @@ companions:
     requires-python: ">=3.11"
     services: ["unitycatalog"]
 environment:
-  title: "Unity Catalog 0.7.0"
+  title: "Unity Catalog 0.8.0"
   dir: "uc-docs-env/unitycatalog"
   start: ["curl -fsSL https://unitycatalog.io/docs/env/unitycatalog.tar.gz | tar -xz", "cd uc-docs-env/unitycatalog && docker compose up -d --wait", "export UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog"]
   stop: "docker compose down"
@@ -36,7 +36,7 @@ environment:
 
 CI-tested scripts that run this page's examples end to end. A script that exits 0 has passed its checks.
 
-They need Unity Catalog 0.7.0 running. To start it (also `environment` in this file's frontmatter):
+They need Unity Catalog 0.8.0 running. To start it (also `environment` in this file's frontmatter):
 
 ```bash
 curl -fsSL https://unitycatalog.io/docs/env/unitycatalog.tar.gz | tar -xz
@@ -58,7 +58,7 @@ To let Unity Catalog allocate storage and coordinate writes, use a [managed tabl
 > **Prerequisites**
 >
 > - [Docker](https://docs.docker.com/get-started/get-docker/) with Compose v2, for the local environment.
-> - Unity Catalog 0.7.0, running: [Run a local Unity Catalog server](https://unitycatalog.io/docs/how-to/run-local-server/).
+> - Unity Catalog 0.8.0, running: [Run a local Unity Catalog server](https://unitycatalog.io/docs/how-to/run-local-server/).
 > - A schema, such as `retail.sales`: [Manage catalogs and schemas](https://unitycatalog.io/docs/how-to/manage-catalogs-and-schemas/).
 > - A Delta table the server can reach, such as one under the local server's [`UC_DOCS_ROOT`](https://unitycatalog.io/docs/how-to/run-local-server/#share-a-folder-with-the-server).
 > - [uv](https://docs.astral.sh/uv/getting-started/installation/), for the Python examples.
@@ -88,7 +88,7 @@ Set up the client for your interface:
 Start Python with the SDK:
 
 ```bash
-uv run --with unitycatalog-client==0.7.0 --with deltalake==1.6.6 \
+uv run --with unitycatalog-client==0.8.0 --with deltalake==1.6.6 \
   --with polars==1.44.2 --with "daft[unity]==0.7.25" --with tenacity \
   --with duckdb==2.0.0 python -m asyncio
 ```

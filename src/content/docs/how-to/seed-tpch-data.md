@@ -18,7 +18,7 @@ registers it as an external table, three steps per table:
 
 :::prerequisites
 - [Docker](https://docs.docker.com/get-started/get-docker/) with Compose v2, for the local environment.
-- Unity Catalog 0.7.0, running: [Run a local Unity Catalog server](/docs/how-to/run-local-server/).
+- Unity Catalog 0.8.0, running: [Run a local Unity Catalog server](/docs/how-to/run-local-server/).
 - [uv](https://docs.astral.sh/uv/getting-started/installation/).
 :::
 

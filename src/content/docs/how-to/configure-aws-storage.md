@@ -30,7 +30,7 @@ policy that narrows access to the requested path and operation.
 
 :::prerequisites
 - [Docker](https://docs.docker.com/get-started/get-docker/) with Compose v2, for the local environment.
-- Unity Catalog 0.7.0 with simulated S3 and PostgreSQL, running: [Run a local Unity Catalog server](/docs/how-to/run-local-server/#start-the-server-with-simulated-s3).
+- Unity Catalog 0.8.0 with simulated S3 and PostgreSQL, running: [Run a local Unity Catalog server](/docs/how-to/run-local-server/#start-the-server-with-simulated-s3).
 - In AWS, permission to create IAM roles and policies, and to edit the bucket's
   policy if it has one.
 - [uv](https://docs.astral.sh/uv/getting-started/installation/), for the Python
@@ -49,7 +49,7 @@ Set up the client for your interface:
 Start Python with the SDK:
 
 ```bash
-uv run --with unitycatalog-client==0.7.0 --with obstore==0.11.1 python -m asyncio
+uv run --with unitycatalog-client==0.8.0 --with obstore==0.11.1 python -m asyncio
 ```
 
 ```python title="aws_storage.py" script="/docs/how-to/configure-aws-storage/snippets/aws_storage.py"
@@ -183,11 +183,13 @@ ID.
 }
 ```
 
-The server narrows each vended credential to object reads (`s3:GetO*`) and
-prefix-scoped `s3:ListBucket`, or for writes, also `s3:PutO*`, `s3:DeleteO*`,
-and the multipart actions. Actions the storage role lacks stay denied, so grant
-everything your engines need. Engines such as Spark may also call
-`s3:GetBucketLocation`.
+The server narrows each vended credential to `s3:GetObject` and prefix-scoped
+`s3:ListBucket`. For writes, it also adds `s3:PutObject`, `s3:DeleteObject`,
+`s3:AbortMultipartUpload`, and `s3:ListMultipartUploadParts`. For buckets
+encrypted with AWS Key Management Service (KMS) keys (SSE-KMS), it adds
+`kms:Decrypt`, plus `kms:GenerateDataKey*` for writes, limited to KMS calls made
+through S3. Actions the storage role lacks stay denied, so grant everything your
+engines need. Engines such as Spark may also call `s3:GetBucketLocation`.
 
 Then register the role with Unity Catalog:
 

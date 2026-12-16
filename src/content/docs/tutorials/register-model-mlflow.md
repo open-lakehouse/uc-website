@@ -18,10 +18,12 @@ three-part name like a table.
 ::::journey
 ## Start the environment
 
-Download the docs' environment and start Unity Catalog 0.7.0 with MLflow, simulated S3, and PostgreSQL. Already running it? Skip this.
+Download the docs' environment and start Unity Catalog 0.8.0 with MLflow, simulated S3, and PostgreSQL. Already running it? Skip this.
 
 ```bash
 curl -fsSL https://unitycatalog.io/docs/env/uc-mlflow.tar.gz | tar -xz
+export MLFLOW_CRYPTO_KEK_PASSPHRASE="${MLFLOW_CRYPTO_KEK_PASSPHRASE:-$(openssl rand -base64 32)}"
+export UC_SERVER_CREDENTIAL_ENCRYPTION_KEY="${UC_SERVER_CREDENTIAL_ENCRYPTION_KEY:-$(openssl rand -base64 32)}"
 cd uc-docs-env/uc-mlflow && docker compose up -d --wait
 export AWS_ALLOW_HTTP=true
 export AWS_ENDPOINT_URL=http://localhost:9000
@@ -36,7 +38,7 @@ export UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog
 ```
 
 ```trestle /docs/assets/trestle/uc-mlflow/diagram.trestle-graph.json
-The services Unity Catalog 0.7.0 with MLflow, simulated S3, and PostgreSQL runs and how clients reach them
+The services Unity Catalog 0.8.0 with MLflow, simulated S3, and PostgreSQL runs and how clients reach them
 ```
 
 ```mermaid fallback
@@ -45,7 +47,7 @@ flowchart LR
     n1{{"<b>Envoy</b><br/>gateway"}}:::gateway
     n2["<b>Postgres</b><br/>relational db"]:::component
     n3["<b>RustFS</b><br/>object store"]:::component
-    n4["<b>Unity Catalog</b><br/>data catalog"]:::component
+    n4["<b>Unity Catalog (OSS)</b><br/>data catalog"]:::component
     n5["<b>MLflow</b><br/>experiment tracking"]:::component
     n0 -->|":8080"| n1
     n0 -->|":9000"| n1
@@ -70,7 +72,7 @@ Stop it later with `docker compose down` from `uc-docs-env/uc-mlflow`.
 Open a Python session with MLflow, the Unity Catalog client, and scikit-learn:
 
 ```bash
-uv run --python 3.12 --with mlflow==3.17.0 --with boto3==1.43.114 --with unitycatalog-client==0.7.0 --with scikit-learn==1.9.1 python -m asyncio
+uv run --python 3.12 --with mlflow==3.17.0 --with boto3==1.43.114 --with unitycatalog-client==0.8.0 --with scikit-learn==1.9.1 python -m asyncio
 ```
 
 Enter each of the following snippets in the session, in order.

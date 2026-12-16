@@ -16,7 +16,7 @@ same privileges.
 
 :::prerequisites
 - [Docker](https://docs.docker.com/get-started/get-docker/) with Compose v2, for the local environment.
-- Unity Catalog 0.7.0 with simulated S3 and PostgreSQL, running: [Run a local Unity Catalog server](/docs/how-to/run-local-server/#start-the-server-with-simulated-s3).
+- Unity Catalog 0.8.0 with simulated S3 and PostgreSQL, running: [Run a local Unity Catalog server](/docs/how-to/run-local-server/#start-the-server-with-simulated-s3).
 - A catalog with managed storage on S3, such as `retail`:
   [Set managed storage for catalogs and schemas on S3](/docs/how-to/managed-storage-s3/).
 - [uv](https://docs.astral.sh/uv/getting-started/installation/).
@@ -572,9 +572,9 @@ Iceberg REST for Iceberg tables.
 from pyspark.sql import SparkSession
 
 PACKAGES = [
-    "io.unitycatalog:unitycatalog-spark_4.1_2.13:0.7.0",
-    "io.delta:delta-spark_4.1_2.13:4.3.1",
-    "org.apache.hadoop:hadoop-aws:3.4.2",
+    "io.unitycatalog:unitycatalog-spark_4.1_2.13:0.8.0",
+    "io.delta:delta-spark_4.1_2.13:4.4.1",
+    "org.apache.hadoop:hadoop-aws:3.4.3",
     "org.apache.iceberg:iceberg-spark-runtime-4.1_2.13:1.11.0",
     "org.apache.iceberg:iceberg-aws-bundle:1.11.0",
 ]

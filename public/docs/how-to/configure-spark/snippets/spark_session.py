@@ -18,8 +18,8 @@ PYSPARK_SUBMIT_ARGS="--repositories <mirror-url> pyspark-shell" first.
 
 from pyspark.sql import SparkSession
 
-UC_SPARK = "io.unitycatalog:unitycatalog-spark_4.1_2.13:0.7.0"
-DELTA_SPARK = "io.delta:delta-spark_4.1_2.13:4.3.1"
+UC_SPARK = "io.unitycatalog:unitycatalog-spark_4.1_2.13:0.8.0"
+DELTA_SPARK = "io.delta:delta-spark_4.1_2.13:4.4.1"
 
 spark = (
     SparkSession.builder.appName("uc-spark")

@@ -19,9 +19,9 @@ companions:
     run: "bash aws_storage.sh"
     services: ["unitycatalog"]
 environment:
-  title: "Unity Catalog 0.7.0 with simulated S3 and PostgreSQL"
+  title: "Unity Catalog 0.8.0 with simulated S3 and PostgreSQL"
   dir: "uc-docs-env/uc-aws"
-  start: ["curl -fsSL https://unitycatalog.io/docs/env/uc-aws.tar.gz | tar -xz", "cd uc-docs-env/uc-aws && docker compose up -d --wait", "export AWS_ALLOW_HTTP=true", "export AWS_ENDPOINT_URL=http://localhost:9000", "export AWS_ENDPOINT_URL_S3=http://localhost:9000", "export AWS_REGION=us-east-1", "export UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog"]
+  start: ["curl -fsSL https://unitycatalog.io/docs/env/uc-aws.tar.gz | tar -xz", "export UC_SERVER_CREDENTIAL_ENCRYPTION_KEY=\"${UC_SERVER_CREDENTIAL_ENCRYPTION_KEY:-$(openssl rand -base64 32)}\"", "cd uc-docs-env/uc-aws && docker compose up -d --wait", "export AWS_ALLOW_HTTP=true", "export AWS_ENDPOINT_URL=http://localhost:9000", "export AWS_ENDPOINT_URL_S3=http://localhost:9000", "export AWS_REGION=us-east-1", "export UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog"]
   stop: "docker compose down"
   elements: ["envoy", "postgresql", "rustfs", "unityCatalogServer"]
   index: "https://unitycatalog.io/docs/env/environments.json"
@@ -31,10 +31,11 @@ environment:
 
 CI-tested scripts that run this page's examples end to end. A script that exits 0 has passed its checks.
 
-They need Unity Catalog 0.7.0 with simulated S3 and PostgreSQL running. To start it (also `environment` in this file's frontmatter):
+They need Unity Catalog 0.8.0 with simulated S3 and PostgreSQL running. To start it (also `environment` in this file's frontmatter):
 
 ```bash
 curl -fsSL https://unitycatalog.io/docs/env/uc-aws.tar.gz | tar -xz
+export UC_SERVER_CREDENTIAL_ENCRYPTION_KEY="${UC_SERVER_CREDENTIAL_ENCRYPTION_KEY:-$(openssl rand -base64 32)}"
 cd uc-docs-env/uc-aws && docker compose up -d --wait
 export AWS_ALLOW_HTTP=true
 export AWS_ENDPOINT_URL=http://localhost:9000
@@ -64,7 +65,7 @@ When a client requests access to a path under `s3://amzn-s3-demo-bucket/lake`, t
 > **Prerequisites**
 >
 > - [Docker](https://docs.docker.com/get-started/get-docker/) with Compose v2, for the local environment.
-> - Unity Catalog 0.7.0 with simulated S3 and PostgreSQL, running: [Run a local Unity Catalog server](https://unitycatalog.io/docs/how-to/run-local-server/#start-the-server-with-simulated-s3).
+> - Unity Catalog 0.8.0 with simulated S3 and PostgreSQL, running: [Run a local Unity Catalog server](https://unitycatalog.io/docs/how-to/run-local-server/#start-the-server-with-simulated-s3).
 > - In AWS, permission to create IAM roles and policies, and to edit the bucket's policy if it has one.
 > - [uv](https://docs.astral.sh/uv/getting-started/installation/), for the Python examples.
 
@@ -79,7 +80,7 @@ Set up the client for your interface:
 Start Python with the SDK:
 
 ```bash
-uv run --with unitycatalog-client==0.7.0 --with obstore==0.11.1 python -m asyncio
+uv run --with unitycatalog-client==0.8.0 --with obstore==0.11.1 python -m asyncio
 ```
 
 `aws_storage.py`
@@ -197,7 +198,7 @@ First create the storage role in IAM, for example `uc-storage-lake`. Give it a p
 }
 ```
 
-The server narrows each vended credential to object reads (`s3:GetO*`) and prefix-scoped `s3:ListBucket`, or for writes, also `s3:PutO*`, `s3:DeleteO*`, and the multipart actions. Actions the storage role lacks stay denied, so grant everything your engines need. Engines such as Spark may also call `s3:GetBucketLocation`.
+The server narrows each vended credential to `s3:GetObject` and prefix-scoped `s3:ListBucket`. For writes, it also adds `s3:PutObject`, `s3:DeleteObject`, `s3:AbortMultipartUpload`, and `s3:ListMultipartUploadParts`. For buckets encrypted with AWS Key Management Service (KMS) keys (SSE-KMS), it adds `kms:Decrypt`, plus `kms:GenerateDataKey*` for writes, limited to KMS calls made through S3. Actions the storage role lacks stay denied, so grant everything your engines need. Engines such as Spark may also call `s3:GetBucketLocation`.
 
 Then register the role with Unity Catalog:
 

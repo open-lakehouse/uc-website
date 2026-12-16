@@ -4,7 +4,7 @@
   "environments": [
     {
       "key": "unitycatalog/compose.yaml",
-      "title": "Unity Catalog 0.7.0",
+      "title": "Unity Catalog 0.8.0",
       "ports": [
         8080
       ],
@@ -22,7 +22,7 @@
     },
     {
       "key": "uc-aws/compose.yaml",
-      "title": "Unity Catalog 0.7.0 with simulated S3 and PostgreSQL",
+      "title": "Unity Catalog 0.8.0 with simulated S3 and PostgreSQL",
       "ports": [
         8080,
         9000
@@ -38,6 +38,7 @@
       "dir": "uc-docs-env/uc-aws",
       "start": [
         "curl -fsSL https://unitycatalog.io/docs/env/uc-aws.tar.gz | tar -xz",
+        "export UC_SERVER_CREDENTIAL_ENCRYPTION_KEY=\"${UC_SERVER_CREDENTIAL_ENCRYPTION_KEY:-$(openssl rand -base64 32)}\"",
         "cd uc-docs-env/uc-aws && docker compose up -d --wait",
         "export AWS_ALLOW_HTTP=true",
         "export AWS_ENDPOINT_URL=http://localhost:9000",
@@ -49,7 +50,7 @@
     },
     {
       "key": "uc-local/compose.yaml",
-      "title": "Unity Catalog 0.7.0 with PostgreSQL and RustFS on one machine",
+      "title": "Unity Catalog 0.8.0 with PostgreSQL and RustFS on one machine",
       "ports": [
         8080,
         9000
@@ -63,6 +64,7 @@
       "dir": "uc-docs-env/uc-local",
       "start": [
         "curl -fsSL https://unitycatalog.io/docs/env/uc-local.tar.gz | tar -xz",
+        "export UC_SERVER_CREDENTIAL_ENCRYPTION_KEY=\"${UC_SERVER_CREDENTIAL_ENCRYPTION_KEY:-$(openssl rand -base64 32)}\"",
         "cd uc-docs-env/uc-local && docker compose up -d --wait",
         "export AWS_ENDPOINT_URL_S3=http://localhost:9000",
         "export AWS_REGION=us-east-1",
@@ -72,7 +74,7 @@
     },
     {
       "key": "uc-hybrid/compose.yaml",
-      "title": "Unity Catalog 0.7.0 with hosted PostgreSQL and S3-compatible storage",
+      "title": "Unity Catalog 0.8.0 with hosted PostgreSQL and S3-compatible storage",
       "ports": [
         8080
       ],
@@ -84,6 +86,7 @@
       "dir": "uc-docs-env/uc-hybrid",
       "start": [
         "curl -fsSL https://unitycatalog.io/docs/env/uc-hybrid.tar.gz | tar -xz",
+        "export UC_SERVER_CREDENTIAL_ENCRYPTION_KEY=\"${UC_SERVER_CREDENTIAL_ENCRYPTION_KEY:-$(openssl rand -base64 32)}\"",
         "cd uc-docs-env/uc-hybrid && docker compose up -d --wait",
         "export AWS_REGION=us-east-1",
         "export UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog"

@@ -19,9 +19,9 @@ companions:
     run: "bash temporary_credentials.sh"
     services: ["unitycatalog"]
 environment:
-  title: "Unity Catalog 0.7.0 with simulated S3 and PostgreSQL"
+  title: "Unity Catalog 0.8.0 with simulated S3 and PostgreSQL"
   dir: "uc-docs-env/uc-aws"
-  start: ["curl -fsSL https://unitycatalog.io/docs/env/uc-aws.tar.gz | tar -xz", "cd uc-docs-env/uc-aws && docker compose up -d --wait", "export AWS_ALLOW_HTTP=true", "export AWS_ENDPOINT_URL=http://localhost:9000", "export AWS_ENDPOINT_URL_S3=http://localhost:9000", "export AWS_REGION=us-east-1", "export UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog"]
+  start: ["curl -fsSL https://unitycatalog.io/docs/env/uc-aws.tar.gz | tar -xz", "export UC_SERVER_CREDENTIAL_ENCRYPTION_KEY=\"${UC_SERVER_CREDENTIAL_ENCRYPTION_KEY:-$(openssl rand -base64 32)}\"", "cd uc-docs-env/uc-aws && docker compose up -d --wait", "export AWS_ALLOW_HTTP=true", "export AWS_ENDPOINT_URL=http://localhost:9000", "export AWS_ENDPOINT_URL_S3=http://localhost:9000", "export AWS_REGION=us-east-1", "export UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog"]
   stop: "docker compose down"
   elements: ["envoy", "postgresql", "rustfs", "unityCatalogServer"]
   index: "https://unitycatalog.io/docs/env/environments.json"
@@ -31,10 +31,11 @@ environment:
 
 CI-tested scripts that run this page's examples end to end. A script that exits 0 has passed its checks.
 
-They need Unity Catalog 0.7.0 with simulated S3 and PostgreSQL running. To start it (also `environment` in this file's frontmatter):
+They need Unity Catalog 0.8.0 with simulated S3 and PostgreSQL running. To start it (also `environment` in this file's frontmatter):
 
 ```bash
 curl -fsSL https://unitycatalog.io/docs/env/uc-aws.tar.gz | tar -xz
+export UC_SERVER_CREDENTIAL_ENCRYPTION_KEY="${UC_SERVER_CREDENTIAL_ENCRYPTION_KEY:-$(openssl rand -base64 32)}"
 cd uc-docs-env/uc-aws && docker compose up -d --wait
 export AWS_ALLOW_HTTP=true
 export AWS_ENDPOINT_URL=http://localhost:9000
@@ -53,7 +54,7 @@ A client that reads or writes data under [Unity Catalog](https://unitycatalog.io
 > **Prerequisites**
 >
 > - [Docker](https://docs.docker.com/get-started/get-docker/) with Compose v2, for the local environment.
-> - Unity Catalog 0.7.0 with simulated S3 and PostgreSQL, running: [Run a local Unity Catalog server](https://unitycatalog.io/docs/how-to/run-local-server/#start-the-server-with-simulated-s3).
+> - Unity Catalog 0.8.0 with simulated S3 and PostgreSQL, running: [Run a local Unity Catalog server](https://unitycatalog.io/docs/how-to/run-local-server/#start-the-server-with-simulated-s3).
 > - A storage credential and an external location over the data: [Configure AWS storage credentials and external locations](https://unitycatalog.io/docs/how-to/configure-aws-storage/).
 > - [uv](https://docs.astral.sh/uv/getting-started/installation/), for the Python examples, or [jq](https://jqlang.org/download/), for the REST examples.
 
@@ -66,7 +67,7 @@ The examples use a catalog `analytics` with an S3 storage root under the externa
 Start Python with the SDK and obstore:
 
 ```bash
-uv run --with unitycatalog-client==0.7.0 --with obstore==0.11.1 python -m asyncio
+uv run --with unitycatalog-client==0.8.0 --with obstore==0.11.1 python -m asyncio
 ```
 
 `temporary_credentials.py`
@@ -146,7 +147,7 @@ curl -s -X POST "$UC/temporary-table-credentials" \
 
 The `url` is the table's storage location. A `READ` credential lists and reads the table's files, and S3 rejects its writes.
 
-**Required privileges:** `USE CATALOG` and `USE SCHEMA` on the parents, plus `SELECT` on the table to read, or `SELECT` and `MODIFY` to write. Ownership covers each of them ([source](https://github.com/unitycatalog/unitycatalog/blob/v0.7.0/server/src/main/java/io/unitycatalog/server/auth/AuthorizeExpressions.java#L205-L213)).
+**Required privileges:** `USE CATALOG` and `USE SCHEMA` on the parents, plus `SELECT` on the table to read, or `SELECT` and `MODIFY` to write. Ownership covers each of them ([source](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/server/src/main/java/io/unitycatalog/server/auth/AuthorizeExpressions.java#L205-L213)).
 
 ## Get credentials for a volume
 
@@ -179,7 +180,7 @@ curl -s -X POST "$UC/temporary-volume-credentials" \
 
 The `url` is the volume's storage location. For a managed volume, the server chose it under the schema's or catalog's storage root.
 
-**Required privileges:** `USE CATALOG` and `USE SCHEMA` on the parents, plus `READ VOLUME` to read. Writing needs ownership of the volume ([source](https://github.com/unitycatalog/unitycatalog/blob/v0.7.0/server/src/main/java/io/unitycatalog/server/service/TemporaryVolumeCredentialsService.java#L36-L43)).
+**Required privileges:** `USE CATALOG` and `USE SCHEMA` on the parents, plus `READ VOLUME` to read. Writing needs ownership of the volume ([source](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/server/src/main/java/io/unitycatalog/server/service/TemporaryVolumeCredentialsService.java#L36-L43)).
 
 ## Get credentials for a model version
 
@@ -216,7 +217,7 @@ curl -s -X POST "$UC/temporary-model-version-credentials" \
 `READ_WRITE_MODEL_VERSION` works only while the version is `PENDING_REGISTRATION`, so a client can upload its files. Once the version is finalized, the server refuses with `Cannot request read/write credentials on a
 model version that has been finalized`. MLflow makes both requests for you when it registers and loads a model (see [Manage models](https://unitycatalog.io/docs/how-to/manage-models/)).
 
-**Required privileges:** `USE CATALOG` and `USE SCHEMA` on the parents, plus `EXECUTE` on the registered model to read. Writing needs ownership of the model ([source](https://github.com/unitycatalog/unitycatalog/blob/v0.7.0/server/src/main/java/io/unitycatalog/server/service/TemporaryModelVersionCredentialsService.java#L40-L47)).
+**Required privileges:** `USE CATALOG` and `USE SCHEMA` on the parents, plus `EXECUTE` on the registered model to read. Writing needs ownership of the model ([source](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/server/src/main/java/io/unitycatalog/server/service/TemporaryModelVersionCredentialsService.java#L40-L47)).
 
 ## Get credentials for a path
 
@@ -249,7 +250,7 @@ curl -s -X POST "$UC/temporary-path-credentials" \
 The operation is `PATH_READ`, `PATH_READ_WRITE`, or `PATH_CREATE_TABLE`. The credential covers the URL you asked for, not its external location, so ask for the narrowest prefix you need. A URL outside every external location fails with `FAILED_PRECONDITION` and `S3 bucket configuration not found.`
 
 **Required privileges:** for a path inside a table, volume, or model, the privileges on that object, as if you had asked for it by name. For a path no object owns, `READ FILES` on the external location for `PATH_READ`, or `READ
-FILES` and `WRITE FILES` for `PATH_READ_WRITE`. `PATH_CREATE_TABLE` needs `CREATE EXTERNAL TABLE` on the external location, and the server refuses it for a path that overlaps an existing table, volume, or model. Ownership of the location covers each of them ([source](https://github.com/unitycatalog/unitycatalog/blob/v0.7.0/server/src/main/java/io/unitycatalog/server/service/TemporaryPathCredentialsService.java#L58-L101)).
+FILES` and `WRITE FILES` for `PATH_READ_WRITE`. `PATH_CREATE_TABLE` needs `CREATE EXTERNAL TABLE` on the external location, and the server refuses it for a path that overlaps an existing table, volume, or model. Ownership of the location covers each of them ([source](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/server/src/main/java/io/unitycatalog/server/service/TemporaryPathCredentialsService.java#L58-L101)).
 
 ## Open storage with the credentials
 

@@ -17,7 +17,7 @@ managed data. For the difference between managed and external objects, see
 
 :::prerequisites
 - [Docker](https://docs.docker.com/get-started/get-docker/) with Compose v2, for the local environment.
-- Unity Catalog 0.7.0 with simulated S3 and PostgreSQL, running: [Run a local Unity Catalog server](/docs/how-to/run-local-server/#start-the-server-with-simulated-s3).
+- Unity Catalog 0.8.0 with simulated S3 and PostgreSQL, running: [Run a local Unity Catalog server](/docs/how-to/run-local-server/#start-the-server-with-simulated-s3).
 - A storage credential and an external location:
   [Configure AWS storage credentials and external locations](/docs/how-to/configure-aws-storage/).
 - [uv](https://docs.astral.sh/uv/getting-started/installation/), for the Python
@@ -32,7 +32,7 @@ Set up the client for your interface:
 Start Python with the SDK:
 
 ```bash
-uv run --with unitycatalog-client==0.7.0 --with obstore==0.11.1 python -m asyncio
+uv run --with unitycatalog-client==0.8.0 --with obstore==0.11.1 python -m asyncio
 ```
 
 ```python title="managed_storage.py" script="/docs/how-to/managed-storage-s3/snippets/managed_storage.py"

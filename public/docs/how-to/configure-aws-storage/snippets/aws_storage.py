@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["unitycatalog-client==0.7.0", "obstore==0.11.1"]
+# dependencies = ["unitycatalog-client==0.8.0", "obstore==0.11.1"]
 # ///
 """Register an S3 storage credential and external location, and check vending.
 
@@ -41,7 +41,6 @@ config = Configuration(host="http://localhost:8080/api/2.1/unity-catalog")
 from unitycatalog.client.exceptions import (  # noqa: E402
     BadRequestException,
     NotFoundException,
-    ServiceException,
 )
 
 MASTER = "arn:aws:iam::123456789012:role/uc-master"
@@ -157,10 +156,10 @@ async def _check_scoped(vended) -> None:
 async def _check_force_delete_dangles(
     credentials: CredentialsApi, locations: ExternalLocationsApi
 ) -> None:
-    """Pins the 0.6.0 bug the page's danger callout describes.
+    """A force delete leaves the location behind, as the page's danger callout says.
 
-    When this starts failing, the server has stopped leaving the location
-    behind; update the callout.
+    When this starts failing, the server has stopped leaving it; update the
+    callout.
     """
     await credentials.create_credential(
         CreateCredentialRequest(
@@ -179,12 +178,10 @@ async def _check_force_delete_dangles(
         )
     )
     await credentials.delete_credential(name="lake_storage", force=True)
-    try:
-        await locations.list_external_locations()
-    except ServiceException as exc:
-        assert exc.status == 500, exc.status
-    else:
-        raise AssertionError("listing survived a dangling external location")
+    # The location stays, without its credential, and listing still works.
+    listed = (await locations.list_external_locations()).external_locations
+    [lake] = [loc for loc in listed or [] if loc.name == "lake"]
+    assert not lake.credential_name, lake
     await locations.delete_external_location(name="lake", force=True)
     assert not (await locations.list_external_locations()).external_locations
 

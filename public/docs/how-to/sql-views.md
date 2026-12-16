@@ -25,7 +25,7 @@ companions:
     requires-python: ">=3.11"
     services: ["unitycatalog"]
 environment:
-  title: "Unity Catalog 0.7.0"
+  title: "Unity Catalog 0.8.0"
   dir: "uc-docs-env/unitycatalog"
   start: ["curl -fsSL https://unitycatalog.io/docs/env/unitycatalog.tar.gz | tar -xz", "cd uc-docs-env/unitycatalog && docker compose up -d --wait", "export UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog"]
   stop: "docker compose down"
@@ -37,7 +37,7 @@ environment:
 
 CI-tested scripts that run this page's examples end to end. A script that exits 0 has passed its checks.
 
-They need Unity Catalog 0.7.0 running. To start it (also `environment` in this file's frontmatter):
+They need Unity Catalog 0.8.0 running. To start it (also `environment` in this file's frontmatter):
 
 ```bash
 curl -fsSL https://unitycatalog.io/docs/env/unitycatalog.tar.gz | tar -xz
@@ -57,7 +57,7 @@ A SQL view stores its query text and output columns in Unity Catalog. The engine
 > **Prerequisites**
 >
 > - [Docker](https://docs.docker.com/get-started/get-docker/) with Compose v2, for the local environment.
-> - Unity Catalog 0.7.0, running: [Run a local Unity Catalog server](https://unitycatalog.io/docs/how-to/run-local-server/).
+> - Unity Catalog 0.8.0, running: [Run a local Unity Catalog server](https://unitycatalog.io/docs/how-to/run-local-server/).
 > - The TPC-H sample in `samples.tpch`: [Seed TPC-H data into Unity Catalog](https://unitycatalog.io/docs/how-to/seed-tpch-data/).
 > - [uv](https://docs.astral.sh/uv/getting-started/installation/).
 > - [Java 17](https://adoptium.net/temurin/releases/?version=17).
@@ -77,7 +77,7 @@ Then create a session with the Unity Catalog connector built for Spark 4.2, and 
 ```python
 from pyspark.sql import SparkSession
 
-UC_SPARK = "io.unitycatalog:unitycatalog-spark_4.2_2.13:0.7.0"
+UC_SPARK = "io.unitycatalog:unitycatalog-spark_4.2_2.13:0.8.0"
 DELTA_SPARK = "io.delta:delta-spark_4.2_2.13:4.4.1"
 CATALOG = "spark.sql.catalog.samples"
 
@@ -259,7 +259,7 @@ You can store a view without Spark, for example from a deployment pipeline, as a
 From a Python session with the Unity Catalog client, with no `samples.tpch.orders_by_status` in the catalog yet:
 
 ```bash
-uv run --with unitycatalog-client==0.7.0 python -m asyncio
+uv run --with unitycatalog-client==0.8.0 python -m asyncio
 ```
 
 `register_view.py`

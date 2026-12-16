@@ -15,9 +15,9 @@ start.
 
 :::prerequisites
 - [Docker](https://docs.docker.com/get-started/get-docker/) with Compose v2, for the local environment.
-- Unity Catalog 0.7.0 with simulated S3 and PostgreSQL, running: [Run a local Unity Catalog server](/docs/how-to/run-local-server/#start-the-server-with-simulated-s3).
+- Unity Catalog 0.8.0 with simulated S3 and PostgreSQL, running: [Run a local Unity Catalog server](/docs/how-to/run-local-server/#start-the-server-with-simulated-s3).
 - A PostgreSQL database that the server can reach, and a role that owns it. This
-  page uses PostgreSQL 16.
+  page uses PostgreSQL 18.
 :::
 
 ## Create the database
@@ -43,28 +43,34 @@ hibernate.connection.driver_class=org.postgresql.Driver
 hibernate.connection.url=jdbc:postgresql://db.example.com:5432/unitycatalog?sslmode=require
 hibernate.connection.username=unitycatalog
 hibernate.connection.password=change-me
-hibernate.hbm2ddl.auto=update
 hibernate.archive.autodetection=class
 hibernate.show_sql=false
 ```
 
-| Key                                                              | What it sets                                                                                                                       |
-| ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `hibernate.connection.driver_class`                              | The JDBC driver. `org.postgresql.Driver` ships in the image.                                                                       |
-| `hibernate.connection.url`                                       | The JDBC URL. Add `sslmode` and other [pgJDBC options](https://jdbc.postgresql.org/documentation/use/) as query parameters.        |
-| `hibernate.connection.username`, `hibernate.connection.password` | The role from the previous step.                                                                                                   |
-| `hibernate.hbm2ddl.auto`                                         | `update` makes the server create missing tables and columns at startup. Keep it: the server has no separate schema migration tool. |
-| `hibernate.archive.autodetection`, `hibernate.show_sql`          | The image's defaults.                                                                                                              |
+| Key                                                              | What it sets                                                                                                                |
+| ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `hibernate.connection.driver_class`                              | The JDBC driver. `org.postgresql.Driver` ships in the image.                                                                |
+| `hibernate.connection.url`                                       | The JDBC URL. Add `sslmode` and other [pgJDBC options](https://jdbc.postgresql.org/documentation/use/) as query parameters. |
+| `hibernate.connection.username`, `hibernate.connection.password` | The role from the previous step.                                                                                            |
+| `hibernate.archive.autodetection`, `hibernate.show_sql`          | The image's defaults.                                                                                                       |
 
 The file replaces the image's own `hibernate.properties`, so write all of
 these keys, not only the ones you change. With Docker, bind-mount it read-only
 over the path above. On Kubernetes, mount it from a Secret, because it holds
-the password. Then restart the server.
+the password.
+
+The server doesn't create or change its tables when it starts: it refuses a
+database that isn't at its release's schema. With the file in place, run
+`bin/start-uc-server --upgrade-schema` once, with the same files, to create the
+tables in a new database, and again after each upgrade of the server. It exits
+when it's done; then restart the server. The upstream
+[schema upgrade guide](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/docs/server/upgrades.md)
+describes the checks it runs.
 
 If you run the server from a release tarball or a source build instead of the
 image, also put the PostgreSQL JDBC driver on the server's classpath, as the
 upstream
-[deployment guide](https://github.com/unitycatalog/unitycatalog/blob/v0.7.0/docs/server/deployment.md)
+[deployment guide](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/docs/server/deployment.md)
 describes.
 
 A server that can't reach the database doesn't start. It exits with
@@ -90,7 +96,7 @@ It runs the server next to a `db` PostgreSQL service, with its data in the
 `postgres-data` volume. The server's `hibernate.properties` names that
 database:
 
-```properties title="modules/unity-catalog/secrets/hibernate.properties"
+```properties title="modules/unity-catalog-oss/secrets/hibernate.properties"
 # Generated by trestle. Unity Catalog keeps its metadata in PostgreSQL instead of the image's
 # in-container H2 file, so catalogs survive a new container. This file replaces the image's own
 # hibernate.properties, so it writes every key. The image bundles the PostgreSQL JDBC driver.
@@ -98,9 +104,8 @@ hibernate.connection.driver_class=org.postgresql.Driver
 hibernate.connection.url=jdbc:postgresql://db:5432/unitycatalog
 hibernate.connection.username=postgres
 hibernate.connection.password=postgres
-# The server has no separate migration tool: `update` creates missing tables and columns at
-# startup.
-hibernate.hbm2ddl.auto=update
+# No `hibernate.hbm2ddl.auto`: from UC 0.8 the server refuses any value but `none`. The
+# `unitycatalog-schema` one-shot sets up and upgrades the schema before the server starts.
 hibernate.archive.autodetection=class
 hibernate.show_sql=false
 ```

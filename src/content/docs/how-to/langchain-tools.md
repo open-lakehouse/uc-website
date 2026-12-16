@@ -17,7 +17,7 @@ functions sit among the other catalog objects, see
 
 :::prerequisites
 - [Docker](https://docs.docker.com/get-started/get-docker/) with Compose v2, for the local environment.
-- Unity Catalog 0.7.0 with MLflow, simulated S3, and PostgreSQL, running: [Run a local Unity Catalog server](/docs/how-to/run-local-server/).
+- Unity Catalog 0.8.0 with MLflow, simulated S3, and PostgreSQL, running: [Run a local Unity Catalog server](/docs/how-to/run-local-server/).
 - [uv](https://docs.astral.sh/uv/getting-started/installation/).
 - With authorization enabled, the privileges for each task:
   [Control who can call a function](#control-who-can-call-a-function).
@@ -58,7 +58,7 @@ client = UnitycatalogFunctionClient(api_client=api)
 :::tip
 Always pass this client to the toolkit as `client=`. Without it, the toolkit
 uses the default client set with `set_uc_function_client`. If none is set, it
-[tries a Databricks client](https://github.com/unitycatalog/unitycatalog/blob/v0.7.0/ai/core/src/unitycatalog/ai/core/base.py)
+[tries a Databricks client](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/ai/core/src/unitycatalog/ai/core/base.py)
 when Databricks Connect with serverless support is installed. Otherwise it
 raises `ValueError: No client provided, either set the client when creating a
 toolkit or set the default client using
@@ -181,7 +181,7 @@ print([tool.name for tool in tools])
 ```
 
 A name longer than 64 characters is
-[cut to its last 64](https://github.com/unitycatalog/unitycatalog/blob/v0.7.0/ai/core/src/unitycatalog/ai/core/utils/function_processing_utils.py).
+[cut to its last 64](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/ai/core/src/unitycatalog/ai/core/utils/function_processing_utils.py).
 
 To include every function in a schema, use `catalog.schema.*`:
 
@@ -414,10 +414,10 @@ model = ChatMlflow(target_uri="http://localhost:5050", endpoint="chat")
 
 The toolkit fetches each function from the server when you build a tool, and
 the client fetches it again on every call
-([toolkit](https://github.com/unitycatalog/unitycatalog/blob/v0.7.0/ai/integrations/langchain/src/unitycatalog/ai/langchain/toolkit.py),
-[client](https://github.com/unitycatalog/unitycatalog/blob/v0.7.0/ai/core/src/unitycatalog/ai/core/client.py)).
+([toolkit](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/ai/integrations/langchain/src/unitycatalog/ai/langchain/toolkit.py),
+[client](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/ai/core/src/unitycatalog/ai/core/client.py)).
 With authorization enabled, the server returns a function to a caller who
-([`FunctionService.java`](https://github.com/unitycatalog/unitycatalog/blob/v0.7.0/server/src/main/java/io/unitycatalog/server/service/FunctionService.java)):
+([`FunctionService.java`](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/server/src/main/java/io/unitycatalog/server/service/FunctionService.java)):
 
 - owns the metastore or the function's catalog,
 - owns the function's schema and has `USE CATALOG` on its catalog, or

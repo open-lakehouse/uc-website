@@ -17,7 +17,7 @@ commit through the server.
 
 :::prerequisites
 - [Docker](https://docs.docker.com/get-started/get-docker/) with Compose v2, for the local environment.
-- Unity Catalog 0.7.0 with simulated S3 and PostgreSQL, running: [Run a local Unity Catalog server](/docs/how-to/run-local-server/#start-the-server-with-simulated-s3).
+- Unity Catalog 0.8.0 with simulated S3 and PostgreSQL, running: [Run a local Unity Catalog server](/docs/how-to/run-local-server/#start-the-server-with-simulated-s3).
 - An external Delta table in Unity Catalog, such as `retail.sales.orders`:
   [Register an existing external table](/docs/how-to/register-external-table/).
 - For tables on S3, an [external location](/docs/how-to/configure-aws-storage/)

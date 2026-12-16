@@ -4,7 +4,7 @@
 #   "pandas==2.3.3",
 #   "deltalake==1.6.6",
 #   "pyarrow>=18",
-#   "unitycatalog-client==0.7.0",
+#   "unitycatalog-client==0.8.0",
 # ]
 # ///
 """Read and append to a Unity Catalog table on S3 from pandas, through deltalake.

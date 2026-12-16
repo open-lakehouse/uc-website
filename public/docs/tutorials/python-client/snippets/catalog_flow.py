@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["unitycatalog-client==0.7.0"]
+# dependencies = ["unitycatalog-client==0.8.0"]
 # ///
 """Create a catalog, schema, and table with the Unity Catalog Python client.
 

@@ -23,7 +23,7 @@ from pathlib import Path
 
 from pyspark.sql import SparkSession
 
-UC_SPARK = "io.unitycatalog:unitycatalog-spark_4.2_2.13:0.7.0"
+UC_SPARK = "io.unitycatalog:unitycatalog-spark_4.2_2.13:0.8.0"
 DELTA_SPARK = "io.delta:delta-spark_4.2_2.13:4.4.1"
 CATALOG = "spark.sql.catalog.samples"
 

@@ -86,6 +86,11 @@
             "summary": "Get a table"
           },
           {
+            "method": "PATCH",
+            "path": "/tables/{full_name}",
+            "summary": "Update a table owner"
+          },
+          {
             "method": "DELETE",
             "path": "/tables/{full_name}",
             "summary": "Delete a table"
@@ -139,6 +144,11 @@
             "method": "GET",
             "path": "/functions/{name}",
             "summary": "Get a function"
+          },
+          {
+            "method": "PATCH",
+            "path": "/functions/{name}",
+            "summary": "Update a function owner"
           },
           {
             "method": "DELETE",
@@ -388,7 +398,7 @@
           {
             "method": "POST",
             "path": "/auth/logout",
-            "summary": "Revoke access token cookie"
+            "summary": "Log out and revoke the access token"
           }
         ]
       }

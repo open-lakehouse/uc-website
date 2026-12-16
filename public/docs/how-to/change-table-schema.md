@@ -35,7 +35,7 @@ companions:
     requires-python: ">=3.11"
     services: ["unitycatalog"]
 environment:
-  title: "Unity Catalog 0.7.0"
+  title: "Unity Catalog 0.8.0"
   dir: "uc-docs-env/unitycatalog"
   start: ["curl -fsSL https://unitycatalog.io/docs/env/unitycatalog.tar.gz | tar -xz", "cd uc-docs-env/unitycatalog && docker compose up -d --wait", "export UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog"]
   stop: "docker compose down"
@@ -47,7 +47,7 @@ environment:
 
 CI-tested scripts that run this page's examples end to end. A script that exits 0 has passed its checks.
 
-They need Unity Catalog 0.7.0 running. To start it (also `environment` in this file's frontmatter):
+They need Unity Catalog 0.8.0 running. To start it (also `environment` in this file's frontmatter):
 
 ```bash
 curl -fsSL https://unitycatalog.io/docs/env/unitycatalog.tar.gz | tar -xz
@@ -74,7 +74,7 @@ Unity Catalog keeps two records of a Delta table: the Delta log in storage, and 
 > **Prerequisites**
 >
 > - [Docker](https://docs.docker.com/get-started/get-docker/) with Compose v2, for the local environment.
-> - Unity Catalog 0.7.0, running: [Run a local Unity Catalog server](https://unitycatalog.io/docs/how-to/run-local-server/).
+> - Unity Catalog 0.8.0, running: [Run a local Unity Catalog server](https://unitycatalog.io/docs/how-to/run-local-server/).
 > - [uv](https://docs.astral.sh/uv/getting-started/installation/).
 > - [Java 17](https://adoptium.net/temurin/releases/?version=17), for Spark.
 > - A catalog with managed storage, as in [Create and update a catalog-managed Delta table](https://unitycatalog.io/docs/tutorials/managed-delta-table/#give-a-catalog-managed-storage). The examples call it `warehouse`.
@@ -99,7 +99,7 @@ Start the Spark SQL shell with Delta Lake and the Unity Catalog connector:
 
 ```bash
 uvx --from pyspark==4.1.0 spark-sql \
-  --packages io.unitycatalog:unitycatalog-spark_4.1_2.13:0.7.0,io.delta:delta-spark_4.1_2.13:4.3.1 \
+  --packages io.unitycatalog:unitycatalog-spark_4.1_2.13:0.8.0,io.delta:delta-spark_4.1_2.13:4.4.1 \
   --conf spark.sql.extensions=io.delta.sql.DeltaSparkSessionExtension \
   --conf spark.sql.catalog.spark_catalog=org.apache.spark.sql.delta.catalog.DeltaCatalog \
   --conf spark.sql.catalog.warehouse=io.unitycatalog.spark.UCSingleCatalog \
@@ -114,7 +114,7 @@ uvx --from pyspark==4.1.0 spark-sql \
 Start Python with PySpark and the Unity Catalog client:
 
 ```bash
-uv run --with pyspark==4.1.0 --with unitycatalog-client==0.7.0 python
+uv run --with pyspark==4.1.0 --with unitycatalog-client==0.8.0 python
 ```
 
 Then start a Spark session that knows your catalog:
@@ -128,8 +128,8 @@ spark = (
     SparkSession.builder.appName("change-schema")
     .config(
         "spark.jars.packages",
-        "io.unitycatalog:unitycatalog-spark_4.1_2.13:0.7.0,"
-        "io.delta:delta-spark_4.1_2.13:4.3.1",
+        "io.unitycatalog:unitycatalog-spark_4.1_2.13:0.8.0,"
+        "io.delta:delta-spark_4.1_2.13:4.4.1",
     )
     .config("spark.sql.extensions", "io.delta.sql.DeltaSparkSessionExtension")
     .config(
@@ -150,7 +150,7 @@ spark = (
 deltalake changes external tables only. Start Python with it and the Unity Catalog client:
 
 ```bash
-uv run --with deltalake==1.6.6 --with unitycatalog-client==0.7.0 python -m asyncio
+uv run --with deltalake==1.6.6 --with unitycatalog-client==0.8.0 python -m asyncio
 ```
 
 The external-table examples change `warehouse.sales.order_events`. To follow along, write a two-row Delta table and register it:

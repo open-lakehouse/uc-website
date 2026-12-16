@@ -241,7 +241,7 @@
           ]
         }
       ],
-      "dependencies": "Unity Catalog 0.7.0: https://unitycatalog.io/docs/env/unitycatalog.tar.gz"
+      "dependencies": "Unity Catalog 0.8.0: https://unitycatalog.io/docs/env/unitycatalog.tar.gz"
     }
   },
   "/docs/how-to/run-local-server/": {
@@ -326,7 +326,7 @@
           ]
         }
       ],
-      "dependencies": "Unity Catalog 0.7.0: https://unitycatalog.io/docs/env/unitycatalog.tar.gz"
+      "dependencies": "Unity Catalog 0.8.0: https://unitycatalog.io/docs/env/unitycatalog.tar.gz"
     }
   },
   "/docs/tutorials/python-client/": {
@@ -435,7 +435,7 @@
           ]
         }
       ],
-      "dependencies": "Unity Catalog 0.7.0: https://unitycatalog.io/docs/env/unitycatalog.tar.gz"
+      "dependencies": "Unity Catalog 0.8.0: https://unitycatalog.io/docs/env/unitycatalog.tar.gz"
     }
   },
   "/docs/tutorials/managed-delta-table/": {
@@ -551,7 +551,7 @@
           ]
         }
       ],
-      "dependencies": "Unity Catalog 0.7.0: https://unitycatalog.io/docs/env/unitycatalog.tar.gz"
+      "dependencies": "Unity Catalog 0.8.0: https://unitycatalog.io/docs/env/unitycatalog.tar.gz"
     }
   },
   "/docs/tutorials/read-volume-files/": {
@@ -669,7 +669,7 @@
           ]
         }
       ],
-      "dependencies": "Unity Catalog 0.7.0: https://unitycatalog.io/docs/env/unitycatalog.tar.gz"
+      "dependencies": "Unity Catalog 0.8.0: https://unitycatalog.io/docs/env/unitycatalog.tar.gz"
     }
   },
   "/docs/tutorials/first-python-function/": {
@@ -766,7 +766,7 @@
           ]
         }
       ],
-      "dependencies": "Unity Catalog 0.7.0: https://unitycatalog.io/docs/env/unitycatalog.tar.gz"
+      "dependencies": "Unity Catalog 0.8.0: https://unitycatalog.io/docs/env/unitycatalog.tar.gz"
     }
   },
   "/docs/tutorials/first-metric-view/": {
@@ -870,7 +870,7 @@
           ]
         }
       ],
-      "dependencies": "Unity Catalog 0.7.0: https://unitycatalog.io/docs/env/unitycatalog.tar.gz"
+      "dependencies": "Unity Catalog 0.8.0: https://unitycatalog.io/docs/env/unitycatalog.tar.gz"
     }
   },
   "/docs/tutorials/register-model-mlflow/": {
@@ -1015,7 +1015,7 @@
           ]
         }
       ],
-      "dependencies": "Unity Catalog 0.7.0 with MLflow, simulated S3, and PostgreSQL: https://unitycatalog.io/docs/env/uc-mlflow.tar.gz"
+      "dependencies": "Unity Catalog 0.8.0 with MLflow, simulated S3, and PostgreSQL: https://unitycatalog.io/docs/env/uc-mlflow.tar.gz"
     }
   },
   "/docs/how-to/manage-catalogs-and-schemas/": {
@@ -1123,7 +1123,7 @@
           ]
         }
       ],
-      "dependencies": "Unity Catalog 0.7.0: https://unitycatalog.io/docs/env/unitycatalog.tar.gz"
+      "dependencies": "Unity Catalog 0.8.0: https://unitycatalog.io/docs/env/unitycatalog.tar.gz"
     }
   },
   "/docs/how-to/register-external-table/": {
@@ -1232,7 +1232,7 @@
           ]
         }
       ],
-      "dependencies": "Unity Catalog 0.7.0: https://unitycatalog.io/docs/env/unitycatalog.tar.gz"
+      "dependencies": "Unity Catalog 0.8.0: https://unitycatalog.io/docs/env/unitycatalog.tar.gz"
     }
   },
   "/docs/how-to/table-storage-formats/": {
@@ -1341,7 +1341,7 @@
           ]
         }
       ],
-      "dependencies": "Unity Catalog 0.7.0: https://unitycatalog.io/docs/env/unitycatalog.tar.gz"
+      "dependencies": "Unity Catalog 0.8.0: https://unitycatalog.io/docs/env/unitycatalog.tar.gz"
     }
   },
   "/docs/how-to/managed-delta-tables/": {
@@ -1475,7 +1475,7 @@
           ]
         }
       ],
-      "dependencies": "Unity Catalog 0.7.0: https://unitycatalog.io/docs/env/unitycatalog.tar.gz"
+      "dependencies": "Unity Catalog 0.8.0: https://unitycatalog.io/docs/env/unitycatalog.tar.gz"
     }
   },
   "/docs/how-to/change-table-schema/": {
@@ -1598,7 +1598,7 @@
           ]
         }
       ],
-      "dependencies": "Unity Catalog 0.7.0: https://unitycatalog.io/docs/env/unitycatalog.tar.gz"
+      "dependencies": "Unity Catalog 0.8.0: https://unitycatalog.io/docs/env/unitycatalog.tar.gz"
     }
   },
   "/docs/how-to/replace-and-overwrite-tables/": {
@@ -1714,7 +1714,7 @@
           ]
         }
       ],
-      "dependencies": "Unity Catalog 0.7.0: https://unitycatalog.io/docs/env/unitycatalog.tar.gz"
+      "dependencies": "Unity Catalog 0.8.0: https://unitycatalog.io/docs/env/unitycatalog.tar.gz"
     }
   },
   "/docs/how-to/seed-tpch-data/": {
@@ -1812,7 +1812,7 @@
           ]
         }
       ],
-      "dependencies": "Unity Catalog 0.7.0: https://unitycatalog.io/docs/env/unitycatalog.tar.gz"
+      "dependencies": "Unity Catalog 0.8.0: https://unitycatalog.io/docs/env/unitycatalog.tar.gz"
     }
   },
   "/docs/how-to/sql-views/": {
@@ -1917,7 +1917,7 @@
           ]
         }
       ],
-      "dependencies": "Unity Catalog 0.7.0: https://unitycatalog.io/docs/env/unitycatalog.tar.gz"
+      "dependencies": "Unity Catalog 0.8.0: https://unitycatalog.io/docs/env/unitycatalog.tar.gz"
     }
   },
   "/docs/how-to/metric-views/": {
@@ -2021,7 +2021,7 @@
           ]
         }
       ],
-      "dependencies": "Unity Catalog 0.7.0: https://unitycatalog.io/docs/env/unitycatalog.tar.gz"
+      "dependencies": "Unity Catalog 0.8.0: https://unitycatalog.io/docs/env/unitycatalog.tar.gz"
     }
   },
   "/docs/how-to/manage-volumes/": {
@@ -2129,7 +2129,7 @@
           ]
         }
       ],
-      "dependencies": "Unity Catalog 0.7.0: https://unitycatalog.io/docs/env/unitycatalog.tar.gz"
+      "dependencies": "Unity Catalog 0.8.0: https://unitycatalog.io/docs/env/unitycatalog.tar.gz"
     }
   },
   "/docs/how-to/temporary-credentials/": {
@@ -2287,7 +2287,7 @@
           ]
         }
       ],
-      "dependencies": "Unity Catalog 0.7.0 with simulated S3 and PostgreSQL: https://unitycatalog.io/docs/env/uc-aws.tar.gz"
+      "dependencies": "Unity Catalog 0.8.0 with simulated S3 and PostgreSQL: https://unitycatalog.io/docs/env/uc-aws.tar.gz"
     }
   },
   "/docs/how-to/obstore-credentials/": {
@@ -2425,7 +2425,7 @@
           ]
         }
       ],
-      "dependencies": "Unity Catalog 0.7.0 with simulated S3 and PostgreSQL: https://unitycatalog.io/docs/env/uc-aws.tar.gz"
+      "dependencies": "Unity Catalog 0.8.0 with simulated S3 and PostgreSQL: https://unitycatalog.io/docs/env/uc-aws.tar.gz"
     }
   },
   "/docs/how-to/marimo-remote-storage/": {
@@ -2552,7 +2552,7 @@
           ]
         }
       ],
-      "dependencies": "Unity Catalog 0.7.0 with simulated S3 and PostgreSQL: https://unitycatalog.io/docs/env/uc-aws.tar.gz"
+      "dependencies": "Unity Catalog 0.8.0 with simulated S3 and PostgreSQL: https://unitycatalog.io/docs/env/uc-aws.tar.gz"
     }
   },
   "/docs/how-to/manage-python-functions/": {
@@ -2656,7 +2656,7 @@
           ]
         }
       ],
-      "dependencies": "Unity Catalog 0.7.0: https://unitycatalog.io/docs/env/unitycatalog.tar.gz"
+      "dependencies": "Unity Catalog 0.8.0: https://unitycatalog.io/docs/env/unitycatalog.tar.gz"
     }
   },
   "/docs/how-to/run-functions/": {
@@ -2760,7 +2760,7 @@
           ]
         }
       ],
-      "dependencies": "Unity Catalog 0.7.0: https://unitycatalog.io/docs/env/unitycatalog.tar.gz"
+      "dependencies": "Unity Catalog 0.8.0: https://unitycatalog.io/docs/env/unitycatalog.tar.gz"
     }
   },
   "/docs/how-to/langchain-tools/": {
@@ -2911,7 +2911,7 @@
           ]
         }
       ],
-      "dependencies": "Unity Catalog 0.7.0 with MLflow, simulated S3, and PostgreSQL: https://unitycatalog.io/docs/env/uc-mlflow.tar.gz"
+      "dependencies": "Unity Catalog 0.8.0 with MLflow, simulated S3, and PostgreSQL: https://unitycatalog.io/docs/env/uc-mlflow.tar.gz"
     }
   },
   "/docs/how-to/manage-models/": {
@@ -3056,7 +3056,7 @@
           ]
         }
       ],
-      "dependencies": "Unity Catalog 0.7.0 with MLflow, simulated S3, and PostgreSQL: https://unitycatalog.io/docs/env/uc-mlflow.tar.gz"
+      "dependencies": "Unity Catalog 0.8.0 with MLflow, simulated S3, and PostgreSQL: https://unitycatalog.io/docs/env/uc-mlflow.tar.gz"
     }
   },
   "/docs/how-to/configure-spark/": {
@@ -3161,7 +3161,7 @@
           ]
         }
       ],
-      "dependencies": "Unity Catalog 0.7.0: https://unitycatalog.io/docs/env/unitycatalog.tar.gz"
+      "dependencies": "Unity Catalog 0.8.0: https://unitycatalog.io/docs/env/unitycatalog.tar.gz"
     }
   },
   "/docs/how-to/duckdb/": {
@@ -3270,7 +3270,7 @@
           ]
         }
       ],
-      "dependencies": "Unity Catalog 0.7.0: https://unitycatalog.io/docs/env/unitycatalog.tar.gz"
+      "dependencies": "Unity Catalog 0.8.0: https://unitycatalog.io/docs/env/unitycatalog.tar.gz"
     }
   },
   "/docs/how-to/python-dataframes/": {
@@ -3423,7 +3423,7 @@
           ]
         }
       ],
-      "dependencies": "Unity Catalog 0.7.0 with simulated S3 and PostgreSQL: https://unitycatalog.io/docs/env/uc-aws.tar.gz"
+      "dependencies": "Unity Catalog 0.8.0 with simulated S3 and PostgreSQL: https://unitycatalog.io/docs/env/uc-aws.tar.gz"
     }
   },
   "/docs/how-to/iceberg-rest/": {
@@ -3611,7 +3611,7 @@
           ]
         }
       ],
-      "dependencies": "Unity Catalog 0.7.0 with simulated S3 and PostgreSQL: https://unitycatalog.io/docs/env/uc-aws.tar.gz"
+      "dependencies": "Unity Catalog 0.8.0 with simulated S3 and PostgreSQL: https://unitycatalog.io/docs/env/uc-aws.tar.gz"
     }
   },
   "/docs/how-to/java-client/": {
@@ -3726,7 +3726,7 @@
           ]
         }
       ],
-      "dependencies": "Unity Catalog 0.7.0: https://unitycatalog.io/docs/env/unitycatalog.tar.gz"
+      "dependencies": "Unity Catalog 0.8.0: https://unitycatalog.io/docs/env/unitycatalog.tar.gz"
     }
   },
   "/docs/how-to/run-server-with-java/": {
@@ -3932,7 +3932,7 @@
           ]
         }
       ],
-      "dependencies": "Unity Catalog 0.7.0 with simulated S3 and PostgreSQL: https://unitycatalog.io/docs/env/uc-aws.tar.gz"
+      "dependencies": "Unity Catalog 0.8.0 with simulated S3 and PostgreSQL: https://unitycatalog.io/docs/env/uc-aws.tar.gz"
     }
   },
   "/docs/how-to/configure-aws-storage/": {
@@ -4090,7 +4090,7 @@
           ]
         }
       ],
-      "dependencies": "Unity Catalog 0.7.0 with simulated S3 and PostgreSQL: https://unitycatalog.io/docs/env/uc-aws.tar.gz"
+      "dependencies": "Unity Catalog 0.8.0 with simulated S3 and PostgreSQL: https://unitycatalog.io/docs/env/uc-aws.tar.gz"
     }
   },
   "/docs/how-to/managed-storage-s3/": {
@@ -4258,7 +4258,7 @@
           ]
         }
       ],
-      "dependencies": "Unity Catalog 0.7.0 with simulated S3 and PostgreSQL: https://unitycatalog.io/docs/env/uc-aws.tar.gz"
+      "dependencies": "Unity Catalog 0.8.0 with simulated S3 and PostgreSQL: https://unitycatalog.io/docs/env/uc-aws.tar.gz"
     }
   },
   "/docs/explanation/delta-api/": {
@@ -5111,7 +5111,7 @@
     "alternates": [
       {
         "type": "application/yaml",
-        "href": "https://raw.githubusercontent.com/unitycatalog/unitycatalog/v0.7.0/api/all.yaml",
+        "href": "https://raw.githubusercontent.com/unitycatalog/unitycatalog/v0.8.0/api/all.yaml",
         "title": "OpenAPI"
       }
     ]
@@ -5167,7 +5167,7 @@
     "alternates": [
       {
         "type": "application/yaml",
-        "href": "https://raw.githubusercontent.com/unitycatalog/unitycatalog/v0.7.0/api/control.yaml",
+        "href": "https://raw.githubusercontent.com/unitycatalog/unitycatalog/v0.8.0/api/control.yaml",
         "title": "OpenAPI"
       }
     ]
@@ -5223,7 +5223,7 @@
     "alternates": [
       {
         "type": "application/yaml",
-        "href": "https://raw.githubusercontent.com/unitycatalog/unitycatalog/v0.7.0/api/delta.yaml",
+        "href": "https://raw.githubusercontent.com/unitycatalog/unitycatalog/v0.8.0/api/delta.yaml",
         "title": "OpenAPI"
       }
     ]
@@ -5335,7 +5335,7 @@
     "alternates": [
       {
         "type": "application/yaml",
-        "href": "https://raw.githubusercontent.com/unitycatalog/unitycatalog/v0.7.0/api/all.yaml",
+        "href": "https://raw.githubusercontent.com/unitycatalog/unitycatalog/v0.8.0/api/all.yaml",
         "title": "OpenAPI"
       }
     ]

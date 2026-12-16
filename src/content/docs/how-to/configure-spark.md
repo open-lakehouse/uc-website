@@ -15,7 +15,7 @@ catalog-managed tables through the server's Delta API.
 
 :::prerequisites
 - [Docker](https://docs.docker.com/get-started/get-docker/) with Compose v2, for the local environment.
-- Unity Catalog 0.7.0, running: [Run a local Unity Catalog server](/docs/how-to/run-local-server/).
+- Unity Catalog 0.8.0, running: [Run a local Unity Catalog server](/docs/how-to/run-local-server/).
 - [uv](https://docs.astral.sh/uv/getting-started/installation/).
 - [Java 17](https://adoptium.net/temurin/releases/?version=17).
 :::
@@ -27,9 +27,9 @@ Spark version, and it needs a Delta Spark build for the same Spark version:
 
 | Spark                                                                                                | Unity Catalog connector                             | Delta Spark                           |
 | ---------------------------------------------------------------------------------------------------- | --------------------------------------------------- | ------------------------------------- |
-| 4.1 (tested here: PySpark 4.1.0)                                                                     | `io.unitycatalog:unitycatalog-spark_4.1_2.13:0.7.0` | `io.delta:delta-spark_4.1_2.13:4.3.1` |
-| 4.0                                                                                                  | `io.unitycatalog:unitycatalog-spark_4.0_2.13:0.7.0` | `io.delta:delta-spark_4.0_2.13:4.3.1` |
-| 4.2 (tested here: PySpark 4.2.0, in [Working with metric views](/docs/tutorials/first-metric-view/)) | `io.unitycatalog:unitycatalog-spark_4.2_2.13:0.7.0` | `io.delta:delta-spark_4.2_2.13:4.4.1` |
+| 4.1 (tested here: PySpark 4.1.0)                                                                     | `io.unitycatalog:unitycatalog-spark_4.1_2.13:0.8.0` | `io.delta:delta-spark_4.1_2.13:4.4.1` |
+| 4.0                                                                                                  | `io.unitycatalog:unitycatalog-spark_4.0_2.13:0.8.0` | `io.delta:delta-spark_4.0_2.13:4.4.1` |
+| 4.2 (tested here: PySpark 4.2.0, in [Working with metric views](/docs/tutorials/first-metric-view/)) | `io.unitycatalog:unitycatalog-spark_4.2_2.13:0.8.0` | `io.delta:delta-spark_4.2_2.13:4.4.1` |
 
 With a Delta Spark release older than 4.3.0, the connector quietly skips the
 Delta API, and catalog-managed tables don't work.
@@ -60,8 +60,8 @@ The Spark name is your choice. Using the Unity Catalog catalog's own name, here
 ```python title="spark_session.py" script="/docs/how-to/configure-spark/snippets/spark_session.py"
 from pyspark.sql import SparkSession
 
-UC_SPARK = "io.unitycatalog:unitycatalog-spark_4.1_2.13:0.7.0"
-DELTA_SPARK = "io.delta:delta-spark_4.1_2.13:4.3.1"
+UC_SPARK = "io.unitycatalog:unitycatalog-spark_4.1_2.13:0.8.0"
+DELTA_SPARK = "io.delta:delta-spark_4.1_2.13:4.4.1"
 
 spark = (
     SparkSession.builder.appName("uc-spark")
@@ -151,9 +151,9 @@ what each credential may access, see
 [Credential vending](/docs/explanation/credential-vending/).
 
 Option names and defaults come from the connector source,
-[`OptionsUtil.java`](https://github.com/unitycatalog/unitycatalog/blob/v0.7.0/connectors/spark/src/main/java/io/unitycatalog/spark/utils/OptionsUtil.java)
+[`OptionsUtil.java`](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/connectors/spark/src/main/java/io/unitycatalog/spark/utils/OptionsUtil.java)
 and
-[`AuthConfigs.java`](https://github.com/unitycatalog/unitycatalog/blob/v0.7.0/clients/java/src/main/java/io/unitycatalog/client/auth/AuthConfigs.java).
+[`AuthConfigs.java`](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/clients/java/src/main/java/io/unitycatalog/client/auth/AuthConfigs.java).
 
 ## Next steps
 

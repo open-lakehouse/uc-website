@@ -17,7 +17,7 @@ notebook.
 
 :::prerequisites
 - [Docker](https://docs.docker.com/get-started/get-docker/) with Compose v2, for the local environment.
-- Unity Catalog 0.7.0 with simulated S3 and PostgreSQL, running: [Run a local Unity Catalog server](/docs/how-to/run-local-server/#start-the-server-with-simulated-s3).
+- Unity Catalog 0.8.0 with simulated S3 and PostgreSQL, running: [Run a local Unity Catalog server](/docs/how-to/run-local-server/#start-the-server-with-simulated-s3).
 - [uv](https://docs.astral.sh/uv/getting-started/installation/).
 - A volume that you can read. The examples use
   `analytics.ops.files`, which holds `reports/2026-10.csv`.
@@ -28,7 +28,7 @@ notebook.
 Start marimo with the SDK and obstore:
 
 ```bash
-uv run --with unitycatalog-client==0.7.0 --with obstore==0.11.1 --with marimo==0.25.1 marimo edit notebook.py
+uv run --with unitycatalog-client==0.8.0 --with obstore==0.11.1 --with marimo==0.25.1 marimo edit notebook.py
 ```
 
 In the first cell, import the clients and point the configuration at your

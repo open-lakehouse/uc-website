@@ -14,7 +14,7 @@ companions:
     requires-python: ">=3.11"
     services: ["unitycatalog"]
 environment:
-  title: "Unity Catalog 0.7.0"
+  title: "Unity Catalog 0.8.0"
   dir: "uc-docs-env/unitycatalog"
   start: ["curl -fsSL https://unitycatalog.io/docs/env/unitycatalog.tar.gz | tar -xz", "cd uc-docs-env/unitycatalog && docker compose up -d --wait", "export UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog"]
   stop: "docker compose down"
@@ -26,7 +26,7 @@ environment:
 
 CI-tested scripts that run this page's examples end to end. A script that exits 0 has passed its checks.
 
-They need Unity Catalog 0.7.0 running. To start it (also `environment` in this file's frontmatter):
+They need Unity Catalog 0.8.0 running. To start it (also `environment` in this file's frontmatter):
 
 ```bash
 curl -fsSL https://unitycatalog.io/docs/env/unitycatalog.tar.gz | tar -xz
@@ -49,7 +49,7 @@ Allow about fifteen minutes.
 
 ## Step 1 — Start the environment
 
-Download the docs' environment and start Unity Catalog 0.7.0. Already running it? Skip this.
+Download the docs' environment and start Unity Catalog 0.8.0. Already running it? Skip this.
 
 ```bash
 curl -fsSL https://unitycatalog.io/docs/env/unitycatalog.tar.gz | tar -xz
@@ -57,12 +57,12 @@ cd uc-docs-env/unitycatalog && docker compose up -d --wait
 export UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog
 ```
 
-The services Unity Catalog 0.7.0 runs and how clients reach them
+The services Unity Catalog 0.8.0 runs and how clients reach them
 
 ```mermaid
 flowchart LR
     n0(["<b>Clients</b>"]):::clients
-    n1["<b>Unity Catalog</b><br/>data catalog"]:::component
+    n1["<b>Unity Catalog (OSS)</b><br/>data catalog"]:::component
     n0 -->|":8080"| n1
     classDef clients fill:#f1f5f9,stroke:#64748b
     classDef gateway fill:#ede9fe,stroke:#7c3aed
@@ -79,7 +79,7 @@ Spark on your machine writes the table's files under the server's [shared folder
 Open a Python session with PySpark and the Unity Catalog client, from a terminal where `UC_DOCS_ROOT` is set the same way as for the server:
 
 ```bash
-uv run --with pyspark==4.1.0 --with unitycatalog-client==0.7.0 python
+uv run --with pyspark==4.1.0 --with unitycatalog-client==0.8.0 python
 ```
 
 Enter each of the following snippets in it, in order, starting with the imports:
@@ -130,8 +130,8 @@ spark = (
     SparkSession.builder.appName("managed-orders")
     .config(
         "spark.jars.packages",
-        "io.unitycatalog:unitycatalog-spark_4.1_2.13:0.7.0,"
-        "io.delta:delta-spark_4.1_2.13:4.3.1",
+        "io.unitycatalog:unitycatalog-spark_4.1_2.13:0.8.0,"
+        "io.delta:delta-spark_4.1_2.13:4.4.1",
     )
     .config("spark.sql.extensions", "io.delta.sql.DeltaSparkSessionExtension")
     .config(
