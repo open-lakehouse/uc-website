@@ -29,17 +29,12 @@ Start Python with the LangChain integration, LangGraph, MLflow, and the
 MLflow chat model for LangChain:
 
 ```bash
-EXECUTOR_MAX_MEMORY_LIMIT=4096 uv run --python 3.12 --with unitycatalog-langchain==0.4.0 --with langgraph-prebuilt==1.0.8 --with mlflow==3.17.0 --with langchain-community==0.4.1 python -m asyncio
+uv run --python 3.12 --with unitycatalog-langchain==0.8.0 --with langgraph-prebuilt==1.0.8 --with mlflow==3.17.0 --with langchain-community==0.4.1 python -m asyncio
 ```
 
 Use Python 3.12, or 3.13.3 or later. On 3.13.0 to 3.13.2, a function that
-raises loses its traceback: the tool returns the generic "no output was
-produced" notice under `error` instead.
-
-The function sandbox caps each call's virtual memory at
-`EXECUTOR_MAX_MEMORY_LIMIT` megabytes (100 by default), a limit that applies
-only on Linux. The command sets it to 4096, the value this page's scripts run
-with.
+raises loses its traceback: the tool's `error` holds only the sandbox's exit
+code instead.
 
 Create the function client:
 
@@ -131,19 +126,17 @@ for func in (order_total, shipping_cost):
 ```
 
 :::note
-A model sends its arguments as JSON. On the agent path this page uses (see
-[Give the tools to an agent](#give-the-tools-to-an-agent)), each parameter type
-reaches the function like this:
+A model sends its arguments as JSON. Through a tool, with `invoke` or
+`ainvoke`, each parameter type reaches the function like this:
 
-| Type                                 | What the function gets                                                                                                                           |
-| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `STRING`, `INT`, `BIGINT`, `BOOLEAN` | The value.                                                                                                                                       |
-| `DOUBLE`                             | The value. An integer is converted.                                                                                                              |
-| `DECIMAL`                            | A `Decimal` when the model sends a string such as `"1.25"`. A JSON number fails.                                                                 |
-| `TIMESTAMP`                          | The string the model sent, not a `datetime`.                                                                                                     |
-| `BINARY`                             | The bytes of the text, without base64 decoding.                                                                                                  |
-| `DATE`, `INTERVAL`, `STRUCT`         | Nothing: the call fails with `ValueError: Parameter <name> should be of type ColumnTypeName.DATE …` (or the type in question).                   |
-| `ARRAY`, `MAP`                       | The value on the first call. Every later call on the same client returns `TypeError: unhashable type: 'list'` (or `'dict'`) as the tool's error. |
+| Type                                                           | What the function gets                                                                                   |
+| -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `STRING`, `INT`, `BIGINT`, `BOOLEAN`, `ARRAY`, `MAP`, `STRUCT` | The value.                                                                                               |
+| `DOUBLE`                                                       | The value. An integer is converted.                                                                      |
+| `DECIMAL`                                                      | A `Decimal`, from a JSON number or a string such as `"1.25"`.                                            |
+| `DATE`, `TIMESTAMP`                                            | A `date` or a `datetime`, from an ISO string.                                                            |
+| `BINARY`                                                       | The bytes, base64-decoded from the string the model sent.                                                |
+| `INTERVAL`                                                     | Nothing: the call fails with `ValueError: Parameter <name> should be of type ColumnTypeName.INTERVAL …`. |
 
 A `BOOLEAN` parameter with a default registers the default as text, `"False"`
 or `"True"`, so a tool call that leaves the argument out fails: the tool
@@ -225,10 +218,7 @@ print(json.loads(output)["value"])  # 53.97
 ```
 
 The tool's schema converts an integer for a `DOUBLE` parameter, so the tool
-accepts `20` for `unit_price`, which a direct client call rejects. A direct
-`invoke` also turns every argument into JSON text (`default=str`) before the
-client checks its type. So `DATE`, `DECIMAL`, `BINARY`, `INTERVAL`, and
-`STRUCT` arguments fail here, even the ones the agent path accepts.
+accepts `20` for `unit_price`.
 
 When the function raises, the call doesn't. It returns the traceback under
 `error`, which is what the agent sees:
@@ -253,47 +243,14 @@ except ValidationError as exc:
     print(exc)  # quantity: Input should be a valid integer ...
 ```
 
-A function that returns a falsy value, such as `0`, `False`, `""`, `None`, `[]`,
-or `{}`, returns a notice instead of the value:
-
-```python title="tools.py" script="/docs/how-to/langchain-tools/snippets/tools.py"
-output = order_tool.invoke({"quantity": 0, "unit_price": 19.99})
-print(json.loads(output)["value"])
-# The function execution has completed, but no output was produced. ...
-```
-
-When the model needs to see a zero or an empty result, return a value that
-isn't falsy, such as a string or a non-empty map.
+A function that returns `None` returns a notice that begins
+`The function execution has completed, but no output was produced` under
+`value`. Other falsy values, such as `0` or `[]`, come back as themselves.
 
 ## Give the tools to an agent
 
-LangChain's `create_agent` accepts the tools, but with the Unity Catalog
-function client they need an async adapter first.
-
-### Workaround: run the tools on the session's event loop
-
-As built, `toolkit.tools` fail inside an agent. Running the agent with `invoke`
-fails with `RuntimeError: … attached to a different loop`, and with `ainvoke`
-it fails with `RuntimeError: Timeout context manager should be used inside a
-task`. LangGraph runs the tools' synchronous functions in worker threads, and
-the client's connection belongs to the session's event loop.
-
-As a workaround, give each tool an asynchronous function that calls the client
-on the session's loop:
-
-```python title="tools.py" script="/docs/how-to/langchain-tools/snippets/tools.py"
-def run_on_this_loop(tool):
-    async def run(**arguments):
-        result = await client.execute_function_async(
-            tool.uc_function_name, parameters=arguments
-        )
-        return result.to_json()
-
-    tool.coroutine = run
-    return tool
-
-agent_tools = [run_on_this_loop(tool) for tool in tools]
-```
+LangChain's `create_agent` takes `toolkit.tools` as they are, with `invoke`
+or `ainvoke`.
 
 ### Run the agent
 
@@ -301,12 +258,12 @@ The agent needs a chat model in `model`. Set it first: point it at a gateway
 endpoint as in
 [Route the model through the MLflow AI Gateway](#route-the-model-through-the-mlflow-ai-gateway),
 or assign any LangChain chat model that supports tool calling. Then create the
-agent with the adapted tools and ask it a question:
+agent with the tools and ask it a question:
 
 ```python title="tools.py" script="/docs/how-to/langchain-tools/snippets/tools.py"
 from langchain.agents import create_agent
 
-agent = create_agent(model, tools=agent_tools)
+agent = create_agent(model, tools=tools)
 result = await agent.ainvoke(
     {
         "messages": [

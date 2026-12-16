@@ -180,7 +180,7 @@ curl -s -X POST "$UC/temporary-volume-credentials" \
 
 The `url` is the volume's storage location. For a managed volume, the server chose it under the schema's or catalog's storage root.
 
-**Required privileges:** `USE CATALOG` and `USE SCHEMA` on the parents, plus `READ VOLUME` to read. Writing needs ownership of the volume ([source](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/server/src/main/java/io/unitycatalog/server/service/TemporaryVolumeCredentialsService.java#L36-L43)).
+**Required privileges:** `USE CATALOG` and `USE SCHEMA` on the parents, plus `READ VOLUME` to read, and `READ VOLUME` and `WRITE VOLUME` to write, or ownership of the volume ([source](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/server/src/main/java/io/unitycatalog/server/auth/AuthorizeExpressions.java#L286-L297)).
 
 ## Get credentials for a model version
 
@@ -217,7 +217,7 @@ curl -s -X POST "$UC/temporary-model-version-credentials" \
 `READ_WRITE_MODEL_VERSION` works only while the version is `PENDING_REGISTRATION`, so a client can upload its files. Once the version is finalized, the server refuses with `Cannot request read/write credentials on a
 model version that has been finalized`. MLflow makes both requests for you when it registers and loads a model (see [Manage models](https://unitycatalog.io/docs/how-to/manage-models/)).
 
-**Required privileges:** `USE CATALOG` and `USE SCHEMA` on the parents, plus `EXECUTE` on the registered model to read. Writing needs ownership of the model ([source](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/server/src/main/java/io/unitycatalog/server/service/TemporaryModelVersionCredentialsService.java#L40-L47)).
+**Required privileges:** `USE CATALOG` and `USE SCHEMA` on the parents, plus `EXECUTE` on the registered model to read, and `CREATE MODEL VERSION` on it to write, or ownership of the model ([source](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/server/src/main/java/io/unitycatalog/server/service/TemporaryModelVersionCredentialsService.java#L40-L47)).
 
 ## Get credentials for a path
 

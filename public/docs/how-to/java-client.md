@@ -175,7 +175,7 @@ System.out.println(found.getStorageLocation());
 found.getColumns().forEach(c -> System.out.println(c.getName() + " " + c.getTypeText()));
 ```
 
-The two `false` arguments of `getTable` are `readStreamingTableAsManaged` and `readMaterializedViewAsManaged`. The last argument of each get and list method is `includeBrowse`; `null` leaves it to the server.
+The two `false` arguments of `getTable` are `readStreamingTableAsManaged` and `readMaterializedViewAsManaged`. The last argument of each get and list method is `includeBrowse`. `true` also returns objects you can only discover through `BROWSE`, marked `browse_only` and without their storage details. `null` leaves the parameter out, and the server takes `false`.
 
 ## Handle errors
 

@@ -1,6 +1,6 @@
 # /// script
 # requires-python = "==3.12.*"
-# dependencies = ["unitycatalog-ai==0.4.0", "marimo==0.25.1"]
+# dependencies = ["unitycatalog-ai==0.8.0", "marimo==0.25.1"]
 # ///
 """Call a catalog function from notebook cells: a marimo notebook.
 
@@ -63,7 +63,15 @@ def _(client):
 @app.cell
 async def _(client, result, sync_result):
     await client.close_async()
-    closed = client.uc.api_client.rest_client.pool_manager.closed
+    try:
+        await client.execute_function_async(
+            "tools.pricing.order_total",
+            parameters={"quantity": 3, "unit_price": 19.99, "discount_pct": 10.0},
+        )
+    except RuntimeError as exc:
+        closed = str(exc) == "Session is closed"
+    else:
+        closed = False
     return (closed,)
 
 if __name__ == "__main__":

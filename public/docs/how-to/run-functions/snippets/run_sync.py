@@ -2,7 +2,7 @@
 # # 3.12, matching the page's session command: on 3.13.0-3.13.2 the sandbox
 # # loses tracebacks (see H13's error_py313.py).
 # requires-python = "==3.12.*"
-# dependencies = ["unitycatalog-ai==0.4.0"]
+# dependencies = ["unitycatalog-ai==0.8.0"]
 # ///
 """Call a catalog function from a plain, synchronous Python script.
 
@@ -54,11 +54,8 @@ def main() -> None:
     print(result.value)  # 53.97
     assert result.error is None and result.value == 53.97, result
 
-    # Repeated sync calls on one client keep working: importing the client
-    # applies nest_asyncio, whose asyncio.run reuses the thread's loop, the
-    # one the connection was opened on.
-
-    assert asyncio.run.__module__ == "nest_asyncio", asyncio.run.__module__
+    # Repeated sync calls on one client keep working: the client sends every
+    # request from an event loop of its own, on a background thread.
     for _ in range(3):
         again = client.execute_function("tools.pricing.order_total", parameters=CALL)
         assert again.value == 53.97, again
@@ -66,34 +63,31 @@ def main() -> None:
         "tools.pricing.order_total"
     )
 
-    session = client.uc.api_client.rest_client.pool_manager
-    asyncio.run(client.close_async())
-    assert session.closed
+    client.close()
+    _assert_closed(client)
 
-    # close(), the context manager, and the atexit hook the client registers
-    # don't close the connection: close() sets the closed flag, then calls
-    # close_async(), which returns early because the flag is set.
-    other = asyncio.run(_connect_to(URL))
-    other_session = other.uc.api_client.rest_client.pool_manager
-    other.close()
-    assert not other_session.closed, "close() unexpectedly closed the session"
-    asyncio.run(other.close_async())
-    assert not other_session.closed, "close_async() after close() closed it"
-    asyncio.run(other.uc.api_client.close())
-    assert other_session.closed
+    # The context manager closes it too, and so does close_async().
     with asyncio.run(_connect_to(URL)) as ctx_client:
-        ctx_session = ctx_client.uc.api_client.rest_client.pool_manager
         assert (
             ctx_client.execute_function(
                 "tools.pricing.order_total", parameters=CALL
             ).value
             == 53.97
         )
-    assert not ctx_session.closed, "__exit__ unexpectedly closed the session"
-    asyncio.run(ctx_client.uc.api_client.close())
-    assert ctx_session.closed
+    _assert_closed(ctx_client)
+    other = asyncio.run(_connect_to(URL))
+    asyncio.run(other.close_async())
+    _assert_closed(other)
 
     _with_api("drop_all")
+
+def _assert_closed(client) -> None:
+    try:
+        client.execute_function("tools.pricing.order_total", parameters=CALL)
+    except RuntimeError as exc:
+        assert str(exc) == "Session is closed", exc
+    else:
+        raise AssertionError("a closed client should refuse calls")
 
 def _with_api(step: str) -> None:
     """Run one of seed.py's steps on a connection of its own."""

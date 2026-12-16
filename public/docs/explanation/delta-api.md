@@ -195,7 +195,7 @@ The rule falls on the client. The specification doesn't require the server to in
 
 > **Warning**
 >
-> The server accepts a log-represented change with no commit. A `set-properties` that turns `delta.enableDeletionVectors` off on a managed table succeeds without a new version, and the Delta log keeps the old value. The specification calls such a request a client error. Don't rely on the server to catch it: send log-represented changes only with the `add-commit` that writes them.
+> The server accepts a log-represented change with no commit. It rejects a change to a property it requires, such as `delta.enableDeletionVectors`, but a `set-properties` that sets any other property, such as `sales.tier`, on a managed table succeeds without a new version, and the Delta log doesn't get the property. The specification calls such a request a client error. Don't rely on the server to catch it: send log-represented changes only with the `add-commit` that writes them.
 
 An external table has no `add-commit`, because the catalog doesn't accept its commits. Its sync is metadata-only: the client sends what it reads from the Delta log to the catalog's record, as in [Sync the catalog's record](https://unitycatalog.io/docs/how-to/change-table-schema/#sync-the-catalogs-record).
 

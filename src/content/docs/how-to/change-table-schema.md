@@ -331,11 +331,12 @@ The server requires these values when it creates a managed table, as the guide
 - `delta.checkpoint.writeStatsAsStruct = true`
 - `delta.checkpoint.writeStatsAsJson = true`
 
-After the create, only the in-commit timestamp property is protected: Delta rejects a
-change to it with
+They stay fixed after the create. Delta rejects a change to the in-commit
+timestamp property with
 `[DELTA_CANNOT_MODIFY_CATALOG_MANAGED_DEPENDENCIES] Cannot override or unset in-commit timestamp table properties because this table is catalog-managed.`
-Spark commits a change to any of the other four, and the catalog records it.
-Leave all five as they are.
+The server rejects a commit that changes any of the other four, for example
+`MANAGED table required property 'delta.enableDeletionVectors' must be 'true'`,
+and the table keeps its value.
 :::
 
 ## Check what the catalog records
@@ -616,11 +617,11 @@ You can also drop the table from the catalog and register it again, as in
 With authorization enabled, each task needs these privileges. Owners have all
 of them.
 
-| Task                                                  | Privileges                                                                                                                                                                    |
-| ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Change a table's columns, comment, or properties      | Owner of the table, or of its schema or catalog                                                                                                                               |
-| Rename a table by copying it                          | `USE CATALOG` on the catalog, `USE SCHEMA` and `CREATE TABLE` on the schema, `SELECT` on the old table, and ownership of the old table, its schema, or its catalog to drop it |
-| Sync an external table's record through the Delta API | Not checked: the examples run without authorization                                                                                                                           |
+| Task                                                  | Privileges                                                                                                                                                                                   |
+| ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Change a table's columns, comment, or properties      | Owner of the table, or of its schema or catalog                                                                                                                                              |
+| Rename a table by copying it                          | `USE CATALOG` on the catalog, `USE SCHEMA` and `CREATE TABLE` on the schema, `SELECT` on the old table, and ownership of or `MANAGE` on the old table, its schema, or its catalog to drop it |
+| Sync an external table's record through the Delta API | Not checked: the examples run without authorization                                                                                                                                          |
 
 See [Ownership and privileges](/docs/explanation/uc-basics/#ownership-and-privileges).
 

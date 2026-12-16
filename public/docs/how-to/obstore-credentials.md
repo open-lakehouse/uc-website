@@ -224,7 +224,7 @@ data = bytes(await result.bytes_async())
 print(data.decode())
 ```
 
-**Required privileges:** `USE CATALOG` and `USE SCHEMA` on the parents, plus `READ VOLUME` to read. Writing needs ownership of the volume. For the other objects, see [Request temporary storage credentials](https://unitycatalog.io/docs/how-to/temporary-credentials/).
+**Required privileges:** `USE CATALOG` and `USE SCHEMA` on the parents, plus `READ VOLUME` to read, and `READ VOLUME` and `WRITE VOLUME` to write, or ownership of the volume. For the other objects, see [Request temporary storage credentials](https://unitycatalog.io/docs/how-to/temporary-credentials/).
 
 A volume or table on `file://` storage gets no keys from the server, so the provider has nothing to return. Open its URL with obstore's `from_url` and no credentials instead, as [Read files from a volume](https://unitycatalog.io/docs/tutorials/read-volume-files/) does.
 

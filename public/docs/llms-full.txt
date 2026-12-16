@@ -202,7 +202,7 @@ You see rows with `order_id`, `customer`, and `amount` columns.
 
 > **Note**
 >
-> `uc table write` exists for trying things out: it writes randomly generated rows that match the table's columns, so your values differ from anyone else's. Real applications write through an engine such as Spark or a Delta library.
+> `uc table write` exists for trying things out: it writes randomly generated rows that match the table's columns, so your values differ from anyone else's. It writes `BYTE`, `SHORT`, `INT`, `LONG`, `FLOAT`, `DOUBLE`, and `STRING` columns, and fails on a table with any other column type. Real applications write through an engine such as Spark or a Delta library.
 
 ## Step 8 — Clean up
 
@@ -1333,7 +1333,7 @@ Create an empty folder and, in it, open a Python session with `unitycatalog-ai`,
 
 ```bash
 mkdir first-function && cd first-function
-EXECUTOR_MAX_MEMORY_LIMIT=4096 uv run --python 3.12 --with unitycatalog-ai==0.4.0 python -m asyncio
+uv run --python 3.12 --with unitycatalog-ai==0.8.0 python -m asyncio
 ```
 
 Use Python 3.12, the version this page's scripts run on. Enter each of the following snippets in the session, in order.
@@ -1341,10 +1341,6 @@ Use Python 3.12, the version this page's scripts run on. Enter each of the follo
 > **Note**
 >
 > `python -m asyncio` is a Python shell that accepts `await` at the top level, which the asynchronous client needs.
-
-> **Note**
->
-> The function sandbox caps each call's virtual memory at `EXECUTOR_MAX_MEMORY_LIMIT` megabytes (100 by default), a limit that applies only on Linux. The command above sets it to 4096, the value this tutorial's script runs with.
 
 ## Step 3 — Connect to the server
 
@@ -1487,7 +1483,7 @@ The first call returns `53.97`, and the second `59.97`.
 
 ## Step 9 — Pass the right types
 
-The client checks every argument against the stored parameter types before it runs anything. `20` is an `int`, but `unit_price` is a `DOUBLE`:
+The client checks every argument against the stored parameter types before it runs anything. `"20"` is a `str`, but `unit_price` is a `DOUBLE`:
 
 `first_function.py`
 
@@ -1495,13 +1491,13 @@ The client checks every argument against the stored parameter types before it ru
 try:
     await client.execute_function_async(
         "tools.pricing.order_total",
-        parameters={"quantity": 3, "unit_price": 20},
+        parameters={"quantity": 3, "unit_price": "20"},
     )
 except ValueError as exc:
     print(exc)  # ... unit_price should be of type ... DOUBLE ...
 ```
 
-The call raises `ValueError` and doesn't run the function. Pass `20.0` instead.
+The call raises `ValueError` and doesn't run the function. Pass `20.0`, or `20`: an `int` is accepted for a `DOUBLE`.
 
 ## Step 10 — List and clean up
 
@@ -1834,8 +1830,8 @@ export MLFLOW_CRYPTO_KEK_PASSPHRASE="${MLFLOW_CRYPTO_KEK_PASSPHRASE:-$(openssl r
 export UC_SERVER_CREDENTIAL_ENCRYPTION_KEY="${UC_SERVER_CREDENTIAL_ENCRYPTION_KEY:-$(openssl rand -base64 32)}"
 cd uc-docs-env/uc-mlflow && docker compose up -d --wait
 export AWS_ALLOW_HTTP=true
-export AWS_ENDPOINT_URL=http://localhost:9000
-export AWS_ENDPOINT_URL_S3=http://localhost:9000
+export AWS_ENDPOINT_URL=http://s3.uc-docs.localhost:9000
+export AWS_ENDPOINT_URL_S3=http://s3.uc-docs.localhost:9000
 export AWS_REGION=us-east-1
 export MLFLOW_AI_GATEWAY_URL=http://localhost:8080/ai-gateway
 export MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD=false
@@ -1846,7 +1842,7 @@ export UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog
 ```
 
 - [`hello_mlflow.py`](https://unitycatalog.io/docs/tutorials/register-model-mlflow/snippets/hello_mlflow.py) (Python): Train a small model, log it to MLflow, register it in Unity Catalog, load it back.
-  - run: `AWS_ALLOW_HTTP=true AWS_ENDPOINT_URL=http://localhost:9000 AWS_ENDPOINT_URL_S3=http://localhost:9000 AWS_REGION=us-east-1 MLFLOW_AI_GATEWAY_URL=http://localhost:8080/ai-gateway MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD=false MLFLOW_ENABLE_PROXY_MULTIPART_UPLOAD=false MLFLOW_REGISTRY_URI=uc:http://localhost:8080 MLFLOW_TRACKING_URI=http://localhost:8080 UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog uv run https://unitycatalog.io/docs/tutorials/register-model-mlflow/snippets/hello_mlflow.py`
+  - run: `AWS_ALLOW_HTTP=true AWS_ENDPOINT_URL=http://s3.uc-docs.localhost:9000 AWS_ENDPOINT_URL_S3=http://s3.uc-docs.localhost:9000 AWS_REGION=us-east-1 MLFLOW_AI_GATEWAY_URL=http://localhost:8080/ai-gateway MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD=false MLFLOW_ENABLE_PROXY_MULTIPART_UPLOAD=false MLFLOW_REGISTRY_URI=uc:http://localhost:8080 MLFLOW_TRACKING_URI=http://localhost:8080 UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog uv run https://unitycatalog.io/docs/tutorials/register-model-mlflow/snippets/hello_mlflow.py`
 
 Two services share the work in this tutorial. MLflow keeps the run and the model you log in it. Unity Catalog keeps the [registered model](https://unitycatalog.io/docs/explanation/models-and-mlflow/ "A governed ML model.") and its versions, under a three-part name like a table.
 
@@ -1865,8 +1861,8 @@ export MLFLOW_CRYPTO_KEK_PASSPHRASE="${MLFLOW_CRYPTO_KEK_PASSPHRASE:-$(openssl r
 export UC_SERVER_CREDENTIAL_ENCRYPTION_KEY="${UC_SERVER_CREDENTIAL_ENCRYPTION_KEY:-$(openssl rand -base64 32)}"
 cd uc-docs-env/uc-mlflow && docker compose up -d --wait
 export AWS_ALLOW_HTTP=true
-export AWS_ENDPOINT_URL=http://localhost:9000
-export AWS_ENDPOINT_URL_S3=http://localhost:9000
+export AWS_ENDPOINT_URL=http://s3.uc-docs.localhost:9000
+export AWS_ENDPOINT_URL_S3=http://s3.uc-docs.localhost:9000
 export AWS_REGION=us-east-1
 export MLFLOW_AI_GATEWAY_URL=http://localhost:8080/ai-gateway
 export MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD=false
@@ -1933,7 +1929,7 @@ import os
 
 import mlflow
 
-os.environ["AWS_ENDPOINT_URL_S3"] = "http://localhost:9000"
+os.environ["AWS_ENDPOINT_URL_S3"] = "http://s3.uc-docs.localhost:9000"
 os.environ["MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD"] = "false"
 os.environ["MLFLOW_ENABLE_PROXY_MULTIPART_UPLOAD"] = "false"
 mlflow.set_tracking_uri("http://localhost:8080")
@@ -2232,7 +2228,9 @@ uc catalog list --output jsonPretty
 uc catalog get --name retail --output jsonPretty
 ```
 
-**Required privileges:** to get a catalog, you need `USE_CATALOG` on it or ownership of it (or of the metastore). A list returns only the catalogs you could get.
+A `list` command returns every result, requesting as many pages from the server as it takes. `--max_results` caps the total, and `0` means no cap. `--page_token` starts at the page a `next_page_token` from the REST API points to. `uc user list` pages with `--start_index` and `--count` instead.
+
+**Required privileges:** to get a catalog, you need `USE_CATALOG` or `MANAGE` on it, or ownership of it (or of the metastore). A list returns only the catalogs you could get.
 
 ## Update a catalog
 
@@ -2267,7 +2265,7 @@ uc catalog update --name retail \
 >
 > `properties` replaces the whole map, so include every key you want to keep. Updating only the comment leaves the properties unchanged.
 
-**Required privileges:** ownership of the catalog.
+**Required privileges:** ownership of or `MANAGE` on the catalog. A rename also needs ownership of the catalog, or `CREATE_CATALOG` on the metastore.
 
 ## Create a schema
 
@@ -2321,7 +2319,7 @@ uc schema list --catalog retail --output jsonPretty
 uc schema get --full_name retail.staging --output jsonPretty
 ```
 
-**Required privileges:** `USE_CATALOG` on the catalog and `USE_SCHEMA` on the schema, or ownership of the schema, catalog, or metastore.
+**Required privileges:** `USE_CATALOG` on the catalog and `USE_SCHEMA` on the schema, or ownership of the catalog or metastore, or `MANAGE` on the catalog. Ownership of or `MANAGE` on the schema stands in for `USE_SCHEMA`.
 
 ## Update or rename a schema
 
@@ -2347,11 +2345,7 @@ print(renamed.full_name)  # retail.sales
 uc schema update --full_name retail.staging --new_name sales --comment "Cleaned order data"
 ```
 
-**Required privileges:** ownership of the schema or the metastore.
-
-> **Caution**
->
-> The server also allows schema updates, renames included, for any principal with `USE_CATALOG` and `USE_SCHEMA`. Grant those privileges with that in mind.
+**Required privileges:** ownership of or `MANAGE` on the catalog, or `USE_CATALOG` plus ownership of or `MANAGE` on the schema. A rename also needs `USE_CATALOG` plus ownership of the schema, or the privileges to create a schema in the catalog.
 
 ## Delete a schema or catalog
 
@@ -2420,7 +2414,7 @@ uc catalog delete --name retail --force true
 >
 > A forced delete removes every schema, table, volume, function, and model in the catalog, and it can't be undone. The server also deletes the directories of managed tables and volumes, after `server.storage-cleanup.initial-delay` (7 days by default). External tables and volumes lose only their metadata, and their files stay where they are.
 
-**Required privileges:** to delete a catalog, you need ownership of the catalog or the metastore. To delete a schema, you need ownership of the schema plus `USE_CATALOG`, or ownership of the catalog or metastore.
+**Required privileges:** to delete a catalog, you need ownership of the catalog or the metastore, or `MANAGE` on the catalog. To delete a schema, you need ownership of or `MANAGE` on the schema plus `USE_CATALOG`, or ownership of or `MANAGE` on the catalog.
 
 ## Next steps
 
@@ -2562,7 +2556,7 @@ def columns_from_delta(location: str) -> list[ColumnInfo]:
 
 **CLI**
 
-The CLI takes the columns as one `"name TYPE, ..."` string and builds the column metadata itself. Supported types: `BOOLEAN`, `BYTE`, `SHORT`, `INT`, `LONG`, `FLOAT`, `DOUBLE`, `DATE`, `TIMESTAMP`, `TIMESTAMP_NTZ`, `STRING`, `BINARY`, and `DECIMAL`.
+The CLI takes the columns as one `"name TYPE, ..."` string and builds the column metadata itself. Supported types: `BOOLEAN`, `BYTE`, `SHORT`, `INT`, `LONG`, `FLOAT`, `DOUBLE`, `DATE`, `TIMESTAMP`, `TIMESTAMP_NTZ`, `STRING`, `BINARY`, `DECIMAL(p,s)` (a bare `DECIMAL` is `DECIMAL(10,0)`), `GEOMETRY`, and `GEOGRAPHY`. The spatial types take an optional coordinate reference system, and `GEOGRAPHY` an edge algorithm, such as `location GEOMETRY(OGC:CRS84), area GEOGRAPHY(OGC:CRS84, spherical)`; without them they default to `OGC:CRS84` and `spherical`.
 
 ## Register the table
 
@@ -2634,7 +2628,7 @@ uc table get --full_name retail.sales.orders --output jsonPretty
 uc table list --catalog retail --schema sales --output jsonPretty
 ```
 
-**Required privileges:** `SELECT`, `MODIFY`, or ownership on the table, plus `USE_SCHEMA` and `USE_CATALOG`. Owners of the schema (with `USE_CATALOG`), the catalog, or the metastore can also view it.
+**Required privileges:** `SELECT`, `MANAGE`, or ownership on the table, plus `USE_SCHEMA` and `USE_CATALOG`. Owners or managers of the schema (with `USE_CATALOG`) or the catalog, and the metastore owner, can also view it.
 
 ## Read the data
 
@@ -2741,7 +2735,7 @@ uc table delete --full_name retail.sales.orders
 
 The files at the old location are untouched. You can read them by path or register them again. To delete the data too, delete the files with your storage tools.
 
-**Required privileges:** ownership of the table plus `USE_SCHEMA` and `USE_CATALOG`, or ownership of the schema (with `USE_CATALOG`) or the catalog.
+**Required privileges:** ownership of or `MANAGE` on the table plus `USE_SCHEMA` and `USE_CATALOG`, or ownership of or `MANAGE` on the schema (with `USE_CATALOG`) or the catalog.
 
 ## Next steps
 
@@ -2921,8 +2915,6 @@ for fmt in parquet csv json; do
     --storage_location "file://${UC_DOCS_ROOT:-/tmp/uc-docs}/orders_${fmt}"
 done
 ```
-
-Whatever the format, the CLI also writes a Delta transaction log, `_delta_log/`, into the location. It lists no data files, and the readers below skip it.
 
 > **Warning**
 >
@@ -3341,12 +3333,12 @@ The server deletes the files only if it can write to them.
 
 With authorization enabled, each task needs these privileges. Owners have all of them.
 
-| Task                           | Privileges                                                                  |
-| ------------------------------ | --------------------------------------------------------------------------- |
-| Create a table                 | `USE CATALOG` on the catalog, `USE SCHEMA` and `CREATE TABLE` on the schema |
-| Read a table                   | `USE CATALOG`, `USE SCHEMA`, and `SELECT` on the table                      |
-| Append, update, or delete rows | `USE CATALOG`, `USE SCHEMA`, and `SELECT` and `MODIFY` on the table         |
-| Drop a table                   | Owner of the table, or of its schema or catalog                             |
+| Task                           | Privileges                                                                                                              |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| Create a table                 | `USE CATALOG` on the catalog, `USE SCHEMA` and `CREATE TABLE` on the schema                                             |
+| Read a table                   | `USE CATALOG`, `USE SCHEMA`, and `SELECT` on the table                                                                  |
+| Append, update, or delete rows | `USE CATALOG`, `USE SCHEMA`, and `SELECT` and `MODIFY` on the table                                                     |
+| Drop a table                   | Ownership of or `MANAGE` on the table, its schema, or its catalog, with `USE CATALOG` and `USE SCHEMA` above that level |
 
 See [Ownership and privileges](https://unitycatalog.io/docs/explanation/uc-basics/#ownership-and-privileges).
 
@@ -3715,7 +3707,7 @@ spark.sql("SHOW TBLPROPERTIES sales.orders ('sales.owner')").show()
 > - `delta.checkpoint.writeStatsAsStruct = true`
 > - `delta.checkpoint.writeStatsAsJson = true`
 >
-> After the create, only the in-commit timestamp property is protected: Delta rejects a change to it with `[DELTA_CANNOT_MODIFY_CATALOG_MANAGED_DEPENDENCIES] Cannot override or unset in-commit timestamp table properties because this table is catalog-managed.` Spark commits a change to any of the other four, and the catalog records it. Leave all five as they are.
+> They stay fixed after the create. Delta rejects a change to the in-commit timestamp property with `[DELTA_CANNOT_MODIFY_CATALOG_MANAGED_DEPENDENCIES] Cannot override or unset in-commit timestamp table properties because this table is catalog-managed.` The server rejects a commit that changes any of the other four, for example `MANAGED table required property 'delta.enableDeletionVectors' must be 'true'`, and the table keeps its value.
 
 ## Check what the catalog records
 
@@ -3993,11 +3985,11 @@ You can also drop the table from the catalog and register it again, as in [Regis
 
 With authorization enabled, each task needs these privileges. Owners have all of them.
 
-| Task                                                  | Privileges                                                                                                                                                                    |
-| ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Change a table's columns, comment, or properties      | Owner of the table, or of its schema or catalog                                                                                                                               |
-| Rename a table by copying it                          | `USE CATALOG` on the catalog, `USE SCHEMA` and `CREATE TABLE` on the schema, `SELECT` on the old table, and ownership of the old table, its schema, or its catalog to drop it |
-| Sync an external table's record through the Delta API | Not checked: the examples run without authorization                                                                                                                           |
+| Task                                                  | Privileges                                                                                                                                                                                   |
+| ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Change a table's columns, comment, or properties      | Owner of the table, or of its schema or catalog                                                                                                                                              |
+| Rename a table by copying it                          | `USE CATALOG` on the catalog, `USE SCHEMA` and `CREATE TABLE` on the schema, `SELECT` on the old table, and ownership of or `MANAGE` on the old table, its schema, or its catalog to drop it |
+| Sync an external table's record through the Delta API | Not checked: the examples run without authorization                                                                                                                                          |
 
 See [Ownership and privileges](https://unitycatalog.io/docs/explanation/uc-basics/#ownership-and-privileges).
 
@@ -4256,15 +4248,14 @@ Restoring commits a new version, 5, whose operation is `RESTORE`. Versions 3 and
 
 A replacement keeps the table's identity. Statements that try to change it fail before they commit, and the table keeps its rows, ID, and history:
 
-| You try to change                                                               | What you see                                                                                              |
-| ------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| The format, for example `USING PARQUET`                                         | `Cannot change table format from DELTA to PARQUET`                                                        |
-| The location, with `LOCATION`                                                   | `cannot specify 'location' or 'external': only catalog-managed Delta tables can be replaced on this path` |
-| The table ID, with `TBLPROPERTIES ('io.unitycatalog.tableId' = …)`              | `cannot specify catalog-managed property 'io.unitycatalog.tableId'`                                       |
-| The catalog-managed feature, with `'delta.feature.catalogManaged' = 'disabled'` | `cannot override 'delta.feature.catalogManaged'='disabled'; expected 'supported'`                         |
-| An external table, with `CREATE OR REPLACE` or `REPLACE TABLE`                  | `REPLACE TABLE is only supported for catalog-managed UC Delta tables; … is EXTERNAL`                      |
-
-Other table properties aren't protected this way. For example, a replacement with `TBLPROPERTIES ('delta.enableDeletionVectors' = 'false')` commits, and the table has deletion vectors off.
+| You try to change                                                                 | What you see                                                                         |
+| --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| The format, for example `USING PARQUET`                                           | `Cannot change table format from DELTA to PARQUET`                                   |
+| The location, with `LOCATION`                                                     | `CREATE OR REPLACE TABLE with LOCATION is not supported`                             |
+| The table ID, with `TBLPROPERTIES ('io.unitycatalog.tableId' = …)`                | `cannot specify catalog-managed property 'io.unitycatalog.tableId'`                  |
+| The catalog-managed feature, with `'delta.feature.catalogManaged' = 'disabled'`   | `cannot override 'delta.feature.catalogManaged'='disabled'; expected 'supported'`    |
+| A property the server requires, such as `'delta.enableDeletionVectors' = 'false'` | `MANAGED table required property 'delta.enableDeletionVectors' must be 'true'`       |
+| An external table, with `CREATE OR REPLACE` or `REPLACE TABLE`                    | `REPLACE TABLE is only supported for catalog-managed UC Delta tables; … is EXTERNAL` |
 
 These statements are verified with Spark. DuckDB can't create a table from a query, and the `deltalake`-based clients can't open catalog-managed tables.
 
@@ -5375,7 +5366,7 @@ uc volume list --catalog retail --schema files --output jsonPretty
 uc volume get --full_name retail.files.landing --output jsonPretty
 ```
 
-**Required privileges:** `READ_VOLUME` or ownership on the volume, plus `USE_SCHEMA` and `USE_CATALOG`. Owners of the schema (with `USE_CATALOG`), the catalog, or the metastore can also view it. A list returns only the volumes you could get.
+**Required privileges:** `READ_VOLUME`, `MANAGE`, or ownership on the volume, plus `USE_SCHEMA` and `USE_CATALOG`. Owners or managers of the schema (with `USE_CATALOG`) or the catalog, and the metastore owner, can also view it. A list returns only the volumes you could get.
 
 ## Work with the files
 
@@ -5434,7 +5425,7 @@ uc volume update --full_name retail.files.landing \
   --comment "Partner order exports, retained 30 days"
 ```
 
-**Required privileges:** ownership of the volume, plus `USE_CATALOG` (or ownership) on the catalog and `USE_SCHEMA` (or ownership) on the schema.
+**Required privileges:** ownership of or `MANAGE` on the volume, plus `USE_CATALOG` and `USE_SCHEMA`; or ownership of or `MANAGE` on the schema, plus `USE_CATALOG`; or ownership of or `MANAGE` on the catalog. A rename also needs `USE_CATALOG` and `USE_SCHEMA` (or ownership of the catalog and schema) and `CREATE_VOLUME` on the schema or ownership of it.
 
 ## Delete a volume
 
@@ -5467,7 +5458,7 @@ What happens to the files depends on the volume type:
 >
 > The delay isn't a recovery window: the volume can't be restored, and when the delay passes the files are deleted for good. Copy anything you still need out of the directory first. If a deletion fails, the server retries it after `server.storage-cleanup.retry-backoff`, an hour by default.
 
-**Required privileges:** ownership of the catalog; or ownership of the schema plus `USE_CATALOG`; or ownership of the volume plus `USE_CATALOG` and `USE_SCHEMA`.
+**Required privileges:** ownership of or `MANAGE` on the catalog; or ownership of or `MANAGE` on the schema plus `USE_CATALOG`; or ownership of or `MANAGE` on the volume plus `USE_CATALOG` and `USE_SCHEMA`.
 
 ## Next steps
 
@@ -5631,7 +5622,7 @@ curl -s -X POST "$UC/temporary-volume-credentials" \
 
 The `url` is the volume's storage location. For a managed volume, the server chose it under the schema's or catalog's storage root.
 
-**Required privileges:** `USE CATALOG` and `USE SCHEMA` on the parents, plus `READ VOLUME` to read. Writing needs ownership of the volume ([source](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/server/src/main/java/io/unitycatalog/server/service/TemporaryVolumeCredentialsService.java#L36-L43)).
+**Required privileges:** `USE CATALOG` and `USE SCHEMA` on the parents, plus `READ VOLUME` to read, and `READ VOLUME` and `WRITE VOLUME` to write, or ownership of the volume ([source](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/server/src/main/java/io/unitycatalog/server/auth/AuthorizeExpressions.java#L286-L297)).
 
 ## Get credentials for a model version
 
@@ -5668,7 +5659,7 @@ curl -s -X POST "$UC/temporary-model-version-credentials" \
 `READ_WRITE_MODEL_VERSION` works only while the version is `PENDING_REGISTRATION`, so a client can upload its files. Once the version is finalized, the server refuses with `Cannot request read/write credentials on a
 model version that has been finalized`. MLflow makes both requests for you when it registers and loads a model (see [Manage models](https://unitycatalog.io/docs/how-to/manage-models/)).
 
-**Required privileges:** `USE CATALOG` and `USE SCHEMA` on the parents, plus `EXECUTE` on the registered model to read. Writing needs ownership of the model ([source](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/server/src/main/java/io/unitycatalog/server/service/TemporaryModelVersionCredentialsService.java#L40-L47)).
+**Required privileges:** `USE CATALOG` and `USE SCHEMA` on the parents, plus `EXECUTE` on the registered model to read, and `CREATE MODEL VERSION` on it to write, or ownership of the model ([source](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/server/src/main/java/io/unitycatalog/server/service/TemporaryModelVersionCredentialsService.java#L40-L47)).
 
 ## Get credentials for a path
 
@@ -5980,7 +5971,7 @@ data = bytes(await result.bytes_async())
 print(data.decode())
 ```
 
-**Required privileges:** `USE CATALOG` and `USE SCHEMA` on the parents, plus `READ VOLUME` to read. Writing needs ownership of the volume. For the other objects, see [Request temporary storage credentials](https://unitycatalog.io/docs/how-to/temporary-credentials/).
+**Required privileges:** `USE CATALOG` and `USE SCHEMA` on the parents, plus `READ VOLUME` to read, and `READ VOLUME` and `WRITE VOLUME` to write, or ownership of the volume. For the other objects, see [Request temporary storage credentials](https://unitycatalog.io/docs/how-to/temporary-credentials/).
 
 A volume or table on `file://` storage gets no keys from the server, so the provider has nothing to return. Open its URL with obstore's `from_url` and no credentials instead, as [Read files from a volume](https://unitycatalog.io/docs/tutorials/read-volume-files/) does.
 
@@ -6251,7 +6242,7 @@ cd uc-docs-env/unitycatalog && docker compose up -d --wait
 export UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog
 ```
 
-- [`caching.py`](https://unitycatalog.io/docs/how-to/manage-python-functions/snippets/caching.py) (Python): How a client's function cache behaves across a replace.
+- [`caching.py`](https://unitycatalog.io/docs/how-to/manage-python-functions/snippets/caching.py) (Python): How a client's function cache behaves across a replace and a delete.
   - run: `UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog uv run https://unitycatalog.io/docs/how-to/manage-python-functions/snippets/caching.py`
 - [`functions.py`](https://unitycatalog.io/docs/how-to/manage-python-functions/snippets/functions.py) (Python): Register, view, replace, and delete Python functions in Unity Catalog.
   - run: `UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog uv run functions.py`
@@ -6273,10 +6264,10 @@ A registered function in [Unity Catalog](https://unitycatalog.io/docs/explanatio
 In the folder that holds your functions, start Python with `unitycatalog-ai`:
 
 ```bash
-EXECUTOR_MAX_MEMORY_LIMIT=4096 uv run --python 3.12 --with unitycatalog-ai==0.4.0 python -m asyncio
+uv run --python 3.12 --with unitycatalog-ai==0.8.0 python -m asyncio
 ```
 
-Use Python 3.12, the version this page's scripts run on. The command raises the function sandbox's memory cap (`EXECUTOR_MAX_MEMORY_LIMIT`, in megabytes) to 4096, the value the scripts use.
+Use Python 3.12, the version this page's scripts run on.
 
 Create the function client:
 
@@ -6327,32 +6318,31 @@ The client reads the source from the module's file. A function with no source fi
 
 Every parameter and the return value need a type hint. The catalog stores each one as SQL type text:
 
-| Python type hint           | Stored type text    |
-| -------------------------- | ------------------- |
-| `int`                      | `LONG`              |
-| `float`                    | `DOUBLE`            |
-| `str`                      | `STRING`            |
-| `bool`                     | `BOOLEAN`           |
-| `datetime.date`            | `DATE`              |
-| `datetime.datetime`        | `TIMESTAMP`         |
-| `bytes`                    | `BINARY`            |
-| `list[int]`                | `ARRAY<LONG>`       |
-| `dict[str, int]`           | `MAP<STRING, LONG>` |
-| `list`                     | `ARRAY`             |
-| `dict`                     | `MAP`               |
-| `list[str]` (return value) | `ARRAY<STRING>`     |
-| `Optional[int]`            | `LONG`              |
+| Python type hint               | Stored type text         |
+| ------------------------------ | ------------------------ |
+| `int`                          | `LONG`                   |
+| `float`                        | `DOUBLE`                 |
+| `str`                          | `STRING`                 |
+| `bool`                         | `BOOLEAN`                |
+| `datetime.date`                | `DATE`                   |
+| `datetime.datetime`            | `TIMESTAMP`              |
+| `bytes`                        | `BINARY`                 |
+| `list[int]`                    | `ARRAY<LONG>`            |
+| `dict[str, int]`               | `MAP<STRING, LONG>`      |
+| `list`                         | `ARRAY`                  |
+| `dict`                         | `MAP`                    |
+| `list[str]` (return value)     | `ARRAY<STRING>`          |
+| `decimal.Decimal`              | `DECIMAL(38, 18)`        |
+| `datetime.timedelta`           | `INTERVAL DAY TO SECOND` |
+| `Optional[int]`, `int \| None` | `LONG`                   |
 
 A plain `list` or `dict` is accepted, but `typing.List` with no element type isn't. A parameter gets a stored default only from a Python default: `= None` is stored as `NULL`, and `= 7` as `7`.
 
 The client rejects these hints with a `ValueError` before it sends a request:
 
 - `Union[...]`, `Any`, and `typing.List` with no element type.
-- `int | None`. Write `Optional[int]` instead.
 - `*args` and `**kwargs`.
 - A parameter with no hint (`Missing type hint for parameter: x.`) or a return value with no hint.
-
-A `decimal.Decimal` hint fails too, with a pydantic `ValidationError`.
 
 ### Docstrings
 
@@ -6471,9 +6461,9 @@ The client rebuilds both from the stored record. The docstring is regenerated, w
 
 **Required privileges:** one of the following. A call to the function looks it up first, so running it needs the same.
 
-- Ownership of the metastore or of the function's catalog.
-- Ownership of the function's schema, plus `USE CATALOG` on its catalog.
-- `USE CATALOG` on the catalog, `USE SCHEMA` on the schema, and `EXECUTE` on the function or ownership of it.
+- Ownership of the metastore, or ownership of or `MANAGE` on the function's catalog.
+- Ownership of or `MANAGE` on the function's schema, plus `USE CATALOG` on its catalog.
+- `USE CATALOG` on the catalog, `USE SCHEMA` on the schema, and `EXECUTE` or `MANAGE` on the function, or ownership of it.
 
 Listing returns only the functions you could view this way.
 
@@ -6529,21 +6519,11 @@ info = await client.create_python_function_async(
 print(info.comment)
 ```
 
-A replace deletes the function and creates it again. The new function has a new `function_id`, and the client that replaced it runs the new body.
+A replace deletes the function and creates it again. The new function has a new `function_id`, and every client runs the new body from its next call.
 
 > **Warning**
 >
 > A replace isn't atomic. If the create fails after the delete, no function is left under the name. For example, the server stores a comment of at most 65,535 characters ([`FunctionInfoDAO.java`](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/server/src/main/java/io/unitycatalog/server/persist/dao/FunctionInfoDAO.java#L35)), so a replace with a 70,000-character docstring fails with HTTP 500 and the original is gone. Register the function again to restore it.
-
-> **Warning**
->
-> Other clients keep running the old body. A client caches each function the first time it runs it, and a replace from another client doesn't clear that cache. In each application that already ran the function, clear the cache:
->
-> `caching.py`
->
-> ```python
-> client.clear_function_cache()
-> ```
 
 **Required privileges:** those for viewing, deleting, and registering a function. The client gets, deletes, then creates the function ([`client.py`](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/ai/core/src/unitycatalog/ai/core/client.py)), so a replace needs all three.
 
@@ -6561,9 +6541,9 @@ After the delete, `get_function_async` returns `None`.
 
 **Required privileges:** one of the following.
 
-- Ownership of the function's catalog.
-- Ownership of the function's schema, plus `USE CATALOG` on its catalog.
-- `USE CATALOG` on the catalog, `USE SCHEMA` on the schema, and ownership of the function.
+- Ownership of or `MANAGE` on the function's catalog.
+- Ownership of or `MANAGE` on the function's schema, plus `USE CATALOG` on its catalog.
+- `USE CATALOG` on the catalog, `USE SCHEMA` on the schema, and ownership of or `MANAGE` on the function.
 
 ## Next steps
 
@@ -6639,10 +6619,10 @@ def order_total(quantity: int, unit_price: float, discount_pct: float = 0.0) -> 
 Start Python with `unitycatalog-ai`:
 
 ```bash
-EXECUTOR_MAX_MEMORY_LIMIT=4096 uv run --python 3.12 --with unitycatalog-ai==0.4.0 python -m asyncio
+uv run --python 3.12 --with unitycatalog-ai==0.8.0 python -m asyncio
 ```
 
-Use Python 3.12, the version this page's scripts run on. The command sets the sandbox's memory cap to 4096 MB, the value the scripts use. See [Set time and memory limits](#set-time-and-memory-limits).
+Use Python 3.12, the version this page's scripts run on.
 
 Create the function client:
 
@@ -6683,7 +6663,7 @@ result = client.execute_function(
 print(result.value)  # 53.97
 ```
 
-Run the script with `EXECUTOR_MAX_MEMORY_LIMIT=4096 uv run --python 3.12 --with unitycatalog-ai==0.4.0 app.py`.
+Run the script with `uv run --python 3.12 --with unitycatalog-ai==0.8.0 app.py`.
 
 The client needs a running event loop when you create it. Outside one, `ApiClient(config)` raises `RuntimeError: no running event loop`, which is why the script creates it in a coroutine. After that, call `execute_function` on the same client as often as you need.
 
@@ -6692,12 +6672,10 @@ When the script is done with the client, close its connection:
 `run_sync.py`
 
 ```python
-asyncio.run(client.close_async())
+client.close()
 ```
 
-> **Warning**
->
-> `client.close()`, a `with` block around the client, and the exit hook the client registers leave the connection open. Call `close_async()` as shown, before any of them.
+A `with` block around the client closes it too, and so does `await client.close_async()` in async code. After a close, calls on the client raise `RuntimeError: Session is closed`.
 
 ## Call a function from async code
 
@@ -6715,7 +6693,7 @@ print(result.value)  # 53.97
 
 Read the result's `value` and `error` fields: `value` holds what the function returned, and `error` holds what went wrong while it ran. See [Handle errors](#handle-errors).
 
-Register synchronous functions only. An `async def` function registers with an empty body, and every call to it raises `IndentationError`, in either execution mode.
+Register synchronous functions only. Registering an `async def` function raises `ValueError: Function '…' is an async function.`
 
 ### Run calls concurrently
 
@@ -6759,27 +6737,17 @@ The three 2-second calls run at the same time and finish together, in under 4.5 
 
 ### Call from worker threads
 
-A client belongs to the event loop it was created in. Used from another thread or another event loop, it fails with `RuntimeError: … attached to a different loop`. A sync call from another thread can also fail with `Timeout context manager should be used inside a task`. In a `ThreadPoolExecutor` or any other worker thread, create the client inside that worker's own event loop:
+The client sends every request from an event loop of its own, on a background thread, so one client works from any thread or event loop. Share it with the threads of a `ThreadPoolExecutor`:
 
 `run_async.py`
 
 ```python
-import asyncio
 from concurrent.futures import ThreadPoolExecutor
 
 def call_in_worker(parameters):
-    async def call():
-        config = Configuration(host="http://localhost:8080/api/2.1/unity-catalog")
-        api = ApiClient(config)
-        try:
-            worker_client = UnitycatalogFunctionClient(api_client=api)
-            return await worker_client.execute_function_async(
-                "tools.pricing.order_total", parameters=parameters
-            )
-        finally:
-            await api.close()
-
-    return asyncio.run(call())
+    return client.execute_function(
+        "tools.pricing.order_total", parameters=parameters
+    )
 
 orders = [
     {"quantity": 3, "unit_price": 19.99, "discount_pct": 10.0},
@@ -6796,7 +6764,7 @@ Importing the client breaks uvloop. Inside a running uvloop loop, the import rai
 
 ## Call a function in a marimo notebook
 
-Open a notebook with `unitycatalog-ai` and marimo: `EXECUTOR_MAX_MEMORY_LIMIT=4096 uv run --python 3.12 --with unitycatalog-ai==0.4.0 --with marimo==0.25.1 marimo edit notebook.py`.
+Open a notebook with `unitycatalog-ai` and marimo: `uv run --python 3.12 --with unitycatalog-ai==0.8.0 --with marimo==0.25.1 marimo edit notebook.py`.
 
 marimo's kernel runs the cells, and in it both a top-level `await` and the synchronous call work. Create the client directly in a cell, without `asyncio.run`:
 
@@ -6864,7 +6832,7 @@ Any other value raises a `ValueError`. The two modes differ in where the functio
 | Time and CPU limits                     | Applied             | Ignored                                                                          |
 | `result.error` when the function raises | The full traceback  | The exception's message only                                                     |
 
-The sandbox blocks imports of `sys`, `subprocess`, `ctypes`, `socket`, `importlib`, `pickle`, `marshal`, and `shutil` ([`executor_env_vars.py`](https://github.com/unitycatalog/unitycatalog/blob/ai-v0.4.0/ai/core/src/unitycatalog/ai/core/envs/executor_env_vars.py)). Local mode runs the body in your process with nothing blocked, so use it only for functions you trust.
+The sandbox blocks imports of `sys`, `subprocess`, `ctypes`, `socket`, `importlib`, `pickle`, `marshal`, and `shutil` ([`executor_env_vars.py`](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/ai/core/src/unitycatalog/ai/core/envs/executor_env_vars.py)). Local mode runs the body in your process with nothing blocked, so use it only for functions you trust.
 
 To see the difference in error text, take a function that raises:
 
@@ -6902,10 +6870,6 @@ print(in_process.error)  # quantity must be at least 1
 ```
 
 The sandboxed result ends in `ValueError: quantity must be at least 1`. The local result holds only `quantity must be at least 1`.
-
-> **Warning**
->
-> In local mode, from the third call with the same arguments on, the client returns the stored result without running the function. A function with side effects or a time-dependent result returns a stale value. Call `client.clear_function_cache()`, or create a new client, and the function runs again until the cache fills again.
 
 ## Make dependencies available
 
@@ -6950,13 +6914,13 @@ A function that imports a blocked module itself, such as `import sys` in its bod
 
 The sandbox stops a call that runs past its limits. You set them with environment variables, which the client reads on every call:
 
-| Variable                      | Limits                               | Default |
-| ----------------------------- | ------------------------------------ | ------- |
-| `EXECUTOR_TIMEOUT`            | Wall-clock time, in seconds          | 20      |
-| `EXECUTOR_MAX_CPU_TIME_LIMIT` | CPU time, in seconds                 | 10      |
-| `EXECUTOR_MAX_MEMORY_LIMIT`   | Virtual memory, in MB, on Linux only | 100     |
+| Variable                      | Limits                                                | Default |
+| ----------------------------- | ----------------------------------------------------- | ------- |
+| `EXECUTOR_TIMEOUT`            | Wall-clock time, in seconds                           | 20      |
+| `EXECUTOR_MAX_CPU_TIME_LIMIT` | CPU time, in seconds                                  | 10      |
+| `EXECUTOR_MAX_MEMORY_LIMIT`   | Virtual memory a call allocates, in MB, on Linux only | 100     |
 
-The defaults come from [`executor_env_vars.py`](https://github.com/unitycatalog/unitycatalog/blob/ai-v0.4.0/ai/core/src/unitycatalog/ai/core/envs/executor_env_vars.py). Local mode ignores the time and CPU limits.
+The defaults come from [`executor_env_vars.py`](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/ai/core/src/unitycatalog/ai/core/envs/executor_env_vars.py). Local mode ignores the time and CPU limits.
 
 To cap a call's wall-clock time, set `EXECUTOR_TIMEOUT` before the call:
 
@@ -7011,7 +6975,35 @@ print(
 
 `result.error` starts with `The function execution has been terminated with a signal`: signal 9 on Linux, 24 on macOS.
 
-The memory limit applies on Linux only. macOS ignores it. On Linux, the 100 MB default is too low for even a small call to succeed, so raise it, as the session command does with `EXECUTOR_MAX_MEMORY_LIMIT=4096`.
+The memory limit counts only what the function allocates on top of the memory the sandbox's child process inherits from your application ([Sandbox mode](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/docs/ai/client.md#sandbox-mode)), so a large application doesn't use it up. It applies on Linux only; macOS ignores it. `allocate` builds a buffer of the size you ask for:
+
+`pricing.py`
+
+```python
+def allocate(megabytes: int) -> int:
+    """Allocate a buffer and return its size.
+
+    Args:
+        megabytes: The buffer's size in MB.
+    """
+    return len(bytearray(megabytes * 1024 * 1024))
+
+
+```
+
+At the 100 MB default, a 512 MB buffer fails. Raise the limit before the call:
+
+`limits.py`
+
+```python
+os.environ["EXECUTOR_MAX_MEMORY_LIMIT"] = "1024"  # MB on top of this process
+result = await client.execute_function_async(
+    "tools.pricing.allocate", parameters={"megabytes": 512}
+)
+print(result.value)  # 536870912
+```
+
+To cap the memory of the whole process instead, set an address-space limit on your application, such as `ulimit -v`; the sandbox inherits it.
 
 The `timeout` argument of `execute_function_async` isn't an execution limit. It's the HTTP timeout for fetching the function, so this 2-second call finishes with `timeout=0.5`:
 
@@ -7062,10 +7054,7 @@ else:
     print(result.value)
 ```
 
-Two results need care:
-
-- A function that returns a falsy value, such as `0`, comes back with no error and a notice in `value` that starts with `The function execution has completed, but no output was produced`.
-- A function with a `list` parameter works on the first call. The next call with the same list returns `TypeError: unhashable type: 'list'` in `error`. Call `client.clear_function_cache()` before every call that passes a list.
+A function that returns `None` comes back with no error and a notice in `value` that starts with `The function execution has completed, but no output was produced`. Other falsy values, such as `0` or `""`, come back as themselves.
 
 ## Next steps
 
@@ -7089,8 +7078,8 @@ export MLFLOW_CRYPTO_KEK_PASSPHRASE="${MLFLOW_CRYPTO_KEK_PASSPHRASE:-$(openssl r
 export UC_SERVER_CREDENTIAL_ENCRYPTION_KEY="${UC_SERVER_CREDENTIAL_ENCRYPTION_KEY:-$(openssl rand -base64 32)}"
 cd uc-docs-env/uc-mlflow && docker compose up -d --wait
 export AWS_ALLOW_HTTP=true
-export AWS_ENDPOINT_URL=http://localhost:9000
-export AWS_ENDPOINT_URL_S3=http://localhost:9000
+export AWS_ENDPOINT_URL=http://s3.uc-docs.localhost:9000
+export AWS_ENDPOINT_URL_S3=http://s3.uc-docs.localhost:9000
 export AWS_REGION=us-east-1
 export MLFLOW_AI_GATEWAY_URL=http://localhost:8080/ai-gateway
 export MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD=false
@@ -7101,11 +7090,11 @@ export UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog
 ```
 
 - [`error_py313.py`](https://unitycatalog.io/docs/how-to/langchain-tools/snippets/error_py313.py) (Python): On Python 3.13.0-3.13.2, an error a catalog function raises is lost through the tool.
-  - run: `AWS_ALLOW_HTTP=true AWS_ENDPOINT_URL=http://localhost:9000 AWS_ENDPOINT_URL_S3=http://localhost:9000 AWS_REGION=us-east-1 MLFLOW_AI_GATEWAY_URL=http://localhost:8080/ai-gateway MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD=false MLFLOW_ENABLE_PROXY_MULTIPART_UPLOAD=false MLFLOW_REGISTRY_URI=uc:http://localhost:8080 MLFLOW_TRACKING_URI=http://localhost:8080 UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog uv run https://unitycatalog.io/docs/how-to/langchain-tools/snippets/error_py313.py`
+  - run: `AWS_ALLOW_HTTP=true AWS_ENDPOINT_URL=http://s3.uc-docs.localhost:9000 AWS_ENDPOINT_URL_S3=http://s3.uc-docs.localhost:9000 AWS_REGION=us-east-1 MLFLOW_AI_GATEWAY_URL=http://localhost:8080/ai-gateway MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD=false MLFLOW_ENABLE_PROXY_MULTIPART_UPLOAD=false MLFLOW_REGISTRY_URI=uc:http://localhost:8080 MLFLOW_TRACKING_URI=http://localhost:8080 UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog uv run https://unitycatalog.io/docs/how-to/langchain-tools/snippets/error_py313.py`
 - [`tool_types.py`](https://unitycatalog.io/docs/how-to/langchain-tools/snippets/tool_types.py) (Python): Which parameter and return types survive each way an agent calls a tool.
-  - run: `AWS_ALLOW_HTTP=true AWS_ENDPOINT_URL=http://localhost:9000 AWS_ENDPOINT_URL_S3=http://localhost:9000 AWS_REGION=us-east-1 MLFLOW_AI_GATEWAY_URL=http://localhost:8080/ai-gateway MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD=false MLFLOW_ENABLE_PROXY_MULTIPART_UPLOAD=false MLFLOW_REGISTRY_URI=uc:http://localhost:8080 MLFLOW_TRACKING_URI=http://localhost:8080 UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog uv run https://unitycatalog.io/docs/how-to/langchain-tools/snippets/tool_types.py`
+  - run: `AWS_ALLOW_HTTP=true AWS_ENDPOINT_URL=http://s3.uc-docs.localhost:9000 AWS_ENDPOINT_URL_S3=http://s3.uc-docs.localhost:9000 AWS_REGION=us-east-1 MLFLOW_AI_GATEWAY_URL=http://localhost:8080/ai-gateway MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD=false MLFLOW_ENABLE_PROXY_MULTIPART_UPLOAD=false MLFLOW_REGISTRY_URI=uc:http://localhost:8080 MLFLOW_TRACKING_URI=http://localhost:8080 UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog uv run https://unitycatalog.io/docs/how-to/langchain-tools/snippets/tool_types.py`
 - [`tools.py`](https://unitycatalog.io/docs/how-to/langchain-tools/snippets/tools.py) (Python): Turn Unity Catalog functions into LangChain tools, inspect them, call them,
-  - run: `AWS_ALLOW_HTTP=true AWS_ENDPOINT_URL=http://localhost:9000 AWS_ENDPOINT_URL_S3=http://localhost:9000 AWS_REGION=us-east-1 MLFLOW_AI_GATEWAY_URL=http://localhost:8080/ai-gateway MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD=false MLFLOW_ENABLE_PROXY_MULTIPART_UPLOAD=false MLFLOW_REGISTRY_URI=uc:http://localhost:8080 MLFLOW_TRACKING_URI=http://localhost:8080 UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog uv run tools.py`
+  - run: `AWS_ALLOW_HTTP=true AWS_ENDPOINT_URL=http://s3.uc-docs.localhost:9000 AWS_ENDPOINT_URL_S3=http://s3.uc-docs.localhost:9000 AWS_REGION=us-east-1 MLFLOW_AI_GATEWAY_URL=http://localhost:8080/ai-gateway MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD=false MLFLOW_ENABLE_PROXY_MULTIPART_UPLOAD=false MLFLOW_REGISTRY_URI=uc:http://localhost:8080 MLFLOW_TRACKING_URI=http://localhost:8080 UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog uv run tools.py`
   - save [`pricing.py`](https://unitycatalog.io/docs/how-to/langchain-tools/snippets/pricing.py) beside it first; the script imports it
 
 Register Python functions in [Unity Catalog](https://unitycatalog.io/docs/explanation/what-is-unity-catalog/ "The open-source reference server implementing the Unity Catalog specification."), build LangChain tools from them with `UCFunctionToolkit` from the `unitycatalog-langchain` package, hand the tools to an agent, and trace its calls with MLflow. The catalog stores each function's signature, descriptions, and source code. The agent's machine runs the code, not the server. For where functions sit among the other catalog objects, see [Core concepts](https://unitycatalog.io/docs/explanation/uc-basics/).
@@ -7122,12 +7111,10 @@ Register Python functions in [Unity Catalog](https://unitycatalog.io/docs/explan
 Start Python with the LangChain integration, LangGraph, MLflow, and the MLflow chat model for LangChain:
 
 ```bash
-EXECUTOR_MAX_MEMORY_LIMIT=4096 uv run --python 3.12 --with unitycatalog-langchain==0.4.0 --with langgraph-prebuilt==1.0.8 --with mlflow==3.17.0 --with langchain-community==0.4.1 python -m asyncio
+uv run --python 3.12 --with unitycatalog-langchain==0.8.0 --with langgraph-prebuilt==1.0.8 --with mlflow==3.17.0 --with langchain-community==0.4.1 python -m asyncio
 ```
 
-Use Python 3.12, or 3.13.3 or later. On 3.13.0 to 3.13.2, a function that raises loses its traceback: the tool returns the generic "no output was produced" notice under `error` instead.
-
-The function sandbox caps each call's virtual memory at `EXECUTOR_MAX_MEMORY_LIMIT` megabytes (100 by default), a limit that applies only on Linux. The command sets it to 4096, the value this page's scripts run with.
+Use Python 3.12, or 3.13.3 or later. On 3.13.0 to 3.13.2, a function that raises loses its traceback: the tool's `error` holds only the sandbox's exit code instead.
 
 Create the function client:
 
@@ -7224,17 +7211,16 @@ for func in (order_total, shipping_cost):
 
 > **Note**
 >
-> A model sends its arguments as JSON. On the agent path this page uses (see [Give the tools to an agent](#give-the-tools-to-an-agent)), each parameter type reaches the function like this:
+> A model sends its arguments as JSON. Through a tool, with `invoke` or `ainvoke`, each parameter type reaches the function like this:
 >
-> | Type                                 | What the function gets                                                                                                                           |
-> | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-> | `STRING`, `INT`, `BIGINT`, `BOOLEAN` | The value.                                                                                                                                       |
-> | `DOUBLE`                             | The value. An integer is converted.                                                                                                              |
-> | `DECIMAL`                            | A `Decimal` when the model sends a string such as `"1.25"`. A JSON number fails.                                                                 |
-> | `TIMESTAMP`                          | The string the model sent, not a `datetime`.                                                                                                     |
-> | `BINARY`                             | The bytes of the text, without base64 decoding.                                                                                                  |
-> | `DATE`, `INTERVAL`, `STRUCT`         | Nothing: the call fails with `ValueError: Parameter <name> should be of type ColumnTypeName.DATE …` (or the type in question).                   |
-> | `ARRAY`, `MAP`                       | The value on the first call. Every later call on the same client returns `TypeError: unhashable type: 'list'` (or `'dict'`) as the tool's error. |
+> | Type                                                           | What the function gets                                                                                   |
+> | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+> | `STRING`, `INT`, `BIGINT`, `BOOLEAN`, `ARRAY`, `MAP`, `STRUCT` | The value.                                                                                               |
+> | `DOUBLE`                                                       | The value. An integer is converted.                                                                      |
+> | `DECIMAL`                                                      | A `Decimal`, from a JSON number or a string such as `"1.25"`.                                            |
+> | `DATE`, `TIMESTAMP`                                            | A `date` or a `datetime`, from an ISO string.                                                            |
+> | `BINARY`                                                       | The bytes, base64-decoded from the string the model sent.                                                |
+> | `INTERVAL`                                                     | Nothing: the call fails with `ValueError: Parameter <name> should be of type ColumnTypeName.INTERVAL …`. |
 >
 > A `BOOLEAN` parameter with a default registers the default as text, `"False"` or `"True"`, so a tool call that leaves the argument out fails: the tool passes the text default to the client's type check. Give `BOOLEAN` parameters no default.
 >
@@ -7312,7 +7298,7 @@ print(output)  # {"format": "SCALAR", "value": 53.97}
 print(json.loads(output)["value"])  # 53.97
 ```
 
-The tool's schema converts an integer for a `DOUBLE` parameter, so the tool accepts `20` for `unit_price`, which a direct client call rejects. A direct `invoke` also turns every argument into JSON text (`default=str`) before the client checks its type. So `DATE`, `DECIMAL`, `BINARY`, `INTERVAL`, and `STRUCT` arguments fail here, even the ones the agent path accepts.
+The tool's schema converts an integer for a `DOUBLE` parameter, so the tool accepts `20` for `unit_price`.
 
 When the function raises, the call doesn't. It returns the traceback under `error`, which is what the agent sees:
 
@@ -7339,55 +7325,22 @@ except ValidationError as exc:
     print(exc)  # quantity: Input should be a valid integer ...
 ```
 
-A function that returns a falsy value, such as `0`, `False`, `""`, `None`, `[]`, or `{}`, returns a notice instead of the value:
-
-`tools.py`
-
-```python
-output = order_tool.invoke({"quantity": 0, "unit_price": 19.99})
-print(json.loads(output)["value"])
-# The function execution has completed, but no output was produced. ...
-```
-
-When the model needs to see a zero or an empty result, return a value that isn't falsy, such as a string or a non-empty map.
+A function that returns `None` returns a notice that begins `The function execution has completed, but no output was produced` under `value`. Other falsy values, such as `0` or `[]`, come back as themselves.
 
 ## Give the tools to an agent
 
-LangChain's `create_agent` accepts the tools, but with the Unity Catalog function client they need an async adapter first.
-
-### Workaround: run the tools on the session's event loop
-
-As built, `toolkit.tools` fail inside an agent. Running the agent with `invoke` fails with `RuntimeError: … attached to a different loop`, and with `ainvoke` it fails with `RuntimeError: Timeout context manager should be used inside a
-task`. LangGraph runs the tools' synchronous functions in worker threads, and the client's connection belongs to the session's event loop.
-
-As a workaround, give each tool an asynchronous function that calls the client on the session's loop:
-
-`tools.py`
-
-```python
-def run_on_this_loop(tool):
-    async def run(**arguments):
-        result = await client.execute_function_async(
-            tool.uc_function_name, parameters=arguments
-        )
-        return result.to_json()
-
-    tool.coroutine = run
-    return tool
-
-agent_tools = [run_on_this_loop(tool) for tool in tools]
-```
+LangChain's `create_agent` takes `toolkit.tools` as they are, with `invoke` or `ainvoke`.
 
 ### Run the agent
 
-The agent needs a chat model in `model`. Set it first: point it at a gateway endpoint as in [Route the model through the MLflow AI Gateway](#route-the-model-through-the-mlflow-ai-gateway), or assign any LangChain chat model that supports tool calling. Then create the agent with the adapted tools and ask it a question:
+The agent needs a chat model in `model`. Set it first: point it at a gateway endpoint as in [Route the model through the MLflow AI Gateway](#route-the-model-through-the-mlflow-ai-gateway), or assign any LangChain chat model that supports tool calling. Then create the agent with the tools and ask it a question:
 
 `tools.py`
 
 ```python
 from langchain.agents import create_agent
 
-agent = create_agent(model, tools=agent_tools)
+agent = create_agent(model, tools=tools)
 result = await agent.ainvoke(
     {
         "messages": [
@@ -7523,8 +7476,8 @@ export MLFLOW_CRYPTO_KEK_PASSPHRASE="${MLFLOW_CRYPTO_KEK_PASSPHRASE:-$(openssl r
 export UC_SERVER_CREDENTIAL_ENCRYPTION_KEY="${UC_SERVER_CREDENTIAL_ENCRYPTION_KEY:-$(openssl rand -base64 32)}"
 cd uc-docs-env/uc-mlflow && docker compose up -d --wait
 export AWS_ALLOW_HTTP=true
-export AWS_ENDPOINT_URL=http://localhost:9000
-export AWS_ENDPOINT_URL_S3=http://localhost:9000
+export AWS_ENDPOINT_URL=http://s3.uc-docs.localhost:9000
+export AWS_ENDPOINT_URL_S3=http://s3.uc-docs.localhost:9000
 export AWS_REGION=us-east-1
 export MLFLOW_AI_GATEWAY_URL=http://localhost:8080/ai-gateway
 export MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD=false
@@ -7537,9 +7490,9 @@ export UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog
 - [`models.sh`](https://unitycatalog.io/docs/how-to/manage-models/snippets/models.sh) (Shell): View, update, rename, and delete registered models with the uc CLI.
   - run: `bash models.sh` from `uc-docs-env/uc-mlflow`
 - [`models_mlflow.py`](https://unitycatalog.io/docs/how-to/manage-models/snippets/models_mlflow.py) (Python): Register, view, load, update, and delete Unity Catalog models with MLflow.
-  - run: `AWS_ALLOW_HTTP=true AWS_ENDPOINT_URL=http://localhost:9000 AWS_ENDPOINT_URL_S3=http://localhost:9000 AWS_REGION=us-east-1 MLFLOW_AI_GATEWAY_URL=http://localhost:8080/ai-gateway MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD=false MLFLOW_ENABLE_PROXY_MULTIPART_UPLOAD=false MLFLOW_REGISTRY_URI=uc:http://localhost:8080 MLFLOW_TRACKING_URI=http://localhost:8080 UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog uv run https://unitycatalog.io/docs/how-to/manage-models/snippets/models_mlflow.py`
+  - run: `AWS_ALLOW_HTTP=true AWS_ENDPOINT_URL=http://s3.uc-docs.localhost:9000 AWS_ENDPOINT_URL_S3=http://s3.uc-docs.localhost:9000 AWS_REGION=us-east-1 MLFLOW_AI_GATEWAY_URL=http://localhost:8080/ai-gateway MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD=false MLFLOW_ENABLE_PROXY_MULTIPART_UPLOAD=false MLFLOW_REGISTRY_URI=uc:http://localhost:8080 MLFLOW_TRACKING_URI=http://localhost:8080 UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog uv run https://unitycatalog.io/docs/how-to/manage-models/snippets/models_mlflow.py`
 - [`models_sdk.py`](https://unitycatalog.io/docs/how-to/manage-models/snippets/models_sdk.py) (Python): View, update, rename, and delete registered models with the Python SDK.
-  - run: `AWS_ALLOW_HTTP=true AWS_ENDPOINT_URL=http://localhost:9000 AWS_ENDPOINT_URL_S3=http://localhost:9000 AWS_REGION=us-east-1 MLFLOW_AI_GATEWAY_URL=http://localhost:8080/ai-gateway MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD=false MLFLOW_ENABLE_PROXY_MULTIPART_UPLOAD=false MLFLOW_REGISTRY_URI=uc:http://localhost:8080 MLFLOW_TRACKING_URI=http://localhost:8080 UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog uv run https://unitycatalog.io/docs/how-to/manage-models/snippets/models_sdk.py`
+  - run: `AWS_ALLOW_HTTP=true AWS_ENDPOINT_URL=http://s3.uc-docs.localhost:9000 AWS_ENDPOINT_URL_S3=http://s3.uc-docs.localhost:9000 AWS_REGION=us-east-1 MLFLOW_AI_GATEWAY_URL=http://localhost:8080/ai-gateway MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD=false MLFLOW_ENABLE_PROXY_MULTIPART_UPLOAD=false MLFLOW_REGISTRY_URI=uc:http://localhost:8080 MLFLOW_TRACKING_URI=http://localhost:8080 UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog uv run https://unitycatalog.io/docs/how-to/manage-models/snippets/models_sdk.py`
 
 A [registered model](https://unitycatalog.io/docs/explanation/models-and-mlflow/ "A governed ML model.") in [Unity Catalog](https://unitycatalog.io/docs/explanation/what-is-unity-catalog/ "The open-source reference server implementing the Unity Catalog specification.") lives in a schema and has a three-level name, such as `unity.manage_models.linear`. It holds numbered versions, and each version has its own copy of the model's files in the catalog's managed storage. MLflow's tracking server keeps the runs and the logged models. Unity Catalog keeps the registered models and their versions ([how the two services divide the work](https://unitycatalog.io/docs/explanation/models-and-mlflow/)).
 
@@ -7577,7 +7530,7 @@ import os
 import mlflow
 from mlflow import MlflowClient
 
-os.environ["AWS_ENDPOINT_URL_S3"] = "http://localhost:9000"
+os.environ["AWS_ENDPOINT_URL_S3"] = "http://s3.uc-docs.localhost:9000"
 os.environ["MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD"] = "false"
 os.environ["MLFLOW_ENABLE_PROXY_MULTIPART_UPLOAD"] = "false"
 mlflow.set_tracking_uri("http://localhost:8080")
@@ -7693,8 +7646,7 @@ MLflow doesn't pass `tags` to Unity Catalog. Tags given to `register_model` or `
 **Required privileges:** `mlflow.register_model` [tries to create the model first](https://github.com/mlflow/mlflow/blob/v3.17.0/mlflow/tracking/_model_registry/fluent.py#L177-L188) and continues only if it already exists, so every call needs all of these:
 
 - To create the model, even when it exists: `USE_CATALOG` or ownership on the catalog, and on the schema either ownership, or `USE_SCHEMA` plus `CREATE_MODEL` (or `CREATE_FUNCTION`). Whoever creates the model owns it.
-- To add and finalize the version: ownership of the catalog; or `USE_CATALOG` and ownership of the schema; or `USE_CATALOG`, `USE_SCHEMA`, and ownership of the model.
-- To [write the version's files](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/server/src/main/java/io/unitycatalog/server/service/TemporaryModelVersionCredentialsService.java#L40-L47): ownership of the model, plus `USE_SCHEMA` or ownership on the schema and `USE_CATALOG` or ownership on the catalog. Owning the catalog doesn't replace owning the model.
+- To add and finalize the version, and to [write the version's files](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/server/src/main/java/io/unitycatalog/server/auth/AuthorizeExpressions.java#L323-L332): `CREATE_MODEL_VERSION` or ownership on the model, plus `USE_SCHEMA` or ownership on the schema and `USE_CATALOG` or ownership on the catalog. Owning the catalog doesn't replace owning the model.
 
 ## View models and versions
 
@@ -7748,7 +7700,7 @@ uc model_version get --full_name unity.manage_models.linear --version 1 --output
 
 A version's `status` is `READY` once registration finishes. Its `source` is the logged model it was copied from, `models:/m-<id>`. Its `run_id` is set only when you register from a `runs:/<run-id>/<path>` URI. A model's `storage_location` is a directory in the catalog's managed storage, and each version's files sit below it, under `versions/`.
 
-**Required privileges:** one of ownership of the metastore; ownership of the catalog; `USE_CATALOG` and ownership of the schema; or `EXECUTE` or ownership on the model, plus `USE_SCHEMA` and `USE_CATALOG`. A list of models returns only the models you could get.
+**Required privileges:** one of ownership of the metastore; ownership of or `MANAGE` on the catalog; `USE_CATALOG` and ownership of or `MANAGE` on the schema; or `EXECUTE`, `MANAGE`, or ownership on the model, plus `USE_SCHEMA` and `USE_CATALOG`. A list of models returns only the models you could get.
 
 ## Load a model version
 
@@ -7822,7 +7774,7 @@ uc model_version update --full_name unity.manage_models.linear --version 2 \
 
 The Python sessions echo the updated model and version. Other versions keep their comments. Models and versions have no tags: `set_registered_model_tag` and `set_model_version_tag` raise `NotImplementedError`. A version's signature and input example live in its files, not in Unity Catalog.
 
-**Required privileges:** one of ownership of the catalog; `USE_CATALOG` and ownership of the schema; or `USE_CATALOG`, `USE_SCHEMA`, and ownership of the model. The same holds for a model's comment and a version's.
+**Required privileges:** one of ownership of or `MANAGE` on the catalog; `USE_CATALOG` and ownership of or `MANAGE` on the schema; or `USE_CATALOG`, `USE_SCHEMA`, and ownership of or `MANAGE` on the model. The same holds for a model's comment and a version's.
 
 ## Rename a model
 
@@ -7862,7 +7814,7 @@ uc registered_model update --full_name unity.manage_models.linear_regression \
 
 The model keeps its id, storage location, comment, and versions. Only its name changes.
 
-**Required privileges:** the same as for updating a comment.
+**Required privileges:** the same as for updating a comment, plus the privileges to create a model in the schema: `USE_CATALOG` and `USE_SCHEMA` (or ownership of the catalog and schema), and `CREATE_MODEL`, `CREATE_FUNCTION`, or ownership on the schema.
 
 ## Delete versions and models
 
@@ -7997,12 +7949,13 @@ With a Delta Spark release older than 4.3.0, the connector quietly skips the Del
 
 Each Unity Catalog release publishes one connector artifact per Spark minor version, named `unitycatalog-spark_<spark>_2.13`. All of them are built for Scala 2.13. The release notes name a Delta Spark release that the connector works with. The connector's own tests build against the version in the last column, so where the two differ, the release notes name the newer release.
 
-| Unity Catalog                                                             | Spark 4.0 | Spark 4.1 | Spark 4.2 | Delta Spark in the release notes | Delta Spark the connector tests with |
-| ------------------------------------------------------------------------- | --------- | --------- | --------- | -------------------------------- | ------------------------------------ |
-| [0.7.0](https://github.com/unitycatalog/unitycatalog/releases/tag/v0.7.0) | ✓         | ✓         | ✓         | Not named                        | 4.3.1                                |
-| [0.6.0](https://github.com/unitycatalog/unitycatalog/releases/tag/v0.6.0) | ✓         | ✓         | ✓         | 4.4.0                            | 4.3.1                                |
-| [0.5.1](https://github.com/unitycatalog/unitycatalog/releases/tag/v0.5.1) | ✓         | ✓         | —         | Not named                        | 4.2.0                                |
-| [0.5.0](https://github.com/unitycatalog/unitycatalog/releases/tag/v0.5.0) | ✓         | ✓         | —         | 4.3.0                            | 4.2.0                                |
+| Unity Catalog                                                             | Spark 4.0 | Spark 4.1 | Spark 4.2 | Spark 4.3 | Delta Spark in the release notes | Delta Spark the connector tests with |
+| ------------------------------------------------------------------------- | --------- | --------- | --------- | --------- | -------------------------------- | ------------------------------------ |
+| [0.8.0](https://github.com/unitycatalog/unitycatalog/releases/tag/v0.8.0) | ✓         | ✓         | ✓         | ✓         | 4.5.0, for Spark 4.3             | 4.4.1                                |
+| [0.7.0](https://github.com/unitycatalog/unitycatalog/releases/tag/v0.7.0) | ✓         | ✓         | ✓         | —         | Not named                        | 4.3.1                                |
+| [0.6.0](https://github.com/unitycatalog/unitycatalog/releases/tag/v0.6.0) | ✓         | ✓         | ✓         | —         | 4.4.0                            | 4.3.1                                |
+| [0.5.1](https://github.com/unitycatalog/unitycatalog/releases/tag/v0.5.1) | ✓         | ✓         | —         | —         | Not named                        | 4.2.0                                |
+| [0.5.0](https://github.com/unitycatalog/unitycatalog/releases/tag/v0.5.0) | ✓         | ✓         | —         | —         | 4.3.0                            | 4.2.0                                |
 
 Releases before 0.5.0 shipped a single `unitycatalog-spark_2.13` artifact.
 
@@ -8499,6 +8452,9 @@ export UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog
   - save [`_setup.py`](https://unitycatalog.io/docs/how-to/iceberg-rest/snippets/_setup.py) beside it first; the script imports it
 - [`spark_iceberg.py`](https://unitycatalog.io/docs/how-to/iceberg-rest/snippets/spark_iceberg.py) (Python): Create, change, and drop an Iceberg table in Unity Catalog from Spark, through Iceberg REST.
   - run: `AWS_ALLOW_HTTP=true AWS_ENDPOINT_URL=http://localhost:9000 AWS_ENDPOINT_URL_S3=http://localhost:9000 AWS_REGION=us-east-1 UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog uv run spark_iceberg.py`
+  - save [`_setup.py`](https://unitycatalog.io/docs/how-to/iceberg-rest/snippets/_setup.py) beside it first; the script imports it
+- [`unregister.py`](https://unitycatalog.io/docs/how-to/iceberg-rest/snippets/unregister.py) (Python): Unregister a managed Iceberg table from Unity Catalog and keep its files.
+  - run: `AWS_ALLOW_HTTP=true AWS_ENDPOINT_URL=http://localhost:9000 AWS_ENDPOINT_URL_S3=http://localhost:9000 AWS_REGION=us-east-1 UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog uv run unregister.py`
   - save [`_setup.py`](https://unitycatalog.io/docs/how-to/iceberg-rest/snippets/_setup.py) beside it first; the script imports it
 
 [Unity Catalog](https://unitycatalog.io/docs/explanation/what-is-unity-catalog/ "The open-source reference server implementing the Unity Catalog specification.") serves the [Iceberg REST catalog API](https://iceberg.apache.org/rest-catalog-spec/ "Open specification for an Iceberg catalog served over REST: engines use it to create, load, and commit Iceberg tables through any conforming catalog."), so any client that speaks it can create, write, read, rename, and drop [Iceberg](https://iceberg.apache.org "Open table-format specification for huge analytic datasets, with hidden partitioning and snapshot isolation.") tables in a Unity Catalog catalog. The server allocates storage for each new table and vends short-lived credentials for it, so clients never hold bucket keys. Iceberg tables live next to Delta tables in the same schemas, under the same privileges.
@@ -9072,6 +9028,51 @@ A rename keeps the table in its schema. Dropping a managed table removes it from
 
 Only tables created through Iceberg REST can be dropped through it. Drop a Delta table through Spark's Unity Catalog connector or the [Unity Catalog API](https://unitycatalog.io/docs/tutorials/python-client/).
 
+## Unregister a managed table
+
+Unregistering removes a managed Iceberg table from the catalog and keeps all of its data and metadata files, where a drop schedules them for deletion. The clients here have no call for it, so send the request directly. The response carries the table's final `metadata-location` and `metadata`:
+
+`unregister.py`
+
+```python
+iceberg = "http://localhost:8080/api/2.1/unity-catalog/iceberg/v1"
+response = httpx.post(
+    f"{iceberg}/catalogs/retail/namespaces/sales/tables/orders_2025/unregister",
+    headers={"Authorization": "Bearer not-used"},
+)
+response.raise_for_status()
+metadata_location = response.json()["metadata-location"]
+print(metadata_location)
+```
+
+Afterwards the catalog no longer has the table: loading it or committing to it fails, and a second unregister returns 404 without the metadata, so keep `metadata-location` from the first response. The server schedules no cleanup for the files, even when you later force-delete the schema or catalog. A storage lifecycle rule can still delete them.
+
+To reach the files again through the catalog, request path credentials under an external location that covers the table's folder: `READ FILES` to read, and `WRITE FILES` too to write (see [Request temporary credentials](https://unitycatalog.io/docs/how-to/temporary-credentials/)).
+
+Unregister works only on native Iceberg tables of type `MANAGED`. An external table, a Delta table, or a UniForm table returns HTTP 400. If the table changes while the server reads its final metadata, the request returns 503 and the table stays registered; send it again ([Unregistering a managed Iceberg table](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/docs/usage/api/iceberg.md#unregistering-a-managed-iceberg-table)).
+
+## Endpoints the server implements
+
+Paths are relative to `/api/2.1/unity-catalog/iceberg`, and the operation names are the ones in the Iceberg REST catalog specification ([UC Iceberg REST API](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/docs/usage/api/iceberg.md#endpoints)):
+
+| Method                          | Path                                                                       | Operation                                                   |
+| ------------------------------- | -------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| `GET`                           | `/v1/config`                                                               | `getConfig`                                                 |
+| `GET`, `POST`                   | `/v1/catalogs/{catalog}/namespaces`                                        | `listNamespaces`, `createNamespace`                         |
+| `HEAD`, `GET`, `DELETE`         | `/v1/catalogs/{catalog}/namespaces/{namespace}`                            | `namespaceExists`, `loadNamespaceMetadata`, `dropNamespace` |
+| `POST`                          | `/v1/catalogs/{catalog}/namespaces/{namespace}/properties`                 | `updateProperties`                                          |
+| `GET`, `POST`                   | `/v1/catalogs/{catalog}/namespaces/{namespace}/tables`                     | `listTables`, `createTable`                                 |
+| `HEAD`, `GET`, `POST`, `DELETE` | `/v1/catalogs/{catalog}/namespaces/{namespace}/tables/{table}`             | `tableExists`, `loadTable`, `updateTable`, `dropTable`      |
+| `POST`                          | `/v1/catalogs/{catalog}/namespaces/{namespace}/tables/{table}/unregister`  | `unregisterTable`                                           |
+| `GET`                           | `/v1/catalogs/{catalog}/namespaces/{namespace}/tables/{table}/credentials` | `loadCredentials`                                           |
+| `POST`                          | `/v1/catalogs/{catalog}/namespaces/{namespace}/tables/{table}/metrics`     | `reportMetrics`                                             |
+| `POST`                          | `/v1/catalogs/{catalog}/tables/rename`                                     | `renameTable`                                               |
+| `GET`                           | `/v1/catalogs/{catalog}/namespaces/{namespace}/views/{view}`               | `loadView`                                                  |
+
+`loadView` always returns 404: it exists because clients look for a view when a table isn't found. The server accepts metrics reports but doesn't store them. `getConfig` lists the endpoints the server supports.
+
+Setting `server.iceberg-table.enabled=false` in `server.properties` turns off the writes: creating, updating, renaming, and dropping namespaces and tables, and unregistering tables. They return HTTP 400 with `Iceberg table writes are currently disabled.`, and `getConfig` stops listing them. Tables already created stay readable.
+
 ## Join Delta and Iceberg tables in Spark
 
 One Spark session can hold both kinds of table: register the catalog twice, once through the Unity Catalog connector for Delta tables and once through Iceberg REST for Iceberg tables.
@@ -9164,7 +9165,7 @@ Name each table through the catalog for its format. The connector lists the Iceb
 
 ## Required privileges
 
-With authorization enabled, the server checks the same privileges as for any other table. Reading needs `USE CATALOG` on the catalog, `USE SCHEMA` on the schema, and `SELECT` on the table. Writing also needs `MODIFY`; without it, the server vends read-only credentials. Creating a table needs `CREATE TABLE` on the schema, and creating a schema needs `CREATE SCHEMA` on the catalog. Owners have all of these. See [Core concepts](https://unitycatalog.io/docs/explanation/uc-basics/#ownership-and-privileges).
+With authorization enabled, the server checks the same privileges as for any other table. Reading needs `USE CATALOG` on the catalog, `USE SCHEMA` on the schema, and `SELECT` on the table. Writing also needs `MODIFY`; without it, the server vends read-only credentials. Creating a table needs `CREATE TABLE` on the schema, and creating a schema needs `CREATE SCHEMA` on the catalog. Dropping or unregistering a table needs ownership of or `MANAGE` on the table, its schema, or its catalog, with `USE CATALOG` and `USE SCHEMA` above that level. Owners have all of these. See [Core concepts](https://unitycatalog.io/docs/explanation/uc-basics/#ownership-and-privileges).
 
 ## Next steps
 
@@ -9330,7 +9331,7 @@ System.out.println(found.getStorageLocation());
 found.getColumns().forEach(c -> System.out.println(c.getName() + " " + c.getTypeText()));
 ```
 
-The two `false` arguments of `getTable` are `readStreamingTableAsManaged` and `readMaterializedViewAsManaged`. The last argument of each get and list method is `includeBrowse`; `null` leaves it to the server.
+The two `false` arguments of `getTable` are `readStreamingTableAsManaged` and `readMaterializedViewAsManaged`. The last argument of each get and list method is `includeBrowse`. `true` also returns objects you can only discover through `BROWSE`, marked `browse_only` and without their storage details. `null` leaves the parameter out, and the server takes `false`.
 
 ## Handle errors
 
@@ -9376,7 +9377,7 @@ CI-tested scripts that run this page's examples end to end. A script that exits 
 - [`run_server.sh`](https://unitycatalog.io/docs/how-to/run-server-with-java/snippets/run_server.sh) (Shell): Run the Unity Catalog server from its Maven artifact with JBang, keep its metadata in an H2 file, and query it. Each region is one step of the page.
   - run: `bash run_server.sh`
 
-The [Unity Catalog](https://unitycatalog.io/docs/explanation/what-is-unity-catalog/ "The open-source reference server implementing the Unity Catalog specification.") server is published to Maven Central as a runnable jar, `io.unitycatalog:unitycatalog-server:0.8.0`. [JBang](https://www.jbang.dev) downloads it with its dependencies and starts it, so you can run the server on any machine with a JDK, without Docker or a source checkout. To run it in a container instead, see [Run a local Unity Catalog server](https://unitycatalog.io/docs/how-to/run-local-server/).
+The [Unity Catalog](https://unitycatalog.io/docs/explanation/what-is-unity-catalog/ "The open-source reference server implementing the Unity Catalog specification.") server is published to Maven Central as `io.unitycatalog:unitycatalog-server:0.8.0`. [JBang](https://www.jbang.dev) downloads it with its dependencies and starts its main class, so you can run the server on any machine with a JDK, without Docker or a source checkout. To run it in a container instead, see [Run a local Unity Catalog server](https://unitycatalog.io/docs/how-to/run-local-server/).
 
 > **Prerequisites**
 >
@@ -9398,11 +9399,17 @@ jbang --main io.unitycatalog.server.UnityCatalogServer \
 
 The first start downloads the server's dependencies. The server then runs in the foreground on `http://localhost:8080`, and prints its banner. Stop it with Ctrl+C. To use another port, change `--port`.
 
-The server reads its configuration from `etc/conf/` under the folder it starts in, so always start it from the same folder. On first start it creates the folder and writes:
+The server reads its configuration from `etc/conf/` under the folder it starts in, so always start it from the same folder. On first start it creates the folder and writes `private_key.der` and `public_key.der`, the key pair the server signs its tokens with.
 
-- `private_key.der`, `public_key.der`, and `key_id.txt`: the key pair the server signs its tokens with.
-- `token.txt`: a token for the `admin` user, written again on every start. Clients use it when authorization is enabled. See [Core concepts](https://unitycatalog.io/docs/explanation/uc-basics/).
-- `certs.json`: the public key, for verifying the server's tokens.
+Clients need a token for the `admin` user when authorization is enabled (see [Core concepts](https://unitycatalog.io/docs/explanation/uc-basics/)). To print one, signed with that key, run this from the folder above the server's:
+
+`run_server.sh`
+
+```bash
+cd uc-server
+jbang --main io.unitycatalog.server.security.AdminTokenCommand \
+  io.unitycatalog:unitycatalog-server:0.8.0
+```
 
 ## Check that it's running
 
@@ -9523,7 +9530,7 @@ hibernate.show_sql=false
 | `hibernate.connection.username`, `hibernate.connection.password` | The role from the previous step.                                                                                            |
 | `hibernate.archive.autodetection`, `hibernate.show_sql`          | The image's defaults.                                                                                                       |
 
-The file replaces the image's own `hibernate.properties`, so write all of these keys, not only the ones you change. With Docker, bind-mount it read-only over the path above. On Kubernetes, mount it from a Secret, because it holds the password.
+The file replaces the image's own `hibernate.properties`, so write all of these keys, not only the ones you change. With Docker, bind-mount it read-only over the path above. On Kubernetes, mount it from a Secret while it holds the password. To keep the password out of the file, set it in the `UC_HIBERNATE_CONNECTION_PASSWORD` environment variable instead, which takes precedence. A password in the file works, but the server logs a deprecation warning for it.
 
 The server doesn't create or change its tables when it starts: it refuses a database that isn't at its release's schema. With the file in place, run `bin/start-uc-server --upgrade-schema` once, with the same files, to create the tables in a new database, and again after each upgrade of the server. It exits when it's done; then restart the server. The upstream [schema upgrade guide](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/docs/server/upgrades.md) describes the checks it runs.
 
@@ -9608,9 +9615,19 @@ docker compose exec db \
   pg_dump -U postgres unitycatalog > uc-metadata.sql
 ```
 
-Take a backup before you upgrade the server. On its first start, a new release adds the tables and columns it needs to the database, and nothing reverses that change. To roll back, restore the backup and start the old release.
+Take a backup before you upgrade the server. A new release refuses to start until `bin/start-uc-server --upgrade-schema` brings the database to its schema. The upgrade adds the tables and columns the release needs, and nothing reverses it. To roll back, restore the backup and start the old release.
 
-The backup holds metadata only. Table and volume data stays in its storage locations.
+To see what an upgrade would do first, run the new release's `bin/start-uc-server --check-schema` against the database. It lists the steps `--upgrade-schema` would apply, or why it would refuse, and changes nothing, so you can run it while the old servers still run. On the local stack:
+
+`backend_db.sh`
+
+```bash
+docker compose run --rm unitycatalog-schema ./bin/start-uc-server --check-schema
+```
+
+An up-to-date database answers `Pending steps: none.` Both commands exit with 1 and their reasons when they refuse.
+
+The backup holds metadata only. Table and volume data stays in its storage locations. The secrets of `s3_compatible_access_key` and `gcp_service_account_key` credentials are in the backup encrypted, so a restore can use them only with the same credential encryption key: keep the key with the backup. See [Set and rotate the credential encryption key](https://unitycatalog.io/docs/how-to/credential-encryption-key/).
 
 To move from the default H2 database, recreate your catalogs and their contents through the API, or register existing external tables again. There's no export from H2.
 
@@ -9769,7 +9786,7 @@ The server reads each key from a JVM system property first, then from an environ
 
 ### Run outside AWS
 
-On premises, prefer [IAM Roles Anywhere](https://docs.aws.amazon.com/rolesanywhere/latest/userguide/introduction.html): it gives the host temporary credentials for the master role through the same default credential chain, so the configuration above doesn't change. If that isn't possible, use an IAM user as the master identity. Grant it the same policy, set `aws.masterRoleArn` to the user's ARN, and pass its keys in `aws.accessKey` and `aws.secretKey` (or the standard `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` variables). The local stack does this, with its simulated S3 keys.
+On premises, prefer [IAM Roles Anywhere](https://docs.aws.amazon.com/rolesanywhere/latest/userguide/introduction.html): it gives the host temporary credentials for the master role through the same default credential chain, so the configuration above doesn't change. If that isn't possible, use an IAM user as the master identity. Grant it the same policy, set `aws.masterRoleArn` to the user's ARN, and pass its keys in `aws.accessKey` and the `UC_AWS_SECRETKEY` environment variable (or the standard `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` variables). `aws.secretKey` in `server.properties` still works, but the server logs a deprecation warning for it. The local stack does this, with its simulated S3 keys.
 
 ## Create a storage credential
 
@@ -9980,9 +9997,9 @@ uc credential get --name lake_storage --output jsonPretty
 uc external_location list --output jsonPretty
 ```
 
-The CLI's `credential` and `external_location` commands take the flags `--name`, `--aws_iam_role_arn`, `--url`, `--credential_name`, `--comment`, `--new_name`, and `--force`. Their `--help` pages crash.
+For IAM roles, the CLI's `credential` and `external_location` commands take the flags `--name`, `--aws_iam_role_arn`, `--url`, `--credential_name`, `--comment`, `--new_name`, and `--force`. Their `--help` pages crash: to list a command's flags, run it without any, such as `uc credential create`.
 
-**Required privileges:** ownership of the metastore, or ownership of (or `CREATE EXTERNAL LOCATION` on) the credential. For an external location: ownership, or any of `READ FILES`, `WRITE FILES`, `CREATE EXTERNAL TABLE`, `CREATE EXTERNAL VOLUME`, and `CREATE MANAGED STORAGE` on it.
+**Required privileges:** ownership of the metastore, or ownership of (or `MANAGE` or `CREATE EXTERNAL LOCATION` on) the credential. For an external location: ownership, or any of `MANAGE`, `READ FILES`, `WRITE FILES`, `CREATE EXTERNAL TABLE`, `CREATE EXTERNAL VOLUME`, and `CREATE MANAGED STORAGE` on it.
 
 ## Update a credential or external location
 
@@ -10047,7 +10064,7 @@ uc external_location update --name lake \
 >
 > The server doesn't check what lives under a location before it accepts a new URL. Tables, volumes, and managed storage roots under the old URL lose their credential, and vending for them fails with `FAILED_PRECONDITION`. Before you change a URL, create the new location alongside the old one if the prefixes don't overlap, and move the data first.
 
-**Required privileges:** for a credential, ownership of it or of the metastore. For an external location, ownership of the metastore, or ownership of the location plus ownership of (or `CREATE EXTERNAL LOCATION` on) any new credential.
+**Required privileges:** for a credential, ownership of or `MANAGE` on it, or ownership of the metastore. For an external location, ownership of the metastore, or ownership of or `MANAGE` on the location plus ownership of (or `CREATE EXTERNAL LOCATION` on) any new credential.
 
 ## Delete an external location and credential
 
@@ -10073,11 +10090,11 @@ uc credential delete --name lake_storage
 
 An external location can't be deleted while a table, volume, or registered model is stored under it. Catalog and schema storage roots don't count. A credential can't be deleted while an external location uses it. `force` skips these checks. Deleting either object removes only the catalog entry. The data in S3 and the IAM roles stay.
 
-> **Danger**
+> **Warning**
 >
-> Always delete the location before its credential. Force-deleting a credential that a location still uses breaks every list of external locations. To recover, force-delete the location by name: `uc external_location delete --name <name> --force true`.
+> Delete the location before its credential. Force-deleting a credential that a location still uses leaves the location in the catalog without a credential. To remove it, force-delete the location by name: `uc external_location delete --name <name> --force true`.
 
-**Required privileges:** ownership of the object or of the metastore.
+**Required privileges:** ownership of or `MANAGE` on the object, or ownership of the metastore.
 
 ## Next steps
 
@@ -10393,12 +10410,483 @@ uc catalog delete --name sales --force true
 
 `force` deletes the catalog's schemas and everything in them. Deleting the catalog doesn't delete the external location or the storage credential.
 
-**Required privileges:** ownership of the catalog or of the metastore.
+**Required privileges:** ownership of or `MANAGE` on the catalog, or ownership of the metastore.
 
 ## Next steps
 
 - [Configure Spark to use Unity Catalog](https://unitycatalog.io/docs/how-to/configure-spark/) and create managed Delta tables under these roots.
 - [Manage volumes](https://unitycatalog.io/docs/how-to/manage-volumes/) for the full volume lifecycle.
+
+---
+
+# https://unitycatalog.io/docs/how-to/s3-compatible-storage/
+
+## Companion files
+
+CI-tested scripts that run this page's examples end to end. A script that exits 0 has passed its checks.
+
+They need Unity Catalog 0.8.0 with PostgreSQL and RustFS on one machine running. To start it (also `environment` in this file's frontmatter):
+
+```bash
+curl -fsSL https://unitycatalog.io/docs/env/uc-local.tar.gz | tar -xz
+export UC_SERVER_CREDENTIAL_ENCRYPTION_KEY="${UC_SERVER_CREDENTIAL_ENCRYPTION_KEY:-$(openssl rand -base64 32)}"
+cd uc-docs-env/uc-local && docker compose up -d --wait
+export AWS_ENDPOINT_URL_S3=http://s3.uc-local.localhost:9000
+export AWS_REGION=us-east-1
+export UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog
+```
+
+- [`s3_compatible.py`](https://unitycatalog.io/docs/how-to/s3-compatible-storage/snippets/s3_compatible.py) (Python): Register S3-compatible storage with Unity Catalog, and check what it vends.
+  - run: `AWS_ENDPOINT_URL_S3=http://s3.uc-local.localhost:9000 AWS_REGION=us-east-1 UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog uv run https://unitycatalog.io/docs/how-to/s3-compatible-storage/snippets/s3_compatible.py`
+- [`s3_compatible.sh`](https://unitycatalog.io/docs/how-to/s3-compatible-storage/snippets/s3_compatible.sh) (Shell): Register S3-compatible storage with the uc CLI, and check what the server vends.
+  - run: `bash s3_compatible.sh` from `uc-docs-env/uc-local`
+
+A [Unity Catalog](https://unitycatalog.io/docs/explanation/what-is-unity-catalog/ "The open-source reference server implementing the Unity Catalog specification.") server reaches S3-compatible storage, such as MinIO, Ceph, or RustFS, with an access key pair of the store instead of an IAM role. With the store's Security Token Service (STS), the server vends short-lived sessions scoped to a path. Two catalog objects are involved:
+
+| Name on this page                 | What it is                                                                                                   |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Storage credential `lake_storage` | The store's access key pair, and optionally a role to assume on its STS. The server encrypts the secret key. |
+| External location `lake`          | Binds `s3://lake` to the credential and names the store's S3 endpoint.                                       |
+
+Paths stay `s3://<bucket>/<path>`. The server sends requests for a path to the endpoint of the external location that covers it, and every credential it vends carries that endpoint, so clients don't need their own endpoint setting.
+
+> **Prerequisites**
+>
+> - [Docker](https://docs.docker.com/get-started/get-docker/) with Compose v2, for the local environment.
+> - Unity Catalog 0.8.0 with PostgreSQL and RustFS on one machine, running: [Run a local Unity Catalog server](https://unitycatalog.io/docs/how-to/run-local-server/).
+> - [uv](https://docs.astral.sh/uv/getting-started/installation/), for the Python examples, and the [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html).
+> - A server with a credential encryption key: [Set and rotate the credential encryption key](https://unitycatalog.io/docs/how-to/credential-encryption-key/).
+> - A bucket named `lake` on the store, and the store's access key pair in `S3_ACCESS_KEY_ID` and `S3_SECRET_ACCESS_KEY`.
+
+The local environment's store takes the key pair `rustfs-root` and `rustfs-root-secret`. Export them as `S3_ACCESS_KEY_ID` and `S3_SECRET_ACCESS_KEY`, then create the bucket:
+
+`s3_compatible.sh`
+
+```bash
+AWS_ACCESS_KEY_ID=$S3_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY=$S3_SECRET_ACCESS_KEY \
+  aws s3 mb s3://lake
+```
+
+## Set up the client
+
+Set up the client for your interface:
+
+**Python SDK**
+
+Start Python with the SDK:
+
+```bash
+uv run --with unitycatalog-client==0.8.0 --with obstore==0.11.1 python -m asyncio
+```
+
+`s3_compatible.py`
+
+```python
+import os
+
+import obstore
+from obstore.store import S3Store
+from unitycatalog.client import (
+    ApiClient,
+    Configuration,
+    CreateCredentialRequest,
+    CreateExternalLocation,
+    CredentialPurpose,
+    CredentialsApi,
+    ExternalLocationsApi,
+    GenerateTemporaryPathCredential,
+    PathOperation,
+    S3CompatibleAccessKeyRequest,
+    TemporaryCredentialsApi,
+    UpdateCredentialRequest,
+    UpdateExternalLocation,
+)
+
+config = Configuration(host="http://localhost:8080/api/2.1/unity-catalog")
+```
+
+Create the API objects from an open client: `async with ApiClient(config) as api: credentials = CredentialsApi(api)`.
+
+**CLI**
+
+`s3_compatible.sh`
+
+```bash
+uc() { docker exec unitycatalog bin/uc "$@"; }
+UC=http://localhost:8080/api/2.1/unity-catalog
+```
+
+The CLI connects to `http://localhost:8080` by default. Pass `--server` and `--auth_token` to reach a different server.
+
+## Create a storage credential
+
+Register the key pair as an `s3_compatible_access_key` credential with the `STORAGE` purpose:
+
+**Python SDK**
+
+`s3_compatible.py`
+
+```python
+cred = await credentials.create_credential(
+    CreateCredentialRequest(
+        name="lake_storage",
+        purpose=CredentialPurpose.STORAGE,
+        s3_compatible_access_key=S3CompatibleAccessKeyRequest(
+            access_key_id=os.environ["S3_ACCESS_KEY_ID"],
+            secret_access_key=os.environ["S3_SECRET_ACCESS_KEY"],
+            role_arn="arn:aws:iam:::role/lake",
+        ),
+        comment="Read/write on s3://lake",
+    )
+)
+print(cred.s3_compatible_access_key)
+```
+
+**CLI**
+
+`s3_compatible.sh`
+
+```bash
+uc credential create --name lake_storage \
+  --s3_access_key_id "$S3_ACCESS_KEY_ID" \
+  --s3_secret_access_key "$S3_SECRET_ACCESS_KEY" \
+  --s3_role_arn arn:aws:iam:::role/lake \
+  --comment "Read/write on s3://lake" \
+  --output jsonPretty
+```
+
+The response carries `access_key_id` and `role_arn`, never the secret key.
+
+`role_arn` makes the server call `AssumeRole` on the store's STS with the key pair and vend the resulting session, narrowed to the requested path and operation. It must start with `arn:`. A store that ignores roles, such as MinIO, still needs an ARN-shaped value. The server sends `AssumeRole` to the external location's endpoint. If the store's STS answers elsewhere, set `sts_endpoint` (`--s3_sts_endpoint`) to its `http[s]://host[:port]`, with no path. The server calls it itself and never vends it. Without `role_arn`, see [Vend without STS](#vend-without-sts).
+
+**Required privileges:** ownership of the metastore, or `CREATE STORAGE
+CREDENTIAL` on it.
+
+## Create an external location
+
+An external location makes the server use the credential for every path under its URL. For an S3-compatible credential, it must be an `s3://` URL and must name the store's `endpoint`, as `http[s]://host[:port]`:
+
+**Python SDK**
+
+`s3_compatible.py`
+
+```python
+location = await locations.create_external_location(
+    CreateExternalLocation(
+        name="lake",
+        url="s3://lake",
+        credential_name="lake_storage",
+        endpoint="http://s3.uc-local.localhost:9000",
+        path_style_access=True,
+    )
+)
+print(location.url, location.endpoint, location.path_style_access)
+```
+
+**CLI**
+
+`s3_compatible.sh`
+
+```bash
+uc external_location create --name lake \
+  --url s3://lake \
+  --credential_name lake_storage \
+  --endpoint http://s3.uc-local.localhost:9000 \
+  --path_style_access true \
+  --output jsonPretty
+```
+
+`path_style_access: true` makes clients name the bucket in the request path (`http://s3.uc-local.localhost:9000/lake/…`). Without it, they use virtual-hosted requests, which put the bucket in the host name (`http://lake.s3.uc-local.localhost:9000/…`). Virtual-hosted is the default because it's the Amazon S3 addressing style that S3 clients send unless told otherwise. It needs a store that answers on `<bucket>.<host>` and DNS that resolves those names, and a bucket name that's a host name label: 3 to 63 lowercase letters, digits, and hyphens, without dots. Turn on path style for a store reached by an IP address, or by a host name without a wildcard record.
+
+Each external location has one endpoint, so one credential can serve buckets on several stores, and one bucket name can live on two stores under different locations. Locations can't overlap.
+
+**Required privileges:** ownership of the metastore; or `CREATE EXTERNAL
+LOCATION` on the metastore plus ownership of, or `CREATE EXTERNAL LOCATION` on, the storage credential.
+
+## Check that the server vends credentials
+
+Ask for temporary credentials on a path under the location. With `role_arn`, the response holds a session from the store's STS in `aws_temp_credentials`, and the location's settings in `external_location_settings.s3_compatible`: its `endpoint`, `region`, and `path_style_access`.
+
+**Python SDK**
+
+The example writes and lists a file with the vended session, at the vended endpoint. obstore sends path-style requests to a custom endpoint:
+
+`s3_compatible.py`
+
+```python
+vended = await vending.generate_temporary_path_credentials(
+    GenerateTemporaryPathCredential(
+        url="s3://lake/landing",
+        operation=PathOperation.PATH_READ_WRITE,
+    )
+)
+keys = vended.aws_temp_credentials
+settings = vended.external_location_settings.s3_compatible
+print(settings.endpoint, settings.region, settings.path_style_access)
+
+store = S3Store(
+    "lake",
+    prefix="landing",
+    endpoint=settings.endpoint,
+    region=settings.region,
+    access_key_id=keys.access_key_id,
+    secret_access_key=keys.secret_access_key,
+    session_token=keys.session_token,
+    client_options={"allow_http": True},
+)
+await obstore.put_async(store, "hello.txt", b"vended by Unity Catalog\n")
+print([meta["path"] for meta in await obstore.list(store).collect_async()])
+```
+
+**CLI**
+
+The `uc` CLI has no command for this, so call the REST API:
+
+`s3_compatible.sh`
+
+```bash
+curl -s -X POST "$UC/temporary-path-credentials" \
+  -H 'Content-Type: application/json' \
+  -d '{"url": "s3://lake/landing", "operation": "PATH_READ_WRITE"}'
+```
+
+To use the session with the AWS CLI, export `access_key_id`, `secret_access_key`, and `session_token` as `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, and `AWS_SESSION_TOKEN`, and the endpoint as `AWS_ENDPOINT_URL_S3`.
+
+The session reaches only the requested path. Keys vended for `s3://lake/landing` with `PATH_READ_WRITE` can't write to, list, or read `s3://lake/curated` or `s3://lake/landing-other`, and keys vended with `PATH_READ` can't write under `s3://lake/landing`. The region is the one the store reports for the bucket, or `us-east-1` if it reports none.
+
+A client that ignores `external_location_settings` sends the vended keys to Amazon S3 instead of your store. Give such clients the endpoint themselves, or don't vend keys to them.
+
+**Required privileges:** for a path that no table, volume, or registered model owns, ownership of the metastore or of the external location, or `READ FILES` on the location (`PATH_READ`) or both `READ FILES` and `WRITE FILES` (`PATH_READ_WRITE`). For a path inside a table or volume, the usual privileges on that object apply instead.
+
+## Vend without STS
+
+For a store without STS, register the credential without `role_arn`. An update replaces the whole key, so it repeats the secret key, and leaving out `role_arn` removes it:
+
+**Python SDK**
+
+`s3_compatible.py`
+
+```python
+await credentials.update_credential(
+    name="lake_storage",
+    update_credential_request=UpdateCredentialRequest(
+        s3_compatible_access_key=S3CompatibleAccessKeyRequest(
+            access_key_id=os.environ["S3_ACCESS_KEY_ID"],
+            secret_access_key=os.environ["S3_SECRET_ACCESS_KEY"],
+        ),
+    ),
+)
+endpoint_only = await vending.generate_temporary_path_credentials(
+    GenerateTemporaryPathCredential(
+        url="s3://lake/landing", operation=PathOperation.PATH_READ
+    )
+)
+print(endpoint_only.aws_temp_credentials)  # None: bring your own keys
+print(endpoint_only.external_location_settings.s3_compatible.endpoint)
+```
+
+**CLI**
+
+`s3_compatible.sh`
+
+```bash
+uc credential update --name lake_storage \
+  --s3_access_key_id "$S3_ACCESS_KEY_ID" \
+  --s3_secret_access_key "$S3_SECRET_ACCESS_KEY" \
+  --output jsonPretty
+```
+
+The key pair is then the server's own identity for the store, and the server property `server.s3-compatible-storage.static-key-vending` decides what clients receive:
+
+- `endpoint-only`, the default: the location's settings, but no keys. Engines bring their own key pair.
+- `static-key`: the key pair itself. It isn't narrowed to the requested path or operation, so any client that may read one table can use it for everything the key reaches, writes included. Changing privileges in Unity Catalog doesn't revoke a key pair the server already vended.
+
+To vend the key pair, set the property in `server.properties` and restart the server:
+
+`server.properties`
+
+```properties
+# Vend the credential's own key pair to clients, for S3-compatible storage
+# without STS. The default, endpoint-only, vends no keys.
+server.s3-compatible-storage.static-key-vending=static-key
+```
+
+Without `role_arn`, the vended `expiration_time` is an hour ahead in both modes. It's when a client may fetch again to pick up a changed endpoint or key pair, not when the keys expire.
+
+## Update or delete an external location
+
+Update an external location's endpoint, addressing style, credential, comment, or name:
+
+**Python SDK**
+
+`s3_compatible.py`
+
+```python
+await locations.update_external_location(
+    name="lake",
+    update_external_location=UpdateExternalLocation(
+        path_style_access=False,
+    ),
+)
+```
+
+**CLI**
+
+`s3_compatible.sh`
+
+```bash
+uc external_location update --name lake \
+  --path_style_access false \
+  --output jsonPretty
+```
+
+> **Warning**
+>
+> A new `endpoint` moves data access for every path under the location to the new host, including tables and volumes that other principals own. While a table, volume, or registered model is stored under the location, or a catalog or schema keeps its managed storage there, the server refuses to change `endpoint` or `path_style_access` unless you pass `force`.
+
+A location keeps its kind of storage: one with an endpoint takes only another `s3_compatible_access_key` credential. To move a location to other storage, delete it and create a new one. Delete the location first, then the credential:
+
+**Python SDK**
+
+`s3_compatible.py`
+
+```python
+await locations.delete_external_location(name="lake")
+await credentials.delete_credential(name="lake_storage")
+```
+
+**CLI**
+
+`s3_compatible.sh`
+
+```bash
+uc external_location delete --name lake
+uc credential delete --name lake_storage
+```
+
+Deleting either object removes only the catalog entry. The bucket and its data stay.
+
+**Required privileges:** to update, ownership of the metastore, or ownership of or `MANAGE` on the location plus ownership of (or `CREATE EXTERNAL LOCATION` on) any new credential. To delete, ownership of or `MANAGE` on the object, or ownership of the metastore.
+
+## Next steps
+
+- [Set managed storage for catalogs and schemas](https://unitycatalog.io/docs/how-to/managed-storage-s3/) under this external location.
+- [Read and write files with obstore](https://unitycatalog.io/docs/how-to/obstore-credentials/) using the credentials the server vends.
+- Learn [how credential vending works](https://unitycatalog.io/docs/explanation/credential-vending/).
+
+---
+
+# https://unitycatalog.io/docs/how-to/credential-encryption-key/
+
+## Companion files
+
+CI-tested scripts that run this page's examples end to end. A script that exits 0 has passed its checks.
+
+- [`encryption_key.sh`](https://unitycatalog.io/docs/how-to/credential-encryption-key/snippets/encryption_key.sh) (Shell): Encrypt the secrets of s3_compatible storage credentials with a key of your own, then move them to a new key. Each region is one step of the page.
+  - run: `bash encryption_key.sh`
+
+A [Unity Catalog](https://unitycatalog.io/docs/explanation/what-is-unity-catalog/ "The open-source reference server implementing the Unity Catalog specification.") server stores the secret access key of each `s3_compatible_access_key` storage credential in its metadata database, encrypted with AES-256-GCM. You provide the key, so the database alone doesn't reveal the secrets. The steps below run the server with JBang, as in [Run the Unity Catalog server with Java](https://unitycatalog.io/docs/how-to/run-server-with-java/); a container or the Helm chart takes the same variables.
+
+> **Prerequisites**
+>
+> - A JDK, version 17 or later, and [JBang](https://www.jbang.dev/download/).
+> - `curl` and `openssl`.
+> - A server folder, `uc-server`, whose metadata survives a restart: an H2 file or [PostgreSQL](https://unitycatalog.io/docs/how-to/configure-backend-db/).
+> - The access key pair of your S3-compatible storage, in `S3_ACCESS_KEY_ID` and `S3_SECRET_ACCESS_KEY`.
+
+## Create a key
+
+The key is 32 random bytes in base64. Create one in the folder above `uc-server`, readable by you only:
+
+`encryption_key.sh`
+
+```bash
+openssl rand -base64 32 > credential-key
+chmod 600 credential-key
+```
+
+Keep the key where you keep the database's backups and credentials, such as a secrets manager. A backup of the database restores credentials only together with the key that encrypted them.
+
+## Start the server with the key
+
+Pass the key in `UC_SERVER_CREDENTIAL_ENCRYPTION_KEY`:
+
+`encryption_key.sh`
+
+```bash
+export UC_SERVER_CREDENTIAL_ENCRYPTION_KEY="$(cat credential-key)"
+cd uc-server
+jbang --main io.unitycatalog.server.UnityCatalogServer \
+  io.unitycatalog:unitycatalog-server:0.8.0 --port 8080
+```
+
+Give every server instance that shares the database the same key. A key that isn't 32 bytes in base64 stops the server at startup. Without a key the server starts, but can't create or use these credentials.
+
+In the Helm chart, put the key in a Kubernetes Secret and name it in `server.credentialEncryptionKeySecret.name`; the chart reads the `encryptionKey` entry unless you set `server.credentialEncryptionKeySecret.key`.
+
+## Store a credential
+
+Create a storage credential with the key pair:
+
+`encryption_key.sh`
+
+```bash
+curl -s -X POST http://localhost:8080/api/2.1/unity-catalog/credentials \
+  -H 'Content-Type: application/json' -d "{
+    \"name\": \"lake-storage\", \"purpose\": \"STORAGE\",
+    \"s3_compatible_access_key\": {
+      \"access_key_id\": \"$S3_ACCESS_KEY_ID\",
+      \"secret_access_key\": \"$S3_SECRET_ACCESS_KEY\"}}"
+```
+
+The response carries the `access_key_id` but not the secret. The database row holds the secret as `v1:<key id>:<ciphertext>`, where the key id is derived from the key, so the server can tell which key a stored value needs.
+
+## Rotate the key
+
+The server decrypts with one key at a time. To move the stored secrets to a new key, start the server with the new key, then supply each secret again; the server encrypts it with the key it runs with. Until you do, the credentials whose secrets you haven't supplied again can't vend credentials or reach storage.
+
+1. Stop every server instance, and create the new key, keeping the old one:
+
+   `encryption_key.sh`
+
+   ```bash
+   mv credential-key credential-key.old
+   openssl rand -base64 32 > credential-key
+   chmod 600 credential-key
+   ```
+
+2. Start the servers with the new key, with the same command as before.
+
+3. List the credentials whose secrets the server can't read. At each start the server logs one warning per credential, naming the key id the secret was encrypted with and the server's key id:
+
+   `encryption_key.sh`
+
+   ```bash
+   grep 'Cannot read the stored secret' uc-server/etc/logs/server.log
+   ```
+
+4. Supply the key pair of each listed credential again:
+
+   `encryption_key.sh`
+
+   ```bash
+   curl -s -X PATCH http://localhost:8080/api/2.1/unity-catalog/credentials/lake-storage \
+     -H 'Content-Type: application/json' -d "{
+       \"s3_compatible_access_key\": {
+         \"access_key_id\": \"$S3_ACCESS_KEY_ID\",
+         \"secret_access_key\": \"$S3_SECRET_ACCESS_KEY\"}}"
+   ```
+
+   An update replaces the whole `s3_compatible_access_key` object, so include `assume_role` again if the credential has it.
+
+5. Restart a server and check that the new start logs no warning. Then delete `credential-key.old`, or keep it with the backups taken before the rotation, which still need it.
+
+If you don't have a credential's secret key, create a new key pair in the storage and supply that instead. Then disable the old pair in the storage.
+
+## Next steps
+
+- Restrict who can manage storage credentials: [Core concepts](https://unitycatalog.io/docs/explanation/uc-basics/).
+- Keep the metadata in a shared database: [Configure PostgreSQL as the metadata database](https://unitycatalog.io/docs/how-to/configure-backend-db/).
 
 ---
 
@@ -10578,7 +11066,7 @@ The rule falls on the client. The specification doesn't require the server to in
 
 > **Warning**
 >
-> The server accepts a log-represented change with no commit. A `set-properties` that turns `delta.enableDeletionVectors` off on a managed table succeeds without a new version, and the Delta log keeps the old value. The specification calls such a request a client error. Don't rely on the server to catch it: send log-represented changes only with the `add-commit` that writes them.
+> The server accepts a log-represented change with no commit. It rejects a change to a property it requires, such as `delta.enableDeletionVectors`, but a `set-properties` that sets any other property, such as `sales.tier`, on a managed table succeeds without a new version, and the Delta log doesn't get the property. The specification calls such a request a client error. Don't rely on the server to catch it: send log-represented changes only with the `add-commit` that writes them.
 
 An external table has no `add-commit`, because the catalog doesn't accept its commits. Its sync is metadata-only: the client sends what it reads from the Delta log to the catalog's record, as in [Sync the catalog's record](https://unitycatalog.io/docs/how-to/change-table-schema/#sync-the-catalogs-record).
 
@@ -10715,24 +11203,33 @@ The catalog doesn't stand between a client and storage. A client that can reach 
 
 The server checks privileges only when authorization is enabled (`server.authorization=enable` in `server.properties`). With it disabled, every request is allowed.
 
-Every securable has an owner. The principal that creates an object becomes its owner. `OWNER` is the only privilege that implies the others: the owner can read, modify, drop, and grant privileges on the object. The server has no `ALL PRIVILEGES`, `MANAGE`, or `BROWSE`. The server's checks honor ownership on the way down: the owner of a catalog can manage every schema and asset in it, and the owner of a schema can manage every asset in that schema. The metastore owner is the server's administrator.
+Every securable has an owner. The principal that creates an object becomes its owner. The owner can read, modify, drop, and grant privileges on the object. The server's checks honor ownership on the way down: the owner of a catalog can manage every schema and asset in it, and the owner of a schema can manage every asset in that schema. Managing isn't reading data, though: credentials for a table's files need `SELECT` on the table, or ownership of the table itself. The metastore owner is the server's administrator.
+
+Ownership moves with the object's update request: setting `owner` to a registered user transfers the object, and its children keep their own owners. A view, function, or registered model can go to another user only through the metastore owner. Anyone else who may transfer one can take it over themselves.
+
+Two privileges stand in for parts of ownership. `MANAGE` lets a principal inspect and change an object's metadata and grants, delete it, and transfer its ownership, so a manager can grant itself any other privilege. `READ
+METADATA` lets a principal read an object's metadata without access to its data. `BROWSE` on a catalog lets a principal discover the catalog and the objects in it without `USE` grants: a get or list call that asks for browse results (`include_browse`) returns them marked `browse_only`, without storage details, properties, or definitions.
 
 Other principals need privileges. The server checks each privilege on a specific object type:
 
-| Checked on                 | Privileges                                                                                               |
-| -------------------------- | -------------------------------------------------------------------------------------------------------- |
-| Metastore                  | `CREATE CATALOG`, `CREATE EXTERNAL LOCATION`, `CREATE STORAGE CREDENTIAL`                                |
-| Catalog                    | `USE CATALOG`, `CREATE SCHEMA`                                                                           |
-| Schema                     | `USE SCHEMA`, `CREATE TABLE`, `CREATE VOLUME`, `CREATE FUNCTION`, `CREATE MODEL`                         |
-| Table                      | `SELECT`, `MODIFY`                                                                                       |
-| Volume                     | `READ VOLUME`                                                                                            |
-| Function, registered model | `EXECUTE`                                                                                                |
-| Storage credential         | `CREATE EXTERNAL LOCATION`                                                                               |
-| External location          | `CREATE EXTERNAL TABLE`, `CREATE EXTERNAL VOLUME`, `CREATE MANAGED STORAGE`, `READ FILES`, `WRITE FILES` |
+| Checked on                        | Privileges                                                                                                         |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Metastore                         | `CREATE CATALOG`, `CREATE EXTERNAL LOCATION`, `CREATE STORAGE CREDENTIAL`                                          |
+| Catalog                           | `USE CATALOG`, `CREATE SCHEMA`, `BROWSE`                                                                           |
+| Schema                            | `USE SCHEMA`, `CREATE TABLE`, `CREATE VOLUME`, `CREATE FUNCTION`, `CREATE MODEL`                                   |
+| Table                             | `SELECT`, `MODIFY`                                                                                                 |
+| Volume                            | `READ VOLUME`, `WRITE VOLUME`                                                                                      |
+| Function                          | `EXECUTE`                                                                                                          |
+| Registered model                  | `EXECUTE`, `CREATE MODEL VERSION`                                                                                  |
+| Storage credential                | `CREATE EXTERNAL LOCATION`, `READ FILES`, `WRITE FILES`, `CREATE EXTERNAL TABLE`                                   |
+| External location                 | `CREATE EXTERNAL TABLE`, `CREATE EXTERNAL VOLUME`, `CREATE MANAGED STORAGE`, `READ FILES`, `WRITE FILES`, `BROWSE` |
+| Every securable but the metastore | `MANAGE`, and `READ METADATA`, which the metastore also takes                                                      |
 
-Access to an asset also needs access to its parents. Reading a table takes `SELECT` on the table, `USE SCHEMA` on its schema, and `USE CATALOG` on its catalog. Writing to it takes both `SELECT` and `MODIFY`. `USE CATALOG` and `USE SCHEMA` don't grant access to anything inside on their own. They let a principal reach the objects it holds other privileges on. Creating an object works the same way: a `CREATE …` privilege on the parent, plus `USE` on every level above it.
+The server rejects a grant on any other object type with `INVALID_ARGUMENT`, and a request with one invalid grant saves none of its changes.
 
-Privileges other than `OWNER` are inherited. A privilege granted on a catalog or schema also applies to every object below it, so `SELECT` on a schema covers every table in it, including tables created later. `OWNER` applies only to the object it's held on.
+Access to an asset also needs access to its parents. Reading a table takes `SELECT` on the table, `USE SCHEMA` on its schema, and `USE CATALOG` on its catalog. Writing to it takes both `SELECT` and `MODIFY`, and `MODIFY` alone doesn't let a principal see the table's metadata. Writing files to a volume takes both `READ VOLUME` and `WRITE VOLUME`. `USE CATALOG` and `USE SCHEMA` don't grant access to anything inside on their own. They let a principal reach the objects it holds other privileges on. Creating an object works the same way: a `CREATE …` privilege on the parent, plus `USE` on every level above it.
+
+Privileges other than `OWNER` are inherited. A privilege granted on a catalog or schema also applies to every object below it, so `SELECT` on a schema covers every table in it, including tables created later. That's why a catalog or schema takes the privileges of its children, such as `SELECT` or `READ VOLUME`. `OWNER` applies only to the object it's held on.
 
 Grants are read and changed through the permissions API, which addresses an object by its securable type and full name (`/permissions/{securable_type}/{full_name}`). A change adds or removes privileges for one principal. The CLI wraps the same calls in `bin/uc permission create | get | delete`.
 
@@ -10746,7 +11243,7 @@ The server keeps its own user list, managed through a SCIM 2.0 Users API under `
 
 Users authenticate with an identity provider, such as Google, then exchange that provider's token for a Unity Catalog token at `/auth/tokens`. The exchange succeeds only for an active user that is already registered on the server. Registration and grants are two separate steps: a new user can sign in but reaches nothing until someone grants them privileges.
 
-On first start with authorization enabled, the server creates an `admin` user, makes it the metastore owner, and writes a token for it to `etc/conf/token.txt`. That account is the bootstrap: use it to register the first real users and grant them access.
+On first start with authorization enabled, the server creates an `admin` user, and makes it the metastore owner. `bin/uc-admin-token`, run from the folder the server starts in, prints a token for it. That account is the bootstrap: use it to register the first real users and grant them access.
 
 > **Note**
 >
@@ -10883,7 +11380,6 @@ What each client can do with a table, as tested in CI:
 | Move an Iceberg table to another schema    | ✗                                                                                                                       | ✗                                                                                                       | ✗                                                                                                       | ✗                                                                                                                                         | —                                                                                                                       | ✗                                                                                                                      | —                                                                                                                          | —                                                                                                                                                               | —                                                                                                                                   |
 | Drop an Iceberg table                      | [✓](https://unitycatalog.io/docs/how-to/iceberg-rest/#rename-and-drop-a-table)                                          | [✓](https://unitycatalog.io/docs/how-to/iceberg-rest/#rename-and-drop-a-table)                          | —                                                                                                       | —                                                                                                                                         | —                                                                                                                       | [✓](https://unitycatalog.io/docs/how-to/iceberg-rest/#rename-and-drop-a-table)                                         | [✓](https://unitycatalog.io/docs/how-to/iceberg-rest/#rename-and-drop-a-table)                                             | —                                                                                                                                                               | —                                                                                                                                   |
 | Join Delta and Iceberg tables              | [✓](https://unitycatalog.io/docs/how-to/iceberg-rest/#join-delta-and-iceberg-tables-in-spark)[^asset-lakehouse-table-4] | —                                                                                                       | —                                                                                                       | —                                                                                                                                         | —                                                                                                                       | —                                                                                                                      | —                                                                                                                          | —                                                                                                                                                               | —                                                                                                                                   |
-| Read a Delta table as Iceberg              | ✗                                                                                                                       | ✗                                                                                                       | —                                                                                                       | —                                                                                                                                         | —                                                                                                                       | ✗                                                                                                                      | —                                                                                                                          | —                                                                                                                                                               | —                                                                                                                                   |
 | Register an existing Iceberg table         | ✗                                                                                                                       | ✗                                                                                                       | ✗                                                                                                       | ✗                                                                                                                                         | —                                                                                                                       | ✗                                                                                                                      | ✗                                                                                                                          | —                                                                                                                                                               | —                                                                                                                                   |
 | Commit to several tables at once           | ✗                                                                                                                       | ✗                                                                                                       | ✗                                                                                                       | ✗                                                                                                                                         | —                                                                                                                       | ✗                                                                                                                      | ✗                                                                                                                          | —                                                                                                                                                               | —                                                                                                                                   |
 | Create and query Iceberg views             | ✗                                                                                                                       | ✗                                                                                                       | ✗                                                                                                       | ✗                                                                                                                                         | —                                                                                                                       | ✗                                                                                                                      | ✗                                                                                                                          | —                                                                                                                                                               | —                                                                                                                                   |
@@ -10979,8 +11475,8 @@ The server vends credentials through four endpoints. Each request names one obje
 | Endpoint                               | Operations                                          | Privileges required                                                                                                                                                                                                         |
 | -------------------------------------- | --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `/temporary-table-credentials`         | `READ`, `READ_WRITE`                                | `SELECT` to read; `SELECT` and `MODIFY` to write; or ownership                                                                                                                                                              |
-| `/temporary-volume-credentials`        | `READ_VOLUME`, `WRITE_VOLUME`                       | `READ VOLUME` to read; ownership to write                                                                                                                                                                                   |
-| `/temporary-model-version-credentials` | `READ_MODEL_VERSION`, `READ_WRITE_MODEL_VERSION`    | `EXECUTE` on the registered model to read; ownership to write                                                                                                                                                               |
+| `/temporary-volume-credentials`        | `READ_VOLUME`, `WRITE_VOLUME`                       | `READ VOLUME` to read; `READ VOLUME` and `WRITE VOLUME` to write; or ownership                                                                                                                                              |
+| `/temporary-model-version-credentials` | `READ_MODEL_VERSION`, `READ_WRITE_MODEL_VERSION`    | `EXECUTE` on the registered model to read; `CREATE MODEL VERSION` on it to write; or ownership                                                                                                                              |
 | `/temporary-path-credentials`          | `PATH_READ`, `PATH_READ_WRITE`, `PATH_CREATE_TABLE` | The privileges of the object that owns the path. For a path no object owns: `READ FILES` on the external location to read, `READ FILES` and `WRITE FILES` to write, `CREATE EXTERNAL TABLE` to create a table, or ownership |
 
 A path request can't get around a table's grants. If the path falls inside a table or volume, the server applies that object's privileges, as if the client had asked for the object itself.
@@ -11015,6 +11511,7 @@ Vending protects data only if the catalog is the only way to reach it. These are
 
 - **Standing storage access bypasses the catalog.** Anyone who can reach the bucket with their own IAM role or key never asks the catalog, so its grants don't apply to them. Keep direct access to governed locations limited to the server's identity and to operators.
 - **A vended credential is a bearer credential.** Storage doesn't know who it was vended to. Whoever holds it can use it until it expires, so treat it like any other secret in logs and job configuration.
+- **The server records issuing, not use.** With audit records on (`server.audit.sink`), the server records every credential it issues, cached ones included: the user, the location, the access asked for, and the expiry, never the credential itself ([Audit records](https://github.com/unitycatalog/unitycatalog/blob/v0.8.0/docs/server/configuration.md#audit-records)). What the holder then reads or writes shows up only in the storage service's own access logs.
 - **Access is all-or-nothing per location.** A credential opens every file under the table's location. The catalog can't use it to hide rows or columns, because the client reads the files itself. Row filters and column masks need an engine you trust to apply them.
 - **The decision is only as strong as authentication.** With authorization disabled, the server vends to any caller. Enable authentication and authorization before you point the server at real storage.
 - **The server's identity is the crown jewel.** The master role, or the keys in `server.properties`, can reach every governed location. Protect the server host and its configuration accordingly.
@@ -11042,8 +11539,8 @@ export MLFLOW_CRYPTO_KEK_PASSPHRASE="${MLFLOW_CRYPTO_KEK_PASSPHRASE:-$(openssl r
 export UC_SERVER_CREDENTIAL_ENCRYPTION_KEY="${UC_SERVER_CREDENTIAL_ENCRYPTION_KEY:-$(openssl rand -base64 32)}"
 cd uc-docs-env/uc-mlflow && docker compose up -d --wait
 export AWS_ALLOW_HTTP=true
-export AWS_ENDPOINT_URL=http://localhost:9000
-export AWS_ENDPOINT_URL_S3=http://localhost:9000
+export AWS_ENDPOINT_URL=http://s3.uc-docs.localhost:9000
+export AWS_ENDPOINT_URL_S3=http://s3.uc-docs.localhost:9000
 export AWS_REGION=us-east-1
 export MLFLOW_AI_GATEWAY_URL=http://localhost:8080/ai-gateway
 export MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD=false
@@ -11054,7 +11551,7 @@ export UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog
 ```
 
 - [`model_split.py`](https://unitycatalog.io/docs/explanation/models-and-mlflow/snippets/model_split.py) (Python): Which service keeps which part of a registered model: MLflow or Unity Catalog.
-  - run: `AWS_ALLOW_HTTP=true AWS_ENDPOINT_URL=http://localhost:9000 AWS_ENDPOINT_URL_S3=http://localhost:9000 AWS_REGION=us-east-1 MLFLOW_AI_GATEWAY_URL=http://localhost:8080/ai-gateway MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD=false MLFLOW_ENABLE_PROXY_MULTIPART_UPLOAD=false MLFLOW_REGISTRY_URI=uc:http://localhost:8080 MLFLOW_TRACKING_URI=http://localhost:8080 UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog uv run https://unitycatalog.io/docs/explanation/models-and-mlflow/snippets/model_split.py`
+  - run: `AWS_ALLOW_HTTP=true AWS_ENDPOINT_URL=http://s3.uc-docs.localhost:9000 AWS_ENDPOINT_URL_S3=http://s3.uc-docs.localhost:9000 AWS_REGION=us-east-1 MLFLOW_AI_GATEWAY_URL=http://localhost:8080/ai-gateway MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD=false MLFLOW_ENABLE_PROXY_MULTIPART_UPLOAD=false MLFLOW_REGISTRY_URI=uc:http://localhost:8080 MLFLOW_TRACKING_URI=http://localhost:8080 UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog uv run https://unitycatalog.io/docs/explanation/models-and-mlflow/snippets/model_split.py`
 
 With Unity Catalog as MLflow's registry, a model involves two services. [MLflow](https://mlflow.org "Open source platform for the ML lifecycle: experiment tracking, model registry, and deployment.") records how the model was made. [Unity Catalog](https://unitycatalog.io/docs/explanation/what-is-unity-catalog/ "The open-source reference server implementing the Unity Catalog specification.") holds the registered model, such as `unity.model_split.linear`, and its numbered versions. The two services never share a record. A version points back at MLflow by URI, and registering copies the model's files into the catalog's storage. So each side keeps working when the other side's copy is deleted.
 

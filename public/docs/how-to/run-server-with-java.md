@@ -19,7 +19,7 @@ CI-tested scripts that run this page's examples end to end. A script that exits 
 - [`run_server.sh`](https://unitycatalog.io/docs/how-to/run-server-with-java/snippets/run_server.sh) (Shell): Run the Unity Catalog server from its Maven artifact with JBang, keep its metadata in an H2 file, and query it. Each region is one step of the page.
   - run: `bash run_server.sh`
 
-The [Unity Catalog](https://unitycatalog.io/docs/explanation/what-is-unity-catalog/ "The open-source reference server implementing the Unity Catalog specification.") server is published to Maven Central as a runnable jar, `io.unitycatalog:unitycatalog-server:0.8.0`. [JBang](https://www.jbang.dev) downloads it with its dependencies and starts it, so you can run the server on any machine with a JDK, without Docker or a source checkout. To run it in a container instead, see [Run a local Unity Catalog server](https://unitycatalog.io/docs/how-to/run-local-server/).
+The [Unity Catalog](https://unitycatalog.io/docs/explanation/what-is-unity-catalog/ "The open-source reference server implementing the Unity Catalog specification.") server is published to Maven Central as `io.unitycatalog:unitycatalog-server:0.8.0`. [JBang](https://www.jbang.dev) downloads it with its dependencies and starts its main class, so you can run the server on any machine with a JDK, without Docker or a source checkout. To run it in a container instead, see [Run a local Unity Catalog server](https://unitycatalog.io/docs/how-to/run-local-server/).
 
 > **Prerequisites**
 >
@@ -41,11 +41,17 @@ jbang --main io.unitycatalog.server.UnityCatalogServer \
 
 The first start downloads the server's dependencies. The server then runs in the foreground on `http://localhost:8080`, and prints its banner. Stop it with Ctrl+C. To use another port, change `--port`.
 
-The server reads its configuration from `etc/conf/` under the folder it starts in, so always start it from the same folder. On first start it creates the folder and writes:
+The server reads its configuration from `etc/conf/` under the folder it starts in, so always start it from the same folder. On first start it creates the folder and writes `private_key.der` and `public_key.der`, the key pair the server signs its tokens with.
 
-- `private_key.der`, `public_key.der`, and `key_id.txt`: the key pair the server signs its tokens with.
-- `token.txt`: a token for the `admin` user, written again on every start. Clients use it when authorization is enabled. See [Core concepts](https://unitycatalog.io/docs/explanation/uc-basics/).
-- `certs.json`: the public key, for verifying the server's tokens.
+Clients need a token for the `admin` user when authorization is enabled (see [Core concepts](https://unitycatalog.io/docs/explanation/uc-basics/)). To print one, signed with that key, run this from the folder above the server's:
+
+`run_server.sh`
+
+```bash
+cd uc-server
+jbang --main io.unitycatalog.server.security.AdminTokenCommand \
+  io.unitycatalog:unitycatalog-server:0.8.0
+```
 
 ## Check that it's running
 

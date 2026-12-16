@@ -250,6 +250,16 @@
               "kind": "page",
               "route": "/docs/how-to/managed-storage-s3/",
               "label": "Set managed storage for catalogs and schemas on S3"
+            },
+            {
+              "kind": "page",
+              "route": "/docs/how-to/s3-compatible-storage/",
+              "label": "Configure S3-compatible storage"
+            },
+            {
+              "kind": "page",
+              "route": "/docs/how-to/credential-encryption-key/",
+              "label": "Set and rotate the credential encryption key"
             }
           ]
         }
@@ -1100,8 +1110,8 @@
           "export UC_SERVER_CREDENTIAL_ENCRYPTION_KEY=\"${UC_SERVER_CREDENTIAL_ENCRYPTION_KEY:-$(openssl rand -base64 32)}\"",
           "cd uc-docs-env/uc-mlflow && docker compose up -d --wait",
           "export AWS_ALLOW_HTTP=true",
-          "export AWS_ENDPOINT_URL=http://localhost:9000",
-          "export AWS_ENDPOINT_URL_S3=http://localhost:9000",
+          "export AWS_ENDPOINT_URL=http://s3.uc-docs.localhost:9000",
+          "export AWS_ENDPOINT_URL_S3=http://s3.uc-docs.localhost:9000",
           "export AWS_REGION=us-east-1",
           "export MLFLOW_AI_GATEWAY_URL=http://localhost:8080/ai-gateway",
           "export MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD=false",
@@ -2360,7 +2370,7 @@
           "url": "/docs/how-to/manage-python-functions/snippets/caching.py",
           "file": "caching.py",
           "kind": "python",
-          "summary": "How a client's function cache behaves across a replace."
+          "summary": "How a client's function cache behaves across a replace and a delete."
         },
         {
           "url": "/docs/how-to/manage-python-functions/snippets/functions.py",
@@ -2573,11 +2583,6 @@
           "level": 2
         },
         {
-          "id": "workaround-run-the-tools-on-the-sessions-event-loop",
-          "text": "Workaround: run the tools on the session's event loop",
-          "level": 3
-        },
-        {
           "id": "run-the-agent",
           "text": "Run the agent",
           "level": 3
@@ -2613,8 +2618,8 @@
           "export UC_SERVER_CREDENTIAL_ENCRYPTION_KEY=\"${UC_SERVER_CREDENTIAL_ENCRYPTION_KEY:-$(openssl rand -base64 32)}\"",
           "cd uc-docs-env/uc-mlflow && docker compose up -d --wait",
           "export AWS_ALLOW_HTTP=true",
-          "export AWS_ENDPOINT_URL=http://localhost:9000",
-          "export AWS_ENDPOINT_URL_S3=http://localhost:9000",
+          "export AWS_ENDPOINT_URL=http://s3.uc-docs.localhost:9000",
+          "export AWS_ENDPOINT_URL_S3=http://s3.uc-docs.localhost:9000",
           "export AWS_REGION=us-east-1",
           "export MLFLOW_AI_GATEWAY_URL=http://localhost:8080/ai-gateway",
           "export MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD=false",
@@ -2736,8 +2741,8 @@
           "export UC_SERVER_CREDENTIAL_ENCRYPTION_KEY=\"${UC_SERVER_CREDENTIAL_ENCRYPTION_KEY:-$(openssl rand -base64 32)}\"",
           "cd uc-docs-env/uc-mlflow && docker compose up -d --wait",
           "export AWS_ALLOW_HTTP=true",
-          "export AWS_ENDPOINT_URL=http://localhost:9000",
-          "export AWS_ENDPOINT_URL_S3=http://localhost:9000",
+          "export AWS_ENDPOINT_URL=http://s3.uc-docs.localhost:9000",
+          "export AWS_ENDPOINT_URL_S3=http://s3.uc-docs.localhost:9000",
           "export AWS_REGION=us-east-1",
           "export MLFLOW_AI_GATEWAY_URL=http://localhost:8080/ai-gateway",
           "export MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD=false",
@@ -3075,6 +3080,16 @@
           "level": 2
         },
         {
+          "id": "unregister-a-managed-table",
+          "text": "Unregister a managed table",
+          "level": 2
+        },
+        {
+          "id": "endpoints-the-server-implements",
+          "text": "Endpoints the server implements",
+          "level": 2
+        },
+        {
           "id": "join-delta-and-iceberg-tables-in-spark",
           "text": "Join Delta and Iceberg tables in Spark",
           "level": 2
@@ -3135,6 +3150,12 @@
           "file": "spark_iceberg.py",
           "kind": "python",
           "summary": "Create, change, and drop an Iceberg table in Unity Catalog from Spark, through Iceberg REST."
+        },
+        {
+          "url": "/docs/how-to/iceberg-rest/snippets/unregister.py",
+          "file": "unregister.py",
+          "kind": "python",
+          "summary": "Unregister a managed Iceberg table from Unity Catalog and keep its files."
         },
         {
           "url": "/docs/how-to/iceberg-rest/snippets/_setup.py",
@@ -3551,6 +3572,145 @@
         "title": "Configure AWS storage credentials and external locations"
       },
       "next": {
+        "route": "/docs/how-to/s3-compatible-storage/",
+        "title": "Configure S3-compatible storage"
+      }
+    },
+    {
+      "route": "/docs/how-to/s3-compatible-storage/",
+      "file": "how-to/s3-compatible-storage.md",
+      "title": "Configure S3-compatible storage",
+      "summary": "Register MinIO, Ceph, RustFS, or another S3-compatible store with an access key credential and an external location that names its endpoint, then vend path-scoped sessions.",
+      "diataxis": "how-to",
+      "section": [
+        "Operate Unity Catalog",
+        "Storage"
+      ],
+      "headings": [
+        {
+          "id": "set-up-the-client",
+          "text": "Set up the client",
+          "level": 2
+        },
+        {
+          "id": "create-a-storage-credential",
+          "text": "Create a storage credential",
+          "level": 2
+        },
+        {
+          "id": "create-an-external-location",
+          "text": "Create an external location",
+          "level": 2
+        },
+        {
+          "id": "check-that-the-server-vends-credentials",
+          "text": "Check that the server vends credentials",
+          "level": 2
+        },
+        {
+          "id": "vend-without-sts",
+          "text": "Vend without STS",
+          "level": 2
+        },
+        {
+          "id": "update-or-delete-an-external-location",
+          "text": "Update or delete an external location",
+          "level": 2
+        },
+        {
+          "id": "next-steps",
+          "text": "Next steps",
+          "level": 2
+        }
+      ],
+      "twin": "/docs/how-to/s3-compatible-storage.md",
+      "environment": {
+        "title": "Unity Catalog 0.8.0 with PostgreSQL and RustFS on one machine",
+        "bundle": "/docs/env/uc-local.tar.gz",
+        "commands": [
+          "curl -fsSL https://unitycatalog.io/docs/env/uc-local.tar.gz | tar -xz",
+          "export UC_SERVER_CREDENTIAL_ENCRYPTION_KEY=\"${UC_SERVER_CREDENTIAL_ENCRYPTION_KEY:-$(openssl rand -base64 32)}\"",
+          "cd uc-docs-env/uc-local && docker compose up -d --wait",
+          "export AWS_ENDPOINT_URL_S3=http://s3.uc-local.localhost:9000",
+          "export AWS_REGION=us-east-1",
+          "export UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog"
+        ]
+      },
+      "scripts": [
+        {
+          "url": "/docs/how-to/s3-compatible-storage/snippets/s3_compatible.py",
+          "file": "s3_compatible.py",
+          "kind": "python",
+          "summary": "Register S3-compatible storage with Unity Catalog, and check what it vends."
+        },
+        {
+          "url": "/docs/how-to/s3-compatible-storage/snippets/s3_compatible.sh",
+          "file": "s3_compatible.sh",
+          "kind": "shell",
+          "summary": "Register S3-compatible storage with the uc CLI, and check what the server vends."
+        }
+      ],
+      "prev": {
+        "route": "/docs/how-to/managed-storage-s3/",
+        "title": "Set managed storage for catalogs and schemas on S3"
+      },
+      "next": {
+        "route": "/docs/how-to/credential-encryption-key/",
+        "title": "Set and rotate the credential encryption key"
+      }
+    },
+    {
+      "route": "/docs/how-to/credential-encryption-key/",
+      "file": "how-to/credential-encryption-key.md",
+      "title": "Set and rotate the credential encryption key",
+      "summary": "Encrypt the secret keys of S3-compatible storage credentials with a key you hold, keep it with your database backups, and move the stored secrets to a new key.",
+      "diataxis": "how-to",
+      "section": [
+        "Operate Unity Catalog",
+        "Storage"
+      ],
+      "headings": [
+        {
+          "id": "create-a-key",
+          "text": "Create a key",
+          "level": 2
+        },
+        {
+          "id": "start-the-server-with-the-key",
+          "text": "Start the server with the key",
+          "level": 2
+        },
+        {
+          "id": "store-a-credential",
+          "text": "Store a credential",
+          "level": 2
+        },
+        {
+          "id": "rotate-the-key",
+          "text": "Rotate the key",
+          "level": 2
+        },
+        {
+          "id": "next-steps",
+          "text": "Next steps",
+          "level": 2
+        }
+      ],
+      "twin": "/docs/how-to/credential-encryption-key.md",
+      "environment": null,
+      "scripts": [
+        {
+          "url": "/docs/how-to/credential-encryption-key/snippets/encryption_key.sh",
+          "file": "encryption_key.sh",
+          "kind": "shell",
+          "summary": "Encrypt the secrets of s3_compatible storage credentials with a key of your own, then move them to a new key. Each region is one step of the page."
+        }
+      ],
+      "prev": {
+        "route": "/docs/how-to/s3-compatible-storage/",
+        "title": "Configure S3-compatible storage"
+      },
+      "next": {
         "route": "/docs/explanation/delta-api/",
         "title": "The Unity Catalog Delta API"
       }
@@ -3626,8 +3786,8 @@
         }
       ],
       "prev": {
-        "route": "/docs/how-to/managed-storage-s3/",
-        "title": "Set managed storage for catalogs and schemas on S3"
+        "route": "/docs/how-to/credential-encryption-key/",
+        "title": "Set and rotate the credential encryption key"
       },
       "next": {
         "route": "/docs/explanation/uc-basics/",
@@ -3873,8 +4033,8 @@
           "export UC_SERVER_CREDENTIAL_ENCRYPTION_KEY=\"${UC_SERVER_CREDENTIAL_ENCRYPTION_KEY:-$(openssl rand -base64 32)}\"",
           "cd uc-docs-env/uc-mlflow && docker compose up -d --wait",
           "export AWS_ALLOW_HTTP=true",
-          "export AWS_ENDPOINT_URL=http://localhost:9000",
-          "export AWS_ENDPOINT_URL_S3=http://localhost:9000",
+          "export AWS_ENDPOINT_URL=http://s3.uc-docs.localhost:9000",
+          "export AWS_ENDPOINT_URL_S3=http://s3.uc-docs.localhost:9000",
           "export AWS_REGION=us-east-1",
           "export MLFLOW_AI_GATEWAY_URL=http://localhost:8080/ai-gateway",
           "export MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD=false",

@@ -69,8 +69,8 @@
       "baseUrlEnv": "UC_BASE_URL",
       "env": {
         "AWS_ALLOW_HTTP": "true",
-        "AWS_ENDPOINT_URL": "http://localhost:9000",
-        "AWS_ENDPOINT_URL_S3": "http://localhost:9000",
+        "AWS_ENDPOINT_URL": "http://s3.uc-docs.localhost:9000",
+        "AWS_ENDPOINT_URL_S3": "http://s3.uc-docs.localhost:9000",
         "AWS_REGION": "us-east-1",
         "MLFLOW_AI_GATEWAY_URL": "http://localhost:8080/ai-gateway",
         "MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD": "false",
@@ -775,6 +775,38 @@
     },
     {
       "kind": "python",
+      "gitPath": "content/unitycatalog/how-to/012-iceberg-rest/snippets/unregister.py",
+      "tutorialRoute": "/docs/how-to/iceberg-rest/",
+      "fetchUrl": "/docs/how-to/iceberg-rest/snippets/unregister.py",
+      "tutorialSlug": "iceberg-rest",
+      "requiresPython": ">=3.11",
+      "dependencies": [
+        "pyiceberg[pyarrow]==0.12.0",
+        "httpx>=0.27"
+      ],
+      "compose": "../../../../../envs/uc-aws/compose.yaml",
+      "environment": "uc-aws/compose.yaml",
+      "services": [
+        "unitycatalog"
+      ],
+      "baseUrlEnv": null,
+      "env": {
+        "AWS_ALLOW_HTTP": "true",
+        "AWS_ENDPOINT_URL": "http://localhost:9000",
+        "AWS_ENDPOINT_URL_S3": "http://localhost:9000",
+        "AWS_REGION": "us-east-1",
+        "UNITY_CATALOG_URL": "http://localhost:8080/api/2.1/unity-catalog"
+      },
+      "helpers": [
+        {
+          "gitPath": "content/unitycatalog/how-to/012-iceberg-rest/snippets/_setup.py",
+          "fetchUrl": "/docs/how-to/iceberg-rest/snippets/_setup.py"
+        }
+      ],
+      "summary": "Unregister a managed Iceberg table from Unity Catalog and keep its files."
+    },
+    {
+      "kind": "python",
       "gitPath": "content/unitycatalog/how-to/013-metric-views/snippets/metric_views.py",
       "tutorialRoute": "/docs/how-to/metric-views/",
       "fetchUrl": "/docs/how-to/metric-views/snippets/metric_views.py",
@@ -987,8 +1019,8 @@
       "tutorialSlug": "langchain-tools",
       "requiresPython": ">=3.13,<3.13.3",
       "dependencies": [
-        "unitycatalog-ai==0.4.0",
-        "unitycatalog-langchain==0.4.0",
+        "unitycatalog-ai==0.8.0",
+        "unitycatalog-langchain==0.8.0",
         "langgraph-prebuilt==1.0.8"
       ],
       "compose": "../../../../../envs/uc-mlflow/compose.yaml",
@@ -1000,8 +1032,8 @@
       "baseUrlEnv": "UC_BASE_URL",
       "env": {
         "AWS_ALLOW_HTTP": "true",
-        "AWS_ENDPOINT_URL": "http://localhost:9000",
-        "AWS_ENDPOINT_URL_S3": "http://localhost:9000",
+        "AWS_ENDPOINT_URL": "http://s3.uc-docs.localhost:9000",
+        "AWS_ENDPOINT_URL_S3": "http://s3.uc-docs.localhost:9000",
         "AWS_REGION": "us-east-1",
         "MLFLOW_AI_GATEWAY_URL": "http://localhost:8080/ai-gateway",
         "MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD": "false",
@@ -1021,8 +1053,8 @@
       "tutorialSlug": "langchain-tools",
       "requiresPython": "==3.12.*",
       "dependencies": [
-        "unitycatalog-ai==0.4.0",
-        "unitycatalog-langchain==0.4.0",
+        "unitycatalog-ai==0.8.0",
+        "unitycatalog-langchain==0.8.0",
         "langgraph-prebuilt==1.0.8"
       ],
       "compose": "../../../../../envs/uc-mlflow/compose.yaml",
@@ -1034,8 +1066,8 @@
       "baseUrlEnv": "UC_BASE_URL",
       "env": {
         "AWS_ALLOW_HTTP": "true",
-        "AWS_ENDPOINT_URL": "http://localhost:9000",
-        "AWS_ENDPOINT_URL_S3": "http://localhost:9000",
+        "AWS_ENDPOINT_URL": "http://s3.uc-docs.localhost:9000",
+        "AWS_ENDPOINT_URL_S3": "http://s3.uc-docs.localhost:9000",
         "AWS_REGION": "us-east-1",
         "MLFLOW_AI_GATEWAY_URL": "http://localhost:8080/ai-gateway",
         "MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD": "false",
@@ -1055,8 +1087,8 @@
       "tutorialSlug": "langchain-tools",
       "requiresPython": "==3.12.*",
       "dependencies": [
-        "unitycatalog-ai==0.4.0",
-        "unitycatalog-langchain==0.4.0",
+        "unitycatalog-ai==0.8.0",
+        "unitycatalog-langchain==0.8.0",
         "langgraph-prebuilt==1.0.8",
         "mlflow==3.17.0"
       ],
@@ -1069,8 +1101,8 @@
       "baseUrlEnv": "UC_BASE_URL",
       "env": {
         "AWS_ALLOW_HTTP": "true",
-        "AWS_ENDPOINT_URL": "http://localhost:9000",
-        "AWS_ENDPOINT_URL_S3": "http://localhost:9000",
+        "AWS_ENDPOINT_URL": "http://s3.uc-docs.localhost:9000",
+        "AWS_ENDPOINT_URL_S3": "http://s3.uc-docs.localhost:9000",
         "AWS_REGION": "us-east-1",
         "MLFLOW_AI_GATEWAY_URL": "http://localhost:8080/ai-gateway",
         "MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD": "false",
@@ -1095,7 +1127,7 @@
       "tutorialSlug": "manage-python-functions",
       "requiresPython": "==3.12.*",
       "dependencies": [
-        "unitycatalog-ai==0.4.0"
+        "unitycatalog-ai==0.8.0"
       ],
       "compose": "../../../../../envs/unitycatalog/compose.yaml",
       "environment": "unitycatalog/compose.yaml",
@@ -1107,7 +1139,7 @@
         "UNITY_CATALOG_URL": "http://localhost:8080/api/2.1/unity-catalog"
       },
       "helpers": [],
-      "summary": "How a client's function cache behaves across a replace."
+      "summary": "How a client's function cache behaves across a replace and a delete."
     },
     {
       "kind": "python",
@@ -1117,7 +1149,7 @@
       "tutorialSlug": "manage-python-functions",
       "requiresPython": "==3.12.*",
       "dependencies": [
-        "unitycatalog-ai==0.4.0"
+        "unitycatalog-ai==0.8.0"
       ],
       "compose": "../../../../../envs/unitycatalog/compose.yaml",
       "environment": "unitycatalog/compose.yaml",
@@ -1144,7 +1176,7 @@
       "tutorialSlug": "manage-python-functions",
       "requiresPython": "==3.12.*",
       "dependencies": [
-        "unitycatalog-ai==0.4.0"
+        "unitycatalog-ai==0.8.0"
       ],
       "compose": "../../../../../envs/unitycatalog/compose.yaml",
       "environment": "unitycatalog/compose.yaml",
@@ -1234,7 +1266,7 @@
       "tutorialSlug": "run-functions",
       "requiresPython": "==3.12.*",
       "dependencies": [
-        "unitycatalog-ai==0.4.0"
+        "unitycatalog-ai==0.8.0"
       ],
       "compose": "../../../../../envs/unitycatalog/compose.yaml",
       "environment": "unitycatalog/compose.yaml",
@@ -1261,7 +1293,7 @@
       "tutorialSlug": "run-functions",
       "requiresPython": "==3.12.*",
       "dependencies": [
-        "unitycatalog-ai==0.4.0"
+        "unitycatalog-ai==0.8.0"
       ],
       "compose": "../../../../../envs/unitycatalog/compose.yaml",
       "environment": "unitycatalog/compose.yaml",
@@ -1288,7 +1320,7 @@
       "tutorialSlug": "run-functions",
       "requiresPython": "==3.12.*",
       "dependencies": [
-        "unitycatalog-ai==0.4.0"
+        "unitycatalog-ai==0.8.0"
       ],
       "compose": "../../../../../envs/unitycatalog/compose.yaml",
       "environment": "unitycatalog/compose.yaml",
@@ -1319,7 +1351,7 @@
       "tutorialSlug": "run-functions",
       "requiresPython": "==3.12.*",
       "dependencies": [
-        "unitycatalog-ai==0.4.0",
+        "unitycatalog-ai==0.8.0",
         "marimo==0.25.1"
       ],
       "compose": "../../../../../envs/unitycatalog/compose.yaml",
@@ -1342,7 +1374,7 @@
       "tutorialSlug": "run-functions",
       "requiresPython": "==3.12.*",
       "dependencies": [
-        "unitycatalog-ai==0.4.0",
+        "unitycatalog-ai==0.8.0",
         "uvloop==0.23.0"
       ],
       "compose": "../../../../../envs/unitycatalog/compose.yaml",
@@ -1370,7 +1402,7 @@
       "tutorialSlug": "run-functions",
       "requiresPython": "==3.12.*",
       "dependencies": [
-        "unitycatalog-ai==0.4.0"
+        "unitycatalog-ai==0.8.0"
       ],
       "compose": "../../../../../envs/unitycatalog/compose.yaml",
       "environment": "unitycatalog/compose.yaml",
@@ -1405,8 +1437,8 @@
       "baseUrlEnv": "UC_BASE_URL",
       "env": {
         "AWS_ALLOW_HTTP": "true",
-        "AWS_ENDPOINT_URL": "http://localhost:9000",
-        "AWS_ENDPOINT_URL_S3": "http://localhost:9000",
+        "AWS_ENDPOINT_URL": "http://s3.uc-docs.localhost:9000",
+        "AWS_ENDPOINT_URL_S3": "http://s3.uc-docs.localhost:9000",
         "AWS_REGION": "us-east-1",
         "MLFLOW_AI_GATEWAY_URL": "http://localhost:8080/ai-gateway",
         "MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD": "false",
@@ -1440,8 +1472,8 @@
       "baseUrlEnv": "UC_BASE_URL",
       "env": {
         "AWS_ALLOW_HTTP": "true",
-        "AWS_ENDPOINT_URL": "http://localhost:9000",
-        "AWS_ENDPOINT_URL_S3": "http://localhost:9000",
+        "AWS_ENDPOINT_URL": "http://s3.uc-docs.localhost:9000",
+        "AWS_ENDPOINT_URL_S3": "http://s3.uc-docs.localhost:9000",
         "AWS_REGION": "us-east-1",
         "MLFLOW_AI_GATEWAY_URL": "http://localhost:8080/ai-gateway",
         "MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD": "false",
@@ -1471,8 +1503,8 @@
       "baseUrlEnv": "UC_BASE_URL",
       "env": {
         "AWS_ALLOW_HTTP": "true",
-        "AWS_ENDPOINT_URL": "http://localhost:9000",
-        "AWS_ENDPOINT_URL_S3": "http://localhost:9000",
+        "AWS_ENDPOINT_URL": "http://s3.uc-docs.localhost:9000",
+        "AWS_ENDPOINT_URL_S3": "http://s3.uc-docs.localhost:9000",
         "AWS_REGION": "us-east-1",
         "MLFLOW_AI_GATEWAY_URL": "http://localhost:8080/ai-gateway",
         "MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD": "false",
@@ -1630,6 +1662,69 @@
     },
     {
       "kind": "shell",
+      "gitPath": "content/unitycatalog/how-to/030-credential-encryption-key/snippets/encryption_key.sh",
+      "tutorialRoute": "/docs/how-to/credential-encryption-key/",
+      "fetchUrl": "/docs/how-to/credential-encryption-key/snippets/encryption_key.sh",
+      "tutorialSlug": "credential-encryption-key",
+      "requiresPython": null,
+      "dependencies": [],
+      "compose": null,
+      "environment": null,
+      "services": [],
+      "baseUrlEnv": null,
+      "env": {},
+      "helpers": [],
+      "summary": "Encrypt the secrets of s3_compatible storage credentials with a key of your own, then move them to a new key. Each region is one step of the page."
+    },
+    {
+      "kind": "python",
+      "gitPath": "content/unitycatalog/how-to/031-s3-compatible-storage/snippets/s3_compatible.py",
+      "tutorialRoute": "/docs/how-to/s3-compatible-storage/",
+      "fetchUrl": "/docs/how-to/s3-compatible-storage/snippets/s3_compatible.py",
+      "tutorialSlug": "s3-compatible-storage",
+      "requiresPython": ">=3.11",
+      "dependencies": [
+        "unitycatalog-client==0.8.0",
+        "obstore==0.11.1"
+      ],
+      "compose": "../../../../../envs/uc-local/compose.yaml",
+      "environment": "uc-local/compose.yaml",
+      "services": [
+        "unitycatalog"
+      ],
+      "baseUrlEnv": "UC_BASE_URL",
+      "env": {
+        "AWS_ENDPOINT_URL_S3": "http://s3.uc-local.localhost:9000",
+        "AWS_REGION": "us-east-1",
+        "UNITY_CATALOG_URL": "http://localhost:8080/api/2.1/unity-catalog"
+      },
+      "helpers": [],
+      "summary": "Register S3-compatible storage with Unity Catalog, and check what it vends."
+    },
+    {
+      "kind": "shell",
+      "gitPath": "content/unitycatalog/how-to/031-s3-compatible-storage/snippets/s3_compatible.sh",
+      "tutorialRoute": "/docs/how-to/s3-compatible-storage/",
+      "fetchUrl": "/docs/how-to/s3-compatible-storage/snippets/s3_compatible.sh",
+      "tutorialSlug": "s3-compatible-storage",
+      "requiresPython": null,
+      "dependencies": [],
+      "compose": "../../../../../envs/uc-local/compose.yaml",
+      "environment": "uc-local/compose.yaml",
+      "services": [
+        "unitycatalog"
+      ],
+      "baseUrlEnv": "UC_BASE_URL",
+      "env": {
+        "AWS_ENDPOINT_URL_S3": "http://s3.uc-local.localhost:9000",
+        "AWS_REGION": "us-east-1",
+        "UNITY_CATALOG_URL": "http://localhost:8080/api/2.1/unity-catalog"
+      },
+      "helpers": [],
+      "summary": "Register S3-compatible storage with the uc CLI, and check what the server vends."
+    },
+    {
+      "kind": "shell",
       "gitPath": "content/unitycatalog/tutorials/001-getting-started/snippets/first_catalog.sh",
       "tutorialRoute": "/docs/tutorials/getting-started/",
       "fetchUrl": "/docs/tutorials/getting-started/snippets/first_catalog.sh",
@@ -1678,7 +1773,7 @@
       "tutorialSlug": "first-python-function",
       "requiresPython": ">=3.14,<3.15",
       "dependencies": [
-        "unitycatalog-ai==0.4.0"
+        "unitycatalog-ai==0.8.0"
       ],
       "compose": null,
       "environment": null,
@@ -1696,7 +1791,7 @@
       "tutorialSlug": "first-python-function",
       "requiresPython": "==3.12.*",
       "dependencies": [
-        "unitycatalog-ai==0.4.0"
+        "unitycatalog-ai==0.8.0"
       ],
       "compose": "../../../../../envs/unitycatalog/compose.yaml",
       "environment": "unitycatalog/compose.yaml",
@@ -1805,8 +1900,8 @@
       "baseUrlEnv": "UC_BASE_URL",
       "env": {
         "AWS_ALLOW_HTTP": "true",
-        "AWS_ENDPOINT_URL": "http://localhost:9000",
-        "AWS_ENDPOINT_URL_S3": "http://localhost:9000",
+        "AWS_ENDPOINT_URL": "http://s3.uc-docs.localhost:9000",
+        "AWS_ENDPOINT_URL_S3": "http://s3.uc-docs.localhost:9000",
         "AWS_REGION": "us-east-1",
         "MLFLOW_AI_GATEWAY_URL": "http://localhost:8080/ai-gateway",
         "MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD": "false",

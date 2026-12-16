@@ -125,7 +125,11 @@ def columns_from_delta(location: str) -> list[ColumnInfo]:
 The CLI takes the columns as one `"name TYPE, ..."` string and builds the column
 metadata itself. Supported types: `BOOLEAN`, `BYTE`, `SHORT`, `INT`, `LONG`,
 `FLOAT`, `DOUBLE`, `DATE`, `TIMESTAMP`, `TIMESTAMP_NTZ`, `STRING`, `BINARY`,
-and `DECIMAL`.
+`DECIMAL(p,s)` (a bare `DECIMAL` is `DECIMAL(10,0)`), `GEOMETRY`, and
+`GEOGRAPHY`. The spatial types take an optional coordinate reference system,
+and `GEOGRAPHY` an edge algorithm, such as
+`location GEOMETRY(OGC:CRS84), area GEOGRAPHY(OGC:CRS84, spherical)`; without
+them they default to `OGC:CRS84` and `spherical`.
 :::
 
 ## Register the table
@@ -201,9 +205,9 @@ uc table list --catalog retail --schema sales --output jsonPretty
 ```
 :::
 
-**Required privileges:** `SELECT`, `MODIFY`, or ownership on the table, plus
-`USE_SCHEMA` and `USE_CATALOG`. Owners of the schema (with `USE_CATALOG`), the
-catalog, or the metastore can also view it.
+**Required privileges:** `SELECT`, `MANAGE`, or ownership on the table, plus
+`USE_SCHEMA` and `USE_CATALOG`. Owners or managers of the schema (with
+`USE_CATALOG`) or the catalog, and the metastore owner, can also view it.
 
 ## Read the data
 
@@ -306,8 +310,9 @@ The files at the old location are untouched. You can read them by path or
 register them again. To delete the data too, delete the files with your storage
 tools.
 
-**Required privileges:** ownership of the table plus `USE_SCHEMA` and
-`USE_CATALOG`, or ownership of the schema (with `USE_CATALOG`) or the catalog.
+**Required privileges:** ownership of or `MANAGE` on the table plus
+`USE_SCHEMA` and `USE_CATALOG`, or ownership of or `MANAGE` on the schema (with
+`USE_CATALOG`) or the catalog.
 
 ## Next steps
 

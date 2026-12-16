@@ -9,13 +9,13 @@ companions:
   - url: "https://unitycatalog.io/docs/tutorials/register-model-mlflow/snippets/hello_mlflow.py"
     kind: python
     purpose: "Train a small model, log it to MLflow, register it in Unity Catalog, load it back."
-    run: "AWS_ALLOW_HTTP=true AWS_ENDPOINT_URL=http://localhost:9000 AWS_ENDPOINT_URL_S3=http://localhost:9000 AWS_REGION=us-east-1 MLFLOW_AI_GATEWAY_URL=http://localhost:8080/ai-gateway MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD=false MLFLOW_ENABLE_PROXY_MULTIPART_UPLOAD=false MLFLOW_REGISTRY_URI=uc:http://localhost:8080 MLFLOW_TRACKING_URI=http://localhost:8080 UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog uv run https://unitycatalog.io/docs/tutorials/register-model-mlflow/snippets/hello_mlflow.py"
+    run: "AWS_ALLOW_HTTP=true AWS_ENDPOINT_URL=http://s3.uc-docs.localhost:9000 AWS_ENDPOINT_URL_S3=http://s3.uc-docs.localhost:9000 AWS_REGION=us-east-1 MLFLOW_AI_GATEWAY_URL=http://localhost:8080/ai-gateway MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD=false MLFLOW_ENABLE_PROXY_MULTIPART_UPLOAD=false MLFLOW_REGISTRY_URI=uc:http://localhost:8080 MLFLOW_TRACKING_URI=http://localhost:8080 UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog uv run https://unitycatalog.io/docs/tutorials/register-model-mlflow/snippets/hello_mlflow.py"
     requires-python: "==3.12.*"
     services: ["unitycatalog", "mlflow"]
 environment:
   title: "Unity Catalog 0.8.0 with MLflow, simulated S3, and PostgreSQL"
   dir: "uc-docs-env/uc-mlflow"
-  start: ["curl -fsSL https://unitycatalog.io/docs/env/uc-mlflow.tar.gz | tar -xz", "export MLFLOW_CRYPTO_KEK_PASSPHRASE=\"${MLFLOW_CRYPTO_KEK_PASSPHRASE:-$(openssl rand -base64 32)}\"", "export UC_SERVER_CREDENTIAL_ENCRYPTION_KEY=\"${UC_SERVER_CREDENTIAL_ENCRYPTION_KEY:-$(openssl rand -base64 32)}\"", "cd uc-docs-env/uc-mlflow && docker compose up -d --wait", "export AWS_ALLOW_HTTP=true", "export AWS_ENDPOINT_URL=http://localhost:9000", "export AWS_ENDPOINT_URL_S3=http://localhost:9000", "export AWS_REGION=us-east-1", "export MLFLOW_AI_GATEWAY_URL=http://localhost:8080/ai-gateway", "export MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD=false", "export MLFLOW_ENABLE_PROXY_MULTIPART_UPLOAD=false", "export MLFLOW_REGISTRY_URI=uc:http://localhost:8080", "export MLFLOW_TRACKING_URI=http://localhost:8080", "export UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog"]
+  start: ["curl -fsSL https://unitycatalog.io/docs/env/uc-mlflow.tar.gz | tar -xz", "export MLFLOW_CRYPTO_KEK_PASSPHRASE=\"${MLFLOW_CRYPTO_KEK_PASSPHRASE:-$(openssl rand -base64 32)}\"", "export UC_SERVER_CREDENTIAL_ENCRYPTION_KEY=\"${UC_SERVER_CREDENTIAL_ENCRYPTION_KEY:-$(openssl rand -base64 32)}\"", "cd uc-docs-env/uc-mlflow && docker compose up -d --wait", "export AWS_ALLOW_HTTP=true", "export AWS_ENDPOINT_URL=http://s3.uc-docs.localhost:9000", "export AWS_ENDPOINT_URL_S3=http://s3.uc-docs.localhost:9000", "export AWS_REGION=us-east-1", "export MLFLOW_AI_GATEWAY_URL=http://localhost:8080/ai-gateway", "export MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD=false", "export MLFLOW_ENABLE_PROXY_MULTIPART_UPLOAD=false", "export MLFLOW_REGISTRY_URI=uc:http://localhost:8080", "export MLFLOW_TRACKING_URI=http://localhost:8080", "export UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog"]
   stop: "docker compose down"
   elements: ["envoy", "mlflow", "postgresql", "rustfs", "unityCatalogServer"]
   index: "https://unitycatalog.io/docs/env/environments.json"
@@ -33,8 +33,8 @@ export MLFLOW_CRYPTO_KEK_PASSPHRASE="${MLFLOW_CRYPTO_KEK_PASSPHRASE:-$(openssl r
 export UC_SERVER_CREDENTIAL_ENCRYPTION_KEY="${UC_SERVER_CREDENTIAL_ENCRYPTION_KEY:-$(openssl rand -base64 32)}"
 cd uc-docs-env/uc-mlflow && docker compose up -d --wait
 export AWS_ALLOW_HTTP=true
-export AWS_ENDPOINT_URL=http://localhost:9000
-export AWS_ENDPOINT_URL_S3=http://localhost:9000
+export AWS_ENDPOINT_URL=http://s3.uc-docs.localhost:9000
+export AWS_ENDPOINT_URL_S3=http://s3.uc-docs.localhost:9000
 export AWS_REGION=us-east-1
 export MLFLOW_AI_GATEWAY_URL=http://localhost:8080/ai-gateway
 export MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD=false
@@ -45,7 +45,7 @@ export UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog
 ```
 
 - [`hello_mlflow.py`](https://unitycatalog.io/docs/tutorials/register-model-mlflow/snippets/hello_mlflow.py) (Python): Train a small model, log it to MLflow, register it in Unity Catalog, load it back.
-  - run: `AWS_ALLOW_HTTP=true AWS_ENDPOINT_URL=http://localhost:9000 AWS_ENDPOINT_URL_S3=http://localhost:9000 AWS_REGION=us-east-1 MLFLOW_AI_GATEWAY_URL=http://localhost:8080/ai-gateway MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD=false MLFLOW_ENABLE_PROXY_MULTIPART_UPLOAD=false MLFLOW_REGISTRY_URI=uc:http://localhost:8080 MLFLOW_TRACKING_URI=http://localhost:8080 UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog uv run https://unitycatalog.io/docs/tutorials/register-model-mlflow/snippets/hello_mlflow.py`
+  - run: `AWS_ALLOW_HTTP=true AWS_ENDPOINT_URL=http://s3.uc-docs.localhost:9000 AWS_ENDPOINT_URL_S3=http://s3.uc-docs.localhost:9000 AWS_REGION=us-east-1 MLFLOW_AI_GATEWAY_URL=http://localhost:8080/ai-gateway MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD=false MLFLOW_ENABLE_PROXY_MULTIPART_UPLOAD=false MLFLOW_REGISTRY_URI=uc:http://localhost:8080 MLFLOW_TRACKING_URI=http://localhost:8080 UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog uv run https://unitycatalog.io/docs/tutorials/register-model-mlflow/snippets/hello_mlflow.py`
 
 Two services share the work in this tutorial. MLflow keeps the run and the model you log in it. Unity Catalog keeps the [registered model](https://unitycatalog.io/docs/explanation/models-and-mlflow/ "A governed ML model.") and its versions, under a three-part name like a table.
 
@@ -64,8 +64,8 @@ export MLFLOW_CRYPTO_KEK_PASSPHRASE="${MLFLOW_CRYPTO_KEK_PASSPHRASE:-$(openssl r
 export UC_SERVER_CREDENTIAL_ENCRYPTION_KEY="${UC_SERVER_CREDENTIAL_ENCRYPTION_KEY:-$(openssl rand -base64 32)}"
 cd uc-docs-env/uc-mlflow && docker compose up -d --wait
 export AWS_ALLOW_HTTP=true
-export AWS_ENDPOINT_URL=http://localhost:9000
-export AWS_ENDPOINT_URL_S3=http://localhost:9000
+export AWS_ENDPOINT_URL=http://s3.uc-docs.localhost:9000
+export AWS_ENDPOINT_URL_S3=http://s3.uc-docs.localhost:9000
 export AWS_REGION=us-east-1
 export MLFLOW_AI_GATEWAY_URL=http://localhost:8080/ai-gateway
 export MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD=false
@@ -132,7 +132,7 @@ import os
 
 import mlflow
 
-os.environ["AWS_ENDPOINT_URL_S3"] = "http://localhost:9000"
+os.environ["AWS_ENDPOINT_URL_S3"] = "http://s3.uc-docs.localhost:9000"
 os.environ["MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD"] = "false"
 os.environ["MLFLOW_ENABLE_PROXY_MULTIPART_UPLOAD"] = "false"
 mlflow.set_tracking_uri("http://localhost:8080")

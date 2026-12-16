@@ -1,7 +1,7 @@
 # /// script
 # # 3.14 fails at exit; see asyncio_py314.py beside this script.
 # requires-python = "==3.12.*"
-# dependencies = ["unitycatalog-ai==0.4.0"]
+# dependencies = ["unitycatalog-ai==0.8.0"]
 # ///
 """Register a Python function in Unity Catalog, inspect it, run it, and remove it.
 
@@ -88,19 +88,20 @@ async def main() -> None:
         try:
             await client.execute_function_async(
                 "tools.pricing.order_total",
-                parameters={"quantity": 3, "unit_price": 20},
+                parameters={"quantity": 3, "unit_price": "20"},
             )
         except ValueError as exc:
             print(exc)  # ... unit_price should be of type ... DOUBLE ...
         else:
-            raise AssertionError("an int for a DOUBLE parameter should be rejected")
-
-        # unitycatalog-ai 0.4.0 replaces any falsy return value with a notice
-        # string; the page's note depends on it.
+            raise AssertionError("a str for a DOUBLE parameter should be rejected")
+        widened = await client.execute_function_async(
+            "tools.pricing.order_total", parameters={"quantity": 3, "unit_price": 20}
+        )
+        assert widened.value == 60.0, widened
         zero = await client.execute_function_async(
             "tools.pricing.order_total", parameters={"quantity": 0, "unit_price": 1.0}
         )
-        assert isinstance(zero.value, str) and "no output was produced" in zero.value
+        assert zero.error is None and zero.value == 0.0, zero
 
         functions = await client.list_functions_async(catalog="tools", schema="pricing")
         print([f.full_name for f in functions])

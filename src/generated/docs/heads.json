@@ -4261,6 +4261,221 @@
       "dependencies": "Unity Catalog 0.8.0 with simulated S3 and PostgreSQL: https://unitycatalog.io/docs/env/uc-aws.tar.gz"
     }
   },
+  "/docs/how-to/s3-compatible-storage/": {
+    "title": "Configure S3-compatible storage — Unity Catalog",
+    "description": "Register MinIO, Ceph, RustFS, or another S3-compatible store with an access key credential and an external location that names its endpoint, then vend path-scoped sessions.",
+    "canonical": "https://unitycatalog.io/docs/how-to/s3-compatible-storage/",
+    "twin": "https://unitycatalog.io/docs/how-to/s3-compatible-storage.md",
+    "og": [
+      [
+        "og:title",
+        "Configure S3-compatible storage — Unity Catalog"
+      ],
+      [
+        "og:description",
+        "Register MinIO, Ceph, RustFS, or another S3-compatible store with an access key credential and an external location that names its endpoint, then vend path-scoped sessions."
+      ],
+      [
+        "og:url",
+        "https://unitycatalog.io/docs/how-to/s3-compatible-storage/"
+      ],
+      [
+        "og:type",
+        "article"
+      ],
+      [
+        "og:site_name",
+        "Unity Catalog"
+      ]
+    ],
+    "twitter": [
+      [
+        "twitter:card",
+        "summary"
+      ],
+      [
+        "twitter:title",
+        "Configure S3-compatible storage — Unity Catalog"
+      ],
+      [
+        "twitter:description",
+        "Register MinIO, Ceph, RustFS, or another S3-compatible store with an access key credential and an external location that names its endpoint, then vend path-scoped sessions."
+      ]
+    ],
+    "jsonLd": {
+      "@context": "https://schema.org",
+      "headline": "Configure S3-compatible storage",
+      "description": "Register MinIO, Ceph, RustFS, or another S3-compatible store with an access key credential and an external location that names its endpoint, then vend path-scoped sessions.",
+      "url": "https://unitycatalog.io/docs/how-to/s3-compatible-storage/",
+      "@type": [
+        "TechArticle",
+        "HowTo"
+      ],
+      "articleSection": "how-to",
+      "isPartOf": {
+        "@type": "TechArticle",
+        "name": "Unity Catalog documentation"
+      },
+      "about": [
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://unitycatalog.io/docs/concepts.json#lakehouse.objectStorage",
+          "name": "Object storage",
+          "description": "Stores data as flat objects (blobs) addressed by key, not as a file hierarchy.",
+          "inDefinedTermSet": {
+            "@type": "DefinedTermSet",
+            "url": "https://unitycatalog.io/docs/concepts.json"
+          }
+        },
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://unitycatalog.io/docs/concepts.json#lakehouse.credential",
+          "name": "Credential",
+          "description": "A catalogued cloud identity the catalog uses to mint scoped storage credentials.",
+          "inDefinedTermSet": {
+            "@type": "DefinedTermSet",
+            "url": "https://unitycatalog.io/docs/concepts.json"
+          }
+        },
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://unitycatalog.io/docs/concepts.json#lakehouse.externalLocation",
+          "name": "External location",
+          "description": "A governed object-storage path, paired with the credential that can reach it.",
+          "inDefinedTermSet": {
+            "@type": "DefinedTermSet",
+            "url": "https://unitycatalog.io/docs/concepts.json"
+          }
+        }
+      ],
+      "mentions": [
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://unitycatalog.io/docs/concepts.json#unityCatalogServer",
+          "name": "Unity Catalog (OSS)",
+          "description": "The open-source reference server implementing the Unity Catalog specification.",
+          "url": "https://unitycatalog.io/docs/explanation/what-is-unity-catalog/",
+          "sameAs": [
+            "https://github.com/unitycatalog/unitycatalog"
+          ]
+        }
+      ],
+      "tool": [
+        {
+          "@type": [
+            "HowToTool",
+            "SoftwareApplication"
+          ],
+          "@id": "https://unitycatalog.io/docs/concepts.json#postgresql",
+          "name": "PostgreSQL",
+          "description": "Open source relational database; the metadata store behind catalog and tracking services.",
+          "url": "https://www.postgresql.org"
+        },
+        {
+          "@type": [
+            "HowToTool",
+            "SoftwareApplication"
+          ],
+          "@id": "https://unitycatalog.io/docs/concepts.json#rustfs",
+          "name": "RustFS",
+          "description": "S3-compatible object storage server written in Rust.",
+          "url": "https://rustfs.com"
+        },
+        {
+          "@type": [
+            "HowToTool",
+            "SoftwareApplication"
+          ],
+          "@id": "https://unitycatalog.io/docs/concepts.json#unityCatalogServer",
+          "name": "Unity Catalog (OSS)",
+          "description": "The open-source reference server implementing the Unity Catalog specification.",
+          "url": "https://unitycatalog.io/docs/explanation/what-is-unity-catalog/",
+          "sameAs": [
+            "https://github.com/unitycatalog/unitycatalog"
+          ]
+        }
+      ],
+      "dependencies": "Unity Catalog 0.8.0 with PostgreSQL and RustFS on one machine: https://unitycatalog.io/docs/env/uc-local.tar.gz"
+    }
+  },
+  "/docs/how-to/credential-encryption-key/": {
+    "title": "Set and rotate the credential encryption key — Unity Catalog",
+    "description": "Encrypt the secret keys of S3-compatible storage credentials with a key you hold, keep it with your database backups, and move the stored secrets to a new key.",
+    "canonical": "https://unitycatalog.io/docs/how-to/credential-encryption-key/",
+    "twin": "https://unitycatalog.io/docs/how-to/credential-encryption-key.md",
+    "og": [
+      [
+        "og:title",
+        "Set and rotate the credential encryption key — Unity Catalog"
+      ],
+      [
+        "og:description",
+        "Encrypt the secret keys of S3-compatible storage credentials with a key you hold, keep it with your database backups, and move the stored secrets to a new key."
+      ],
+      [
+        "og:url",
+        "https://unitycatalog.io/docs/how-to/credential-encryption-key/"
+      ],
+      [
+        "og:type",
+        "article"
+      ],
+      [
+        "og:site_name",
+        "Unity Catalog"
+      ]
+    ],
+    "twitter": [
+      [
+        "twitter:card",
+        "summary"
+      ],
+      [
+        "twitter:title",
+        "Set and rotate the credential encryption key — Unity Catalog"
+      ],
+      [
+        "twitter:description",
+        "Encrypt the secret keys of S3-compatible storage credentials with a key you hold, keep it with your database backups, and move the stored secrets to a new key."
+      ]
+    ],
+    "jsonLd": {
+      "@context": "https://schema.org",
+      "headline": "Set and rotate the credential encryption key",
+      "description": "Encrypt the secret keys of S3-compatible storage credentials with a key you hold, keep it with your database backups, and move the stored secrets to a new key.",
+      "url": "https://unitycatalog.io/docs/how-to/credential-encryption-key/",
+      "@type": "TechArticle",
+      "articleSection": "how-to",
+      "isPartOf": {
+        "@type": "TechArticle",
+        "name": "Unity Catalog documentation"
+      },
+      "about": [
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://unitycatalog.io/docs/concepts.json#lakehouse.metadataStore",
+          "name": "Catalog metadata store",
+          "description": "The database a catalog keeps its metadata in, so the catalog server itself holds no catalog state.",
+          "inDefinedTermSet": {
+            "@type": "DefinedTermSet",
+            "url": "https://unitycatalog.io/docs/concepts.json"
+          }
+        }
+      ],
+      "mentions": [
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://unitycatalog.io/docs/concepts.json#unityCatalogServer",
+          "name": "Unity Catalog (OSS)",
+          "description": "The open-source reference server implementing the Unity Catalog specification.",
+          "url": "https://unitycatalog.io/docs/explanation/what-is-unity-catalog/",
+          "sameAs": [
+            "https://github.com/unitycatalog/unitycatalog"
+          ]
+        }
+      ]
+    }
+  },
   "/docs/explanation/delta-api/": {
     "title": "The Unity Catalog Delta API — Unity Catalog",
     "description": "Unity Catalog's Delta API applies requirements and updates all or nothing, and carries Delta's own schema and table features on the wire.",

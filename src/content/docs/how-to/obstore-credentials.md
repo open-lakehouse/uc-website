@@ -198,7 +198,8 @@ print(data.decode())
 ```
 
 **Required privileges:** `USE CATALOG` and `USE SCHEMA` on the parents, plus
-`READ VOLUME` to read. Writing needs ownership of the volume. For the other
+`READ VOLUME` to read, and `READ VOLUME` and `WRITE VOLUME` to write, or
+ownership of the volume. For the other
 objects, see
 [Request temporary storage credentials](/docs/how-to/temporary-credentials/).
 
