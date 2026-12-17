@@ -176,6 +176,26 @@ bucket, because MinIO refuses `AssumeRole` with the root keys:
    export UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog
    ```
 
+```trestle /docs/assets/trestle/uc-aistor/diagram.trestle-graph.json
+The services Unity Catalog 0.8.0 with MinIO AIStor and PostgreSQL runs and how clients reach them
+```
+
+```mermaid fallback
+flowchart LR
+    n0(["<b>Clients</b>"]):::clients
+    n1["<b>MinIO AIStor</b><br/>object store"]:::component
+    n2["<b>Postgres</b><br/>relational db"]:::component
+    n3["<b>Unity Catalog (OSS)</b><br/>data catalog"]:::component
+    n0 -->|":9000"| n1
+    n0 -->|":8080"| n3
+    n3 -->|"PostgreSQL: unitycatalog"| n2
+    n3 -->|"S3: lake"| n1
+    classDef clients fill:#f1f5f9,stroke:#64748b
+    classDef gateway fill:#ede9fe,stroke:#7c3aed
+    classDef component fill:#eff6ff,stroke:#2563eb
+    classDef external fill:#fafafa,stroke:#737373,stroke-dasharray: 4 3
+```
+
 ```bash
 export S3_ENDPOINT=http://s3.uc-aistor.localhost:9000
 export S3_ACCESS_KEY_ID=aistor-stack S3_SECRET_ACCESS_KEY=aistor-stack-secret
@@ -331,6 +351,27 @@ Only that step reads them, so the stack starts without rendering again:
    export AWS_REGION=us-east-1
    export UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog
    ```
+
+```trestle /docs/assets/trestle/uc-vast/diagram.trestle-graph.json
+The services Unity Catalog 0.8.0 with PostgreSQL and a VAST cluster runs and how clients reach them
+```
+
+```mermaid fallback
+flowchart LR
+    n0(["<b>Clients</b>"]):::clients
+    n1["<b>Postgres</b><br/>relational db"]:::component
+    n3["<b>Unity Catalog (OSS)</b><br/>data catalog"]:::component
+    subgraph cloud0["Hosted"]
+        n2["<b>VAST DataStore</b><br/>object store"]:::external
+    end
+    n0 -->|":8080"| n3
+    n3 -->|"PostgreSQL: unitycatalog"| n1
+    n3 -->|"S3: lake · token"| n2
+    classDef clients fill:#f1f5f9,stroke:#64748b
+    classDef gateway fill:#ede9fe,stroke:#7c3aed
+    classDef component fill:#eff6ff,stroke:#2563eb
+    classDef external fill:#fafafa,stroke:#737373,stroke-dasharray: 4 3
+```
 
 ```bash
 export S3_ENDPOINT=$VAST_S3_ENDPOINT
