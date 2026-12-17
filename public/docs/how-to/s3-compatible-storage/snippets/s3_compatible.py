@@ -4,16 +4,17 @@
 # ///
 """Register S3-compatible storage with Unity Catalog, and check what it vends.
 
-Start the docs' local environment from `uc-docs-env/uc-local`, export the
-variables in its `client/host.env`, and create the `lake` bucket:
-
-    AWS_ACCESS_KEY_ID=$S3_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY=$S3_SECRET_ACCESS_KEY \\
-      aws s3 mb s3://lake
-
-Then run this script with the store's access key pair in `S3_ACCESS_KEY_ID` and
-`S3_SECRET_ACCESS_KEY`:
+Start a store with a bucket named `lake`: one of the docs' environments
+(`uc-docs-env/uc-local` for RustFS, `uc-docs-env/uc-aistor` for MinIO AIStor,
+`uc-docs-env/uc-vast` for a VAST cluster) or your own. Then export the store's
+S3 endpoint in `S3_ENDPOINT`, its access key pair in `S3_ACCESS_KEY_ID` and
+`S3_SECRET_ACCESS_KEY`, and the role to assume on its STS in `S3_ROLE_ARN`
+(any `arn:` value for a store that ignores roles), and run this script:
 
     uv run s3_compatible.py
+
+It creates the bucket if it's missing, registers it, checks that vended
+sessions reach only their path, and deletes what it registered.
 """
 
 import os
@@ -47,7 +48,7 @@ from unitycatalog.client.exceptions import (  # noqa: E402
     NotFoundException,
 )
 
-ENDPOINT = os.environ.get("AWS_ENDPOINT_URL_S3", "http://s3.uc-local.localhost:9000")
+ENDPOINT = os.environ["S3_ENDPOINT"]
 
 async def main() -> None:
     async with ApiClient(config) as api:
@@ -63,7 +64,7 @@ async def main() -> None:
                 s3_compatible_access_key=S3CompatibleAccessKeyRequest(
                     access_key_id=os.environ["S3_ACCESS_KEY_ID"],
                     secret_access_key=os.environ["S3_SECRET_ACCESS_KEY"],
-                    role_arn="arn:aws:iam:::role/lake",
+                    role_arn=os.environ["S3_ROLE_ARN"],
                 ),
                 comment="Read/write on s3://lake",
             )
@@ -76,7 +77,7 @@ async def main() -> None:
                 name="lake",
                 url="s3://lake",
                 credential_name="lake_storage",
-                endpoint="http://s3.uc-local.localhost:9000",
+                endpoint=os.environ["S3_ENDPOINT"],
                 path_style_access=True,
             )
         )
@@ -148,7 +149,7 @@ def _check_secret_not_returned(cred) -> None:
     """The response carries the key ID and role, never the secret."""
     key = cred.s3_compatible_access_key
     assert key.access_key_id == os.environ["S3_ACCESS_KEY_ID"], key
-    assert key.role_arn == "arn:aws:iam:::role/lake", key
+    assert key.role_arn == os.environ["S3_ROLE_ARN"], key
     assert "secret_access_key" not in key.model_dump(), key
     assert cred.aws_iam_role is None, cred
 
@@ -221,7 +222,7 @@ async def _check_virtual_hosted(
             s3_compatible_access_key=S3CompatibleAccessKeyRequest(
                 access_key_id=os.environ["S3_ACCESS_KEY_ID"],
                 secret_access_key=os.environ["S3_SECRET_ACCESS_KEY"],
-                role_arn="arn:aws:iam:::role/lake",
+                role_arn=os.environ["S3_ROLE_ARN"],
             ),
         ),
     )
@@ -293,6 +294,7 @@ def _make_bucket() -> None:
         **os.environ,
         "AWS_ACCESS_KEY_ID": os.environ["S3_ACCESS_KEY_ID"],
         "AWS_SECRET_ACCESS_KEY": os.environ["S3_SECRET_ACCESS_KEY"],
+        "AWS_ENDPOINT_URL_S3": ENDPOINT,
     }
     listed = subprocess.run(
         ["aws", "s3", "ls", "s3://lake"], env=env, capture_output=True, check=False

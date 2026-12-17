@@ -3580,13 +3580,18 @@
       "route": "/docs/how-to/s3-compatible-storage/",
       "file": "how-to/s3-compatible-storage.md",
       "title": "Configure S3-compatible storage",
-      "summary": "Register MinIO, Ceph, RustFS, or another S3-compatible store with an access key credential and an external location that names its endpoint, then vend path-scoped sessions.",
+      "summary": "Register MinIO AIStor, VAST, RustFS, or another S3-compatible store with an access key credential and an external location that names its endpoint, then vend path-scoped sessions.",
       "diataxis": "how-to",
       "section": [
         "Operate Unity Catalog",
         "Storage"
       ],
       "headings": [
+        {
+          "id": "start-a-store",
+          "text": "Start a store",
+          "level": 2
+        },
         {
           "id": "set-up-the-client",
           "text": "Set up the client",
