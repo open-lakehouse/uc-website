@@ -40,3 +40,8 @@ export interface ImageSet {
 export function imageQuery(width: number, height: number, density: 1 | 2) {
   return `?w=${width * density}&h=${height * density}&format=webp&as=metadata:src;width;height`;
 }
+
+/** A post's social share image (og:image): the 1.91:1 size link previews
+ * crop to, as JPEG, since not every link-preview crawler reads WebP. */
+export const shareImageQuery =
+  "?w=1200&h=630&format=jpg&as=metadata:src;width;height";
