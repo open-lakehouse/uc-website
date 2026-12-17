@@ -110,10 +110,6 @@ bucket, because MinIO refuses `AssumeRole` with the root keys:
    export AISTOR_LICENSE="<the license key>"
    ```
 
-   With `trestle up`, keep it in this machine's keychain instead (`<target>` is the workspace or
-   environment, as for any `trestle var set`):
-   `trestle var set <target> --secret AISTOR_LICENSE`.
-
 3. **Set Unity Catalog's credential encryption key**
 
    Unity Catalog seals the secrets of the storage credentials it stores (an S3-compatible store's
@@ -127,34 +123,17 @@ bucket, because MinIO refuses `AssumeRole` with the root keys:
    export UC_SERVER_CREDENTIAL_ENCRYPTION_KEY="$(openssl rand -base64 32)"
    ```
 
-   `trestle up` generates one the first time and keeps it in this machine's keychain. To set your
-   own (`<target>` is the workspace or environment, as for any `trestle var set`):
-   `openssl rand -base64 32 | trestle var set <target> --secret UC_SERVER_CREDENTIAL_ENCRYPTION_KEY`.
-
 4. **Set the services' own credentials**
 
-   The services the stack runs use these credentials. Unless `secrets.env` sets them, they are fixed development values, the same in every environment.
+   The services the stack runs use these credentials, fixed development values that are the same in every environment:
 
-   | Credential                                  | Name in `secrets.env`        |
-   | ------------------------------------------- | ---------------------------- |
-   | Postgres superuser password                 | `LOCAL_POSTGRES_PASSWORD`    |
-   | MinIO AIStor root user                      | `LOCAL_AISTOR_ROOT_USER`     |
-   | MinIO AIStor root password                  | `LOCAL_AISTOR_ROOT_PASSWORD` |
-   | MinIO AIStor access key of the stack's user | `LOCAL_AISTOR_ACCESS_KEY`    |
-   | MinIO AIStor secret key of the stack's user | `LOCAL_AISTOR_SECRET_KEY`    |
+   - Postgres superuser password
+   - MinIO AIStor root user
+   - MinIO AIStor root password
+   - MinIO AIStor access key of the stack's user
+   - MinIO AIStor secret key of the stack's user
 
-   To replace them with random ones, add them to `secrets.env` and render again. Rendering writes each value into every file that uses it (`.env`, `modules/*/.env/`, `modules/*/secrets/`):
-
-   ```bash
-   cat >> secrets.env <<EOF
-   LOCAL_POSTGRES_PASSWORD=$(openssl rand -hex 32)
-   LOCAL_AISTOR_ROOT_USER=$(openssl rand -hex 10)
-   LOCAL_AISTOR_ROOT_PASSWORD=$(openssl rand -hex 20)
-   LOCAL_AISTOR_ACCESS_KEY=$(openssl rand -hex 10)
-   LOCAL_AISTOR_SECRET_KEY=$(openssl rand -hex 20)
-   EOF
-   trestle env render .
-   ```
+   To use your own, change a value in every file that holds it (`.env`, `modules/*/.env/`, `modules/*/secrets/`); `grep -rlF '<current value>' .` lists them.
 
    Do this before the first start. Services keep the credentials they first started with in their persisted data (under the data root, `.data/` by default), so a later change also needs that data removed, or the credential changed inside the service.
 
@@ -216,8 +195,7 @@ A VAST cluster serves S3 at a virtual IP pool of the tenant that owns the
 bucket. Unity Catalog and PostgreSQL run on this machine, and the setup creates
 the `lake` bucket on the cluster with an S3 user's key pair. Export the
 cluster's `VAST_S3_ENDPOINT`, `VAST_S3_ACCESS_KEY_ID`,
-`VAST_S3_SECRET_ACCESS_KEY`, and `VAST_S3_ROLE_ARN` before the bucket step.
-Only that step reads them, so the stack starts without rendering again:
+`VAST_S3_SECRET_ACCESS_KEY`, and `VAST_S3_ROLE_ARN` before the bucket step:
 
 1. **Download the environment**
 
@@ -304,34 +282,17 @@ Only that step reads them, so the stack starts without rendering again:
    export UC_SERVER_CREDENTIAL_ENCRYPTION_KEY="$(openssl rand -base64 32)"
    ```
 
-   `trestle up` generates one the first time and keeps it in this machine's keychain. To set your
-   own (`<target>` is the workspace or environment, as for any `trestle var set`):
-   `openssl rand -base64 32 | trestle var set <target> --secret UC_SERVER_CREDENTIAL_ENCRYPTION_KEY`.
-
 5. **Supply the hosted resources' secrets**
 
-   The hosted resources read `VAST_S3_ACCESS_KEY_ID`, `VAST_S3_ENDPOINT`, `VAST_S3_ROLE_ARN`, `VAST_S3_SECRET_ACCESS_KEY`. Set them in `secrets.env` beside `env.toml` (git-ignored; the scripts above save what they create there) or export them, then render again so the stack picks them up:
-
-   ```bash
-   trestle env render .
-   ```
+   The hosted resources read `VAST_S3_ACCESS_KEY_ID`, `VAST_S3_ENDPOINT`, `VAST_S3_ROLE_ARN`, `VAST_S3_SECRET_ACCESS_KEY`. Set them in `secrets.env` beside `env.toml` (git-ignored; the scripts above save what they create there) or export them. Every step's script reads them from there when it runs, and no other file holds them, so nothing needs rendering again.
 
 6. **Set the services' own credentials**
 
-   The services the stack runs use these credentials. Unless `secrets.env` sets them, they are fixed development values, the same in every environment.
+   The services the stack runs use these credentials, fixed development values that are the same in every environment:
 
-   | Credential                  | Name in `secrets.env`     |
-   | --------------------------- | ------------------------- |
-   | Postgres superuser password | `LOCAL_POSTGRES_PASSWORD` |
+   - Postgres superuser password
 
-   To replace them with random ones, add them to `secrets.env` and render again. Rendering writes each value into every file that uses it (`.env`, `modules/*/.env/`, `modules/*/secrets/`, all git-ignored):
-
-   ```bash
-   cat >> secrets.env <<EOF
-   LOCAL_POSTGRES_PASSWORD=$(openssl rand -hex 32)
-   EOF
-   trestle env render .
-   ```
+   To use your own, change a value in every file that holds it (`.env`, `modules/*/.env/`, `modules/*/secrets/`); `grep -rlF '<current value>' .` lists them.
 
    Do this before the first start. Services keep the credentials they first started with in their persisted data (under the data root, `.data/` by default), so a later change also needs that data removed, or the credential changed inside the service.
 
