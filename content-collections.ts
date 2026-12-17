@@ -21,6 +21,7 @@ import { postId, profileId } from "./src/content/ids";
 import {
   imageQuery,
   photoSizes,
+  shareImageQuery,
   thumbnailSizes,
   type ImageAsset,
 } from "./src/content/image-sizes";
@@ -171,7 +172,11 @@ export function defineContent({
           imageSet(file, width, height),
         ]),
       ) as Record<keyof typeof thumbnailSizes, ReturnType<typeof imageSet>>;
-      return { id: postId(doc._meta.filePath, doc.slug), ...sizes };
+      return {
+        id: postId(doc._meta.filePath, doc.slug),
+        ...sizes,
+        share: createDefaultImport<ImageAsset>(file + shareImageQuery),
+      };
     },
   });
 

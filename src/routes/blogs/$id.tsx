@@ -3,6 +3,7 @@ import { Suspense } from "react";
 
 import { mdxComponents } from "../../components/blog";
 import { BlogPost } from "../../components/pages/blog/BlogPost";
+import { postShareImage } from "../../content/images";
 import { loadPostModule, usePostModule } from "../../content/post-modules";
 import { getPost, relatedPosts, type Post } from "../../content/posts";
 import { pageHead } from "../../lib/seo";
@@ -27,6 +28,7 @@ export const Route = createFileRoute("/blogs/$id")({
     return pageHead({
       title: post?.data.title,
       description: post?.data.description,
+      image: post && postShareImage(post),
     });
   },
   component: BlogPostPage,

@@ -44,6 +44,11 @@ export function postThumbnail(
   return image && imageProps(image, width, height);
 }
 
+/** The URL path of a post's social share image, if it has a thumbnail. */
+export function postShareImage(post: { id: string }): string | undefined {
+  return thumbnails.get(post.id)?.share.src;
+}
+
 export function profilePhoto(
   profile: { id: string },
   size: PhotoSize,
