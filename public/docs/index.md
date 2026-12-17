@@ -89,7 +89,7 @@ export UNITY_CATALOG_URL=http://localhost:8080/api/2.1/unity-catalog
 
 - [Configure AWS storage credentials and external locations](https://unitycatalog.io/docs/how-to/configure-aws-storage.md): Run Unity Catalog on AWS under a master IAM role, register an S3 storage role as a storage credential, bind an S3 prefix to it with an external location, and check that the server vends scoped credentials.
 - [Set managed storage for catalogs and schemas on S3](https://unitycatalog.io/docs/how-to/managed-storage-s3.md): Give Unity Catalog catalogs and schemas S3 storage roots under an external location, and see where the server places managed volumes and tables.
-- [Configure S3-compatible storage](https://unitycatalog.io/docs/how-to/s3-compatible-storage.md): Register MinIO, Ceph, RustFS, or another S3-compatible store with an access key credential and an external location that names its endpoint, then vend path-scoped sessions.
+- [Configure S3-compatible storage](https://unitycatalog.io/docs/how-to/s3-compatible-storage.md): Register MinIO AIStor, VAST, RustFS, or another S3-compatible store with an access key credential and an external location that names its endpoint, then vend path-scoped sessions.
 - [Set and rotate the credential encryption key](https://unitycatalog.io/docs/how-to/credential-encryption-key.md): Encrypt the secret keys of S3-compatible storage credentials with a key you hold, keep it with your database backups, and move the stored secrets to a new key.
 
 ## Build integrations

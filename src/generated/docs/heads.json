@@ -4263,7 +4263,7 @@
   },
   "/docs/how-to/s3-compatible-storage/": {
     "title": "Configure S3-compatible storage — Unity Catalog",
-    "description": "Register MinIO, Ceph, RustFS, or another S3-compatible store with an access key credential and an external location that names its endpoint, then vend path-scoped sessions.",
+    "description": "Register MinIO AIStor, VAST, RustFS, or another S3-compatible store with an access key credential and an external location that names its endpoint, then vend path-scoped sessions.",
     "canonical": "https://unitycatalog.io/docs/how-to/s3-compatible-storage/",
     "twin": "https://unitycatalog.io/docs/how-to/s3-compatible-storage.md",
     "og": [
@@ -4273,7 +4273,7 @@
       ],
       [
         "og:description",
-        "Register MinIO, Ceph, RustFS, or another S3-compatible store with an access key credential and an external location that names its endpoint, then vend path-scoped sessions."
+        "Register MinIO AIStor, VAST, RustFS, or another S3-compatible store with an access key credential and an external location that names its endpoint, then vend path-scoped sessions."
       ],
       [
         "og:url",
@@ -4299,13 +4299,13 @@
       ],
       [
         "twitter:description",
-        "Register MinIO, Ceph, RustFS, or another S3-compatible store with an access key credential and an external location that names its endpoint, then vend path-scoped sessions."
+        "Register MinIO AIStor, VAST, RustFS, or another S3-compatible store with an access key credential and an external location that names its endpoint, then vend path-scoped sessions."
       ]
     ],
     "jsonLd": {
       "@context": "https://schema.org",
       "headline": "Configure S3-compatible storage",
-      "description": "Register MinIO, Ceph, RustFS, or another S3-compatible store with an access key credential and an external location that names its endpoint, then vend path-scoped sessions.",
+      "description": "Register MinIO AIStor, VAST, RustFS, or another S3-compatible store with an access key credential and an external location that names its endpoint, then vend path-scoped sessions.",
       "url": "https://unitycatalog.io/docs/how-to/s3-compatible-storage/",
       "@type": [
         "TechArticle",

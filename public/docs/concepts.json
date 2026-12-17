@@ -4621,6 +4621,42 @@
           "url": "http://localhost:8080/api/2.1/unity-catalog"
         }
       ]
+    },
+    {
+      "key": "uc-aistor/compose.yaml",
+      "title": "Unity Catalog 0.8.0 with MinIO AIStor and PostgreSQL",
+      "archive": "https://unitycatalog.io/docs/env/uc-aistor.tar.gz",
+      "guide": "https://unitycatalog.io/docs/how-to/s3-compatible-storage/#start-a-store",
+      "services": [
+        {
+          "element": "postgresql",
+          "role": "relational_db",
+          "url": null
+        },
+        {
+          "element": "unityCatalogServer",
+          "role": "data_catalog",
+          "url": "http://localhost:8080/api/2.1/unity-catalog"
+        }
+      ]
+    },
+    {
+      "key": "uc-vast/compose.yaml",
+      "title": "Unity Catalog 0.8.0 with PostgreSQL and a VAST cluster",
+      "archive": "https://unitycatalog.io/docs/env/uc-vast.tar.gz",
+      "guide": "https://unitycatalog.io/docs/how-to/s3-compatible-storage/#start-a-store",
+      "services": [
+        {
+          "element": "postgresql",
+          "role": "relational_db",
+          "url": null
+        },
+        {
+          "element": "unityCatalogServer",
+          "role": "data_catalog",
+          "url": "http://localhost:8080/api/2.1/unity-catalog"
+        }
+      ]
     }
   ],
   "journeys": [
